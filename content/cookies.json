@@ -1,0 +1,52 @@
+{
+  "title": "Cookie Policy: AI Clipping",
+  "description": "Which cookies AI Clipping sets: sign-in and purchase sessions only. No advertising or tracking cookies.",
+  "h1": "AI Clipping cookie policy",
+  "heroText": "AI Clipping sets a small number of cookies, all needed for the site to work. We do not sell advertising and set no advertising cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies we set",
+      "body": "Only two kinds are used.",
+      "table": {
+        "caption": "Cookies on this site",
+        "columns": [
+          "Cookie",
+          "Purpose",
+          "Kept"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Session",
+              "Keeps you signed in after you buy a plan",
+              "Until you sign out or it expires"
+            ]
+          },
+          {
+            "cells": [
+              "Checkout",
+              "Remembers an in-progress purchase in your browser",
+              "Until the purchase finishes or is abandoned"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "third-party",
+      "title": "Third parties",
+      "body": "Our payment processor sets its own cookies on its checkout pages, under its own policy. No other third party sets cookies here."
+    },
+    {
+      "id": "your-controls",
+      "title": "Your choices",
+      "body": "Your browser can block or delete these cookies. Blocking the session cookie means you will need to sign in again on each visit; the free tool works without any cookie. For questions, use the [contact form](/contact/). The wider policy is at [privacy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

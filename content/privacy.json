@@ -1,0 +1,38 @@
+{
+  "title": "Privacy Policy: AI Clipping",
+  "description": "How AI Clipping handles your video, your cloud audio and your account data: what runs on your device, what is sent to the server, and your choices.",
+  "h1": "AI Clipping privacy policy",
+  "heroText": "This policy explains what happens to your video when you make clips here, what a paid account stores, and the choices you have. It is written by the owner of AI Clipping, an independent site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "on-your-device",
+      "title": "Free use on your device",
+      "body": "When you use the free tool, your video is read by your own browser and is never uploaded. The transcript, the chosen segments and the final MP4 clips are all produced locally. Nothing from that session reaches our server."
+    },
+    {
+      "id": "cloud-minutes",
+      "title": "Paid cloud minutes",
+      "body": "When you spend cloud minutes, the audio from your video is sent to our server and on to a transcription provider so a stronger model can read it. The provider processes it to return the transcript and clip titles. We keep what is needed to deliver your clips and show your remaining minutes in your account."
+    },
+    {
+      "id": "accounts-and-payment",
+      "title": "Accounts and payment",
+      "body": "Buying a plan creates an account with your email address. Payment card details go to our payment processor, Stripe, and never touch our server. We store your plan, your minute usage and your billing history so the service can run."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site sets only the cookies needed to keep you signed in and remember a purchase. The details are in the [cookie policy](/cookies/)."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your rights",
+      "body": "You can ask what we hold about you, correct it or ask us to delete your account. Deletion removes your account data; clips you already downloaded are yours to keep. Write through the [contact form](/contact/) from your account's email."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

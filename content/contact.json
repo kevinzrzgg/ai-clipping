@@ -1,0 +1,55 @@
+{
+  "title": "Contact AI Clipping",
+  "description": "Write to AI Clipping about a clip that looks wrong, a missing feature, a plan or billing question, or a privacy request. Here is what to include.",
+  "h1": "Contact AI Clipping",
+  "heroText": "Use the form on this page to reach the person who runs AI Clipping. Messages arrive in the site's own inbox and are read in order. Tell us what you were doing and what happened, and you will get a reply by email.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these kinds. Including the details listed saves a round of questions.",
+      "items": [
+        {
+          "title": "A clip that looks wrong",
+          "body": "Include the video's length and format, the clip's start and end time, and what you expected instead. Do not send the video itself unless we ask."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say which step it belongs to: dropping the file, reading the speech, choosing the segments, or downloading. Describe the result you wanted."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the plan name, the date of the charge and the email used at checkout. For refunds, the [refund policy](/refund/) lists what qualifies."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Include the email tied to your account. You can ask what is stored about you, or ask for it to be deleted; the [privacy policy](/privacy/) explains what that covers."
+        }
+      ]
+    },
+    {
+      "id": "not-helped",
+      "title": "What we cannot help with",
+      "body": "Some requests need someone else.",
+      "items": [
+        {
+          "title": "Recovering an original video",
+          "body": "The free tool never uploads your file, so we hold no copy of it. Look on your own device or backup."
+        },
+        {
+          "title": "Editing a downloaded clip",
+          "body": "Once a clip is saved as MP4, changes are made in your own video editor."
+        },
+        {
+          "title": "Accounts on other platforms",
+          "body": "Sign-in problems with YouTube, TikTok or a payment provider belong to that service's support."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage"
+  }
+}

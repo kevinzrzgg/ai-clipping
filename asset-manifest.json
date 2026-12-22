@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/podcast-recording.png",
+    "/images/vision-manifest.json",
+    "/images/entities/your-file.svg",
+    "/images/entities/account.svg",
+    "/images/entities/speed.svg",
+    "/images/entities/clip-titles.svg",
+    "/images/entities/cost.svg",
+    "/images/entities/when-the-allowance-is-used.svg",
+    "/images/entities/best-for.svg",
+    "/images/entities/where-the-video-is-processed.svg",
+    "/images/entities/sign-in.svg",
+    "/images/entities/long-videos.svg",
+    "/images/entities/how-long-the-minutes-last.svg",
+    "/images/entities/renewal.svg"
+  ],
+  "missing": []
+}

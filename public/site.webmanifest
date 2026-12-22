@@ -1,0 +1,16 @@
+{
+  "name": "AI Clipping",
+  "short_name": "AI Clipping",
+  "description": "Drop in a podcast, interview or stream and get vertical clips with captions, cut on full sentences. Free, runs in your browser, no upload.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e5f5c",
+  "theme_color": "#0e5f5c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

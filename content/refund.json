@@ -1,0 +1,42 @@
+{
+  "title": "Refund Policy: AI Clipping",
+  "description": "When AI Clipping refunds a plan or a minute pack: within 14 days of a first purchase with unused minutes, and how to ask.",
+  "h1": "AI Clipping refund policy",
+  "heroText": "This policy says when we refund a purchase on AI Clipping and how to ask. Plans and prices are on the [pricing page](/pricing/).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-qualifies",
+      "title": "What qualifies",
+      "body": "A purchase is refunded when all three conditions below are met.",
+      "items": [
+        {
+          "title": "Within 14 days",
+          "body": "You ask within 14 days of a first purchase of that plan or pack."
+        },
+        {
+          "title": "Minutes unused",
+          "body": "No cloud minutes from the purchase have been spent."
+        },
+        {
+          "title": "Request from your account email",
+          "body": "The request comes from the email used at checkout."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-refunded",
+      "title": "What is not refunded",
+      "body": "Renewal charges, purchases with any minutes used, and partly used minute packs are not refunded. Instead of a refund, you can cancel a subscription and use it to the end of the period paid."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write through the [contact form](/contact/) with the plan name, the date of the charge and your checkout email. Approved refunds go back to the original payment method within ten business days; your bank may take longer to show it. Your right to a refund under consumer law is not affected by this policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

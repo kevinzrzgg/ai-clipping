@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service: AI Clipping",
+  "description": "The terms for using AI Clipping: what the tool does, what you may do with your clips, your plans and the limits of our responsibility.",
+  "h1": "AI Clipping terms of service",
+  "heroText": "These terms govern your use of AI Clipping. By making clips or buying a plan you accept them. The site is independent and is not affiliated with YouTube, TikTok, Instagram, Stripe or any transcription provider it uses.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "AI Clipping turns a video you provide into short captioned clips. Speech recognition is automatic and can mishear words, so check a transcript before you publish it."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "You keep all rights to the videos you upload and the clips you make. You confirm that you own the video or have permission to use it, and that you are responsible for what you publish. Clips made on your device are not stored by us."
+    },
+    {
+      "id": "plans-and-cancellation",
+      "title": "Plans and cancellation",
+      "body": "Paid plans grant cloud minutes for a set period. Subscriptions renew automatically until cancelled, and you can cancel at any time from your account. Cancelling keeps your minutes to the end of the period already paid. Unused subscription minutes do not carry over; pack minutes never expire. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the service on material you have no right to, to break the law, to attack or overload the service, or to resell minutes as a service of your own. We may suspend an account that does."
+    },
+    {
+      "id": "liability",
+      "title": "Our responsibility",
+      "body": "The service is provided as is, without a guarantee of accuracy or uninterrupted availability. To the extent the law allows, our liability for any claim is limited to what you paid us in the twelve months before it. If any part of these terms is unenforceable, the rest still applies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
