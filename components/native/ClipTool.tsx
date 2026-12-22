@@ -117,7 +117,7 @@ export function ClipTool({ ui }: Props) {
                 <button type="button" className="clip-link" onClick={cancel}>{ui.clipCancel}</button>
               </div>
             ) : (
-              <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run} aria-disabled={!file || undefined}>{file ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
+              <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run} aria-disabled={!file && !badFile || undefined}>{file || badFile ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
             )}
             {!working && error ? <p className="clip-error" role="alert" data-error-message>{errorText}</p> : null}
           </div>
