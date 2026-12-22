@@ -21,6 +21,9 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a6f052db-bd3-ai-clipping.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a6f052db-bd3"
+PUBLIC_SALES_ALLOWED = "false"
+WAFFO_STORE_ID = "STO_6Oq6jOBiyAm2N0u1iO4uIz"
 
 [env.preview]
 name = "ai-clipping-preview"
@@ -41,6 +44,14 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a6f052db-bd3-ai-clipping.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_a6f052db-bd3"
+PUBLIC_SALES_ALLOWED = "false"
+WAFFO_STORE_ID = "STO_6Oq6jOBiyAm2N0u1iO4uIz"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-clipping-preview-db"
+database_id = "1027eac7-c89b-4719-9994-41bf9d693b92"
 
 [env.production]
 name = "ai-clipping"
@@ -61,3 +72,11 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a6f052db-bd3-ai-clipping.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a6f052db-bd3"
+PUBLIC_SALES_ALLOWED = "false"
+WAFFO_STORE_ID = "STO_6Oq6jOBiyAm2N0u1iO4uIz"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-clipping-db"
+database_id = "2ae34038-27e6-48f2-b18a-2666155f41de"

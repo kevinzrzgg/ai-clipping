@@ -8,53 +8,13 @@
       "label": "Make shorts free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Choose Creator",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Creator yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy the pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-300",
-      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Payments are processed by Stripe. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
+      "body": "Payments are processed by Waffo. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
       "items": [
         {
           "title": "Free",

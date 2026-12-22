@@ -1,0 +1,5 @@
+
+# prepared by the prebuild from scripts/media-runtime (large model files)
+public/__shipsite/media/
+.cache/
+shots/

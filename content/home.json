@@ -8,13 +8,6 @@
       "label": "Turn my video into shorts",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Creator for faster clips",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator"
     }
   ],
   "sections": [

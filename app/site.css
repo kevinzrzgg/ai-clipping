@@ -1,0 +1,136 @@
+/* The site's own look on top of the kit. Palette tokens live in globals.css; the kit's names are aliased here. */
+:root {
+  --text-muted: var(--muted);
+  --accent-ink: var(--accent);
+  --radius-control: var(--radius-sm);
+}
+
+/* The clip tool: one bounded frame; its controls are one family. */
+.clip-tool .ss-tool,
+[data-capability="clip-local-video"] .ss-tool { background: var(--surface); border-radius: var(--radius); }
+
+.clip-input { display: grid; gap: var(--gap); }
+.clip-drop { border-radius: var(--radius-sm); }
+.clip-drop .ss-drop {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  padding: 28px 24px;
+  text-align: center;
+  transition: border-color var(--motion, 160ms) ease, background-color var(--motion, 160ms) ease;
+}
+.clip-drop .ss-drop[data-over], .clip-drop.is-over .ss-drop, [data-capability].is-over .clip-drop .ss-drop {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.clip-drop-text { font-size: 20px; margin: 0 0 6px; font-family: var(--heading); }
+.clip-drop-hint, .clip-file-ready { color: var(--muted); margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.clip-file-ready { color: var(--text); font-weight: 600; margin-top: 10px; }
+.clip-file + .clip-file-ready { margin-top: 6px; }
+
+.clip-start.ss-primary, .clip-primary {
+  min-height: 56px; font-size: 19px; font-weight: 600; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.clip-primary { background: var(--accent); color: var(--on-accent); padding: 0 22px; }
+.clip-primary:hover { background: var(--text); color: var(--background); }
+
+.clip-secondary {
+  min-height: 44px; padding: 0 18px; font: inherit; font-weight: 600; color: var(--text);
+  background: transparent; border: 2px solid var(--line); border-radius: var(--radius-sm); cursor: pointer;
+}
+.clip-secondary:hover { background: var(--surface-alt); border-color: var(--text); }
+.clip-secondary:active { background: var(--line); color: var(--background); }
+.clip-secondary:disabled { opacity: .55; cursor: not-allowed; }
+
+.clip-link { background: none; border: 0; padding: 6px 2px; min-height: 32px; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: start; }
+.clip-link:hover { color: var(--text); }
+
+.clip-progress { display: grid; gap: 10px; }
+.clip-progress p { margin: 0; font-weight: 600; }
+.clip-bar { height: 10px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--line); overflow: hidden; }
+.clip-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 300ms ease; }
+
+.clip-error { margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--text); font-weight: 600; }
+
+.clip-results { display: grid; gap: var(--gap); }
+.clip-results-title { margin: 0; font-size: 24px; }
+.clip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+.clip-card { background: var(--background); border-radius: var(--radius-sm); padding: 20px; display: grid; gap: 14px; animation: clip-arrive 320ms ease both; }
+@keyframes clip-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .clip-card { animation: none; } }
+.clip-card-head { display: flex; gap: 14px; align-items: flex-start; }
+.clip-score { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+.clip-title { margin: 0; font-size: 20px; }
+.clip-meta { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.clip-reason { margin: 0; }
+.clip-card video { width: 100%; max-width: 240px; border-radius: var(--radius-sm); background: #000; display: block; }
+.clip-rendering { margin: 0; color: var(--muted); }
+.clip-card-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.clip-transcript summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.clip-transcript p { margin: 8px 0 0; color: var(--muted); max-height: 220px; overflow: auto; }
+
+.clip-tool select, [data-capability="clip-local-video"] select {
+  appearance: none; -webkit-appearance: none;
+  min-height: 48px; padding: 0 40px 0 14px; font: inherit; font-weight: 600; color: var(--text);
+  background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%238fd0c8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 2px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; width: 100%;
+}
+.clip-tool select:hover, [data-capability="clip-local-video"] select:hover { border-color: var(--text); }
+.clip-tool select:focus-visible, [data-capability="clip-local-video"] select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Sections and tables */
+.site-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.site-table th, .site-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.site-table caption { text-align: left; color: var(--muted); padding-bottom: 10px; }
+.ss-scroll { overflow-x: auto; }
+
+/* Chrome */
+.site-header .ss-header-row { min-height: 64px; }
+.site-footer-group h2 { margin: 0 0 12px; }
+.site-footer-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.site-footer-group a { display: inline-flex; align-items: center; min-height: 40px; }
+
+/* Contact form */
+.contact-form { display: grid; gap: var(--gap); max-width: 640px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; }
+.contact-form input, .contact-form textarea {
+  font: inherit; color: var(--text); background: var(--background);
+  border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; width: 100%;
+}
+.contact-form textarea { min-height: 160px; resize: vertical; }
+.contact-form input:hover, .contact-form textarea:hover { border-color: var(--text); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.contact-form .ss-primary { min-height: 56px; font-size: 19px; font-weight: 600; justify-self: start; padding: 0 28px; }
+.contact-status { margin: 0; font-weight: 600; min-height: 1.5em; }
+
+/* Inner pages: head band, plan cards, contact, page index */
+.inner-head { padding: 48px 0 40px; background: var(--surface); }
+.inner-head h1 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.08; text-wrap: balance; max-width: 18ch; }
+.inner-lead { margin: 0; max-width: 62ch; font-size: 19px; line-height: 1.5; color: var(--text); }
+.inner-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.inner-toc { padding-top: 32px; }
+.inner-toc p { margin: 0 0 8px; font-weight: 600; }
+.inner-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.inner-toc a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; min-height: 24px; display: inline-block; }
+.inner-toc a:hover { color: var(--text); }
+.contact-address { margin-bottom: 32px; max-width: 62ch; }
+.contact-address p { margin: 0 0 8px; }
+.contact-mail { font-size: 24px; font-weight: 600; color: var(--text); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.contact-small { color: var(--muted); }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch; }
+.plan-card { background: var(--surface); padding: 24px; border-radius: var(--radius); display: flex; flex-direction: column; }
+.plan-card h3 { margin: 0 0 8px; font-size: 22px; }
+.plan-price { margin: 0; font-family: var(--font-display); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan-price span { font-family: var(--font-text); font-size: 16px; color: var(--muted); margin-left: 6px; }
+.plan-alt, .plan-note { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.plan-body { margin: 12px 0 20px; flex: 1; }
+.plan-card .clip-primary { align-self: start; }
+@media (max-width: 640px) { .plan-card { padding: 20px; } .contact-mail { font-size: 20px; } }
+
+/* Contrast on the darker tool ground + small-screen fixes (build check 2026-12-22). */
+.ss-lead.lead { color: var(--muted); }
+.ss-tool-more > summary { color: var(--link); }
+.ss-scroll table { min-width: 560px; }
+.contact-form input, .contact-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+.ss-header-drawer { max-inline-size: calc(100vw - 32px); }

@@ -1,1 +1,8 @@
-{}
+{
+  "/images/podcast-recording.png": {
+    "src": "/images/derived/share/podcast-recording.2c01568b.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "2c01568b078233960a1a59f60f1b55163df54eadc47a8a1065ee49a0675c46c6"
+  }
+}
