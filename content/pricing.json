@@ -25,19 +25,19 @@
           "price": 12,
           "priceAlt": 10,
           "save": 17,
-          "body": "300 cloud audio minutes a month, for a weekly long video."
+          "body": "300 cloud audio minutes a month, enough for a weekly long video, with everything the free tool already does and the same captioned export."
         },
         {
           "title": "Studio",
           "price": 29,
           "priceAlt": 24,
           "save": 17,
-          "body": "Four times the Creator allowance: 1200 cloud audio minutes a month."
+          "body": "Four times the Creator allowance: 1200 cloud audio minutes a month, for a daily show, several channels, or one feature-length video at a time."
         },
         {
           "title": "300-Minute Pack",
           "once": 19,
-          "body": "300 cloud audio minutes that never expire, with no subscription: for one long project."
+          "body": "300 cloud audio minutes that never expire, with no subscription: for one long project, a backlog of episodes, or a month when your channel publishes more than your plan usually covers."
         }
       ]
     },
