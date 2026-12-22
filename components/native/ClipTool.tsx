@@ -3,7 +3,7 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { chooseClips, fmtTime, type Clip, type ClipLength } from "@/lib/clip-engine";
-import { CLIP_MAX_BYTES, ClipTranscribeError, isVideoFile, renderClip, runtimeReachable, transcribeVideo, type ClipPhase } from "@/lib/clip-transcriber";
+import { CLIP_MAX_BYTES, ClipTranscribeError, isVideoFile, renderClip, transcribeVideo, type ClipPhase } from "@/lib/clip-transcriber";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 export const TOOL_ID = "clip";
@@ -17,6 +17,7 @@ const MB_LIMIT = Math.round(CLIP_MAX_BYTES / (1024 * 1024));
 export function ClipTool({ ui }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [badFile, setBadFile] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const [phase, setPhase] = useState<ClipPhase | null>(null);
   const [done, setDone] = useState(0);
@@ -30,11 +31,11 @@ export function ClipTool({ ui }: Props) {
   const aborter = useRef<AbortController | null>(null);
 
   const working = phase !== null;
-  const state = working ? "working" : error ? "error" : clips.length ? "success" : "idle";
+  const state = working ? "working" : error || badFile ? "error" : note || clips.length ? "result" : "idle";
 
   const take = (picked: File | undefined | null) => {
     if (!picked) return;
-    setError(null); setClips([]); setRenders({});
+    setError(null); setClips([]); setRenders({}); setNote(null);
     if (!isVideoFile(picked)) { setBadFile(ui.clipWrongType); setFile(null); return; }
     if (picked.size > CLIP_MAX_BYTES) { setBadFile(formatMessage(ui.clipTooLarge, { limit: `${MB_LIMIT} MB` })); setFile(null); return; }
     setBadFile(null); setFile(picked);
@@ -44,13 +45,6 @@ export function ClipTool({ ui }: Props) {
 
   const onPhase = (next: ClipPhase, d?: number, t?: number) => { setPhase(next); if (t) { setTotal(t); setDone(d ?? 0); } };
   const failWith = (code: string) => { setError(code); setPhase(null); };
-  const messageFor = async (code: string): Promise<string> => {
-    if (code === "decode") return (await runtimeReachable()) ? ui.clipNoSpeech : ui.clipCouldNotLoad;
-    if (code === "could_not_load") return ui.clipCouldNotLoad;
-    if (code === "no_speech") return ui.clipNoSpeech;
-    if (code === "cancelled") return ui.clipCancelled;
-    return ui.clipGenericError;
-  };
 
   const run = async () => {
     if (!file) { input.current?.focus(); input.current?.click(); return; }
@@ -63,15 +57,16 @@ export function ClipTool({ ui }: Props) {
       onPhase("scoring");
       await new Promise((r) => setTimeout(r, 30));
       const found = chooseClips(segments, length, count);
-      if (!found.length) throw new ClipTranscribeError("no_speech", "no_clips");
+      if (!found.length) throw new ClipTranscribeError("no_clips", "no_clips");
       setClips(found);
       setPhase(null);
-    } catch (error) {
-      const code = error instanceof ClipTranscribeError ? error.code : "generic";
-      if (code === "no_speech" && controller.signal.aborted === false && error instanceof ClipTranscribeError && error.message === "no_clips") {
-        setError("no_clips");
-      } else failWith(code);
+    } catch (thrown) {
+      const code = thrown instanceof ClipTranscribeError ? thrown.code : "generic";
       setPhase(null);
+      if (code === "no_speech") setNote(ui.clipNoSpeech);
+      else if (code === "no_clips") setNote(formatMessage(ui.clipNoClips, { min: length === "long" ? 30 : 15 }));
+      else if (code === "cancelled") setNote(ui.clipCancelled);
+      else failWith(code);
     } finally { aborter.current = null; }
   };
   const cancel = () => { aborter.current?.abort(); };
@@ -97,11 +92,10 @@ export function ClipTool({ ui }: Props) {
     : phase === "scoring" ? ui.clipStageScoring : "";
   const progress = phase === "reading" ? 4 : phase === "loading" ? 10 : phase === "transcribing" ? 10 + Math.round((done / total) * 85) : phase === "scoring" ? 98 : 0;
   const errorMessages: Record<string, string> = {
-    could_not_load: ui.clipCouldNotLoad, no_speech: ui.clipNoSpeech, cancelled: ui.clipCancelled, generic: ui.clipGenericError,
+    decode: ui.clipCouldNotLoad, could_not_load: ui.clipCouldNotLoad, generic: ui.clipGenericError,
   };
-  const messageText = error ? errorMessages[error] ?? ui.clipGenericError : "";
-  const errorText = error === "no_clips" ? formatMessage(ui.clipNoClips, { min: length === "long" ? 30 : 15 }) : error ? messageText : null;
-  const errorCode = error === "no_clips" ? "no_clips" : error === "cancelled" ? "cancelled" : error === "no_speech" ? "no_speech" : error === "could_not_load" ? "runtime_unavailable" : error ? "decode_error" : undefined;
+  const errorText = error ? errorMessages[error] ?? ui.clipGenericError : null;
+  const errorCode = error === "could_not_load" ? "runtime_unavailable" : error ? "decode_error" : undefined;
 
   return (
     <div data-capability="clip-local-video" data-operation="clip" data-tool="clip-local-video" data-state={state} className={over ? "is-over" : undefined}>
@@ -109,7 +103,7 @@ export function ClipTool({ ui }: Props) {
         input={
           <div className="clip-input">
             <div className="clip-drop" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over}
-              file={<input ref={input} id="clip-file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
+              file={<input ref={input} id="clip-file" data-tool-input="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
               choose={ui.clipChoose}>
               <p className="clip-drop-text">{ui.clipDropText}</p>
               <p className="clip-drop-hint">{ui.clipDropHint}</p>
@@ -123,7 +117,7 @@ export function ClipTool({ ui }: Props) {
                 <button type="button" className="clip-link" onClick={cancel}>{ui.clipCancel}</button>
               </div>
             ) : (
-              <PrimaryAction className="clip-start" onClick={run} aria-disabled={!file || undefined}>{file ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
+              <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run} aria-disabled={!file || undefined}>{file ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
             )}
             {!working && error ? <p className="clip-error" role="alert" data-error-message>{errorText}</p> : null}
           </div>
@@ -161,8 +155,10 @@ export function ClipTool({ ui }: Props) {
                 );
               })}
             </ol>
-            {file ? <button type="button" className="clip-link clip-again" onClick={() => { setClips([]); setRenders([]); setError(null); }}>{ui.clipNew}</button> : null}
+            {file ? <button type="button" className="clip-link clip-again" onClick={() => { setClips([]); setRenders({}); setError(null); setNote(null); }}>{ui.clipNew}</button> : null}
           </div>
+        ) : note ? (
+          <div className="clip-note" data-tool-output={note}>{note}</div>
         ) : null}
         options={
           <Fields columns={2}>

@@ -8,7 +8,7 @@ import { MediaTranscriptionError } from "@/lib/media-transcription";
 const WINDOW = 20; // seconds per model pass; 20 s windows time reliably on speech over music
 
 export class ClipTranscribeError extends Error {
-  constructor(public code: "could_not_load" | "no_speech" | "decode" | "cancelled" | "generic", message: string) { super(message); }
+  constructor(public code: "could_not_load" | "no_speech" | "no_clips" | "decode" | "cancelled" | "generic", message: string) { super(message); }
 }
 
 export function isVideoFile(file: File) {

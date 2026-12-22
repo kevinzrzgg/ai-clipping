@@ -6,604 +6,310 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Clipping: Turn Long Videos into Shorts Free, In Your Browser",
-    "description": "Free AI clipping in your browser: drop a long video, get captioned 9:16 shorts cut on sentence boundaries, 15–60 seconds each. No sign-in, no watermark, no upload.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "39e63ec90ec2fdbd38466b5fde724cc2f32c941e0bc41c1e5fe7bd4b55cb1075",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:8d63d0e7c766aa69160bc11b75bec6ddbb63dbf1b3f8f4c940969d9b4ade1cc7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Clipping Pricing: Free on Your Device, Paid in the Cloud",
-    "description": "AI Clipping pricing: make shorts free on your own device, or pay for cloud minutes on long videos. Monthly, yearly and one-time pack plans.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "501573ba59b8b47025e2843f3d4f5ff0ca7235968de63ed8393d73d5ff1ded43",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:8f7ef379f0ce42324e37c47ffdf8b9371034db18dfc85c2b30f1c104fbd3c4b7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AI Clipping",
-    "description": "Write to AI Clipping about a clip that looks wrong, a missing feature, a plan or billing question, or a privacy request. Here is what to include.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7ab9646c46b72d3d71973af7769bf6d30dd32f0e8f4735ca93ade43f9a5d77b3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7e53b0b95d805958d7a6e0f12d7fb5fbc8899d31f3be81e7700e612bf2e34245",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy: AI Clipping",
-    "description": "How AI Clipping handles your video, your cloud audio and your account data: what runs on your device, what is sent to the server, and your choices.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6dd179c8558db1234257ed83b0e5df9f010beae322a084269a64bce5b7121331",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:12b0992e475e5c7b7beadfcfdb582efad968924dce0c8ec64278dcab2406ae92",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service: AI Clipping",
-    "description": "The terms for using AI Clipping: what the tool does, what you may do with your clips, your plans and the limits of our responsibility.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3c24622bd53f9b4c0ccb7a253eb255c335e72425f732f439da3d96bd562124dd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:71775756a3ff09d1710a059bef78b93a21cffeb01f22db2da4358dd1ac73325b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy: AI Clipping",
-    "description": "Which cookies AI Clipping sets: sign-in and purchase sessions only. No advertising or tracking cookies.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy: AI Clipping",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "784f19a4f23daa6bf6ea42d105051bf50b12533627154de699ad966763736879",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:98ee45c840c0456868a8b054c2617014f650cadfb767197b5e57938def5ce42f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy: AI Clipping",
-    "description": "When AI Clipping refunds a plan or a minute pack: within 14 days of a first purchase with unused minutes, and how to ask.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy: AI Clipping",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "045368d6a4ac1f4e009cdde652b5601d73c99ca6d9314d3e513b1bdf6407f627",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a01a8f902f59c1140cbdfe369a38cba5382a74adc489ffab54d951b82b27e336",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Clipping: Turn Long Videos into Shorts Free, In Your Browser",
+      "description": "Free AI clipping in your browser: drop a long video, get captioned 9:16 shorts cut on sentence boundaries, 15–60 seconds each. No sign-in, no watermark, no upload.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "39e63ec90ec2fdbd38466b5fde724cc2f32c941e0bc41c1e5fe7bd4b55cb1075",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:8d63d0e7c766aa69160bc11b75bec6ddbb63dbf1b3f8f4c940969d9b4ade1cc7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Clipping Pricing: Free on Your Device, Paid in the Cloud",
+      "description": "AI Clipping pricing: make shorts free on your own device, or pay for cloud minutes on long videos. Monthly, yearly and one-time pack plans.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "501573ba59b8b47025e2843f3d4f5ff0ca7235968de63ed8393d73d5ff1ded43",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:8f7ef379f0ce42324e37c47ffdf8b9371034db18dfc85c2b30f1c104fbd3c4b7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Clipping",
+      "description": "Write to AI Clipping about a clip that looks wrong, a missing feature, a plan or billing question, or a privacy request. Here is what to include.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7ab9646c46b72d3d71973af7769bf6d30dd32f0e8f4735ca93ade43f9a5d77b3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7e53b0b95d805958d7a6e0f12d7fb5fbc8899d31f3be81e7700e612bf2e34245",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy: AI Clipping",
+      "description": "How AI Clipping handles your video, your cloud audio and your account data: what runs on your device, what is sent to the server, and your choices.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6dd179c8558db1234257ed83b0e5df9f010beae322a084269a64bce5b7121331",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:12b0992e475e5c7b7beadfcfdb582efad968924dce0c8ec64278dcab2406ae92",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service: AI Clipping",
+      "description": "The terms for using AI Clipping: what the tool does, what you may do with your clips, your plans and the limits of our responsibility.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3c24622bd53f9b4c0ccb7a253eb255c335e72425f732f439da3d96bd562124dd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:71775756a3ff09d1710a059bef78b93a21cffeb01f22db2da4358dd1ac73325b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy: AI Clipping",
+      "description": "Which cookies AI Clipping sets: sign-in and purchase sessions only. No advertising or tracking cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy: AI Clipping",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "784f19a4f23daa6bf6ea42d105051bf50b12533627154de699ad966763736879",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:98ee45c840c0456868a8b054c2617014f650cadfb767197b5e57938def5ce42f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy: AI Clipping",
+      "description": "When AI Clipping refunds a plan or a minute pack: within 14 days of a first purchase with unused minutes, and how to ask.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy: AI Clipping",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "045368d6a4ac1f4e009cdde652b5601d73c99ca6d9314d3e513b1bdf6407f627",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a01a8f902f59c1140cbdfe369a38cba5382a74adc489ffab54d951b82b27e336",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0e5f5c",
-  "surface": "#14706c",
-  "text": "#eef7f5",
-  "accent": "#ffc857",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "tool stage first, then reading sections on the content colum",
-  "navigationModel": "brand to home, pricing and contact in the header, everything",
-  "heroComposition": "one compact title line over a workbench card that fills the",
-  "radiusFamily": "14px on the workbench, cards and photos; 10px on buttons and",
-  "buttonGeometry": "48px tall, 10px corners, flat amber with ink label; not read",
-  "surfaceTreatment": "panels one step lighter than the ground, flat, no border or",
-  "backgroundTexture": "none: flat deep teal; the only drawn marks are transcript ro",
-  "dataDisplay": "transcript cards with timecodes, tabular figures in the comp",
-  "iconLanguage": "single 2px line only for upload arrow, play wedge and pause",
-  "sectionSequence": [
-    "title-line",
-    "tool",
-    "short-answer",
-    "how-it-works",
-    "kinds-of-video",
-    "device-or-cloud",
-    "what-travels",
-    "limits",
-    "questions",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "press scales 0.97",
-    "stage word over one filling bar",
-    "result cards rise 8px and fade in"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1280,
-  "colors": {
     "background": "#0e5f5c",
     "surface": "#14706c",
     "text": "#eef7f5",
     "accent": "#ffc857",
-    "secondary": "#8fd0c8",
-    "gradient": {
-      "angle": 180,
-      "from": "#2b6c5b",
-      "to": "#567f5b"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "tool stage first, then reading sections on the content colum",
+    "navigationModel": "brand to home, pricing and contact in the header, everything",
+    "heroComposition": "one compact title line over a workbench card that fills the",
+    "radiusFamily": "14px on the workbench, cards and photos; 10px on buttons and",
+    "buttonGeometry": "48px tall, 10px corners, flat amber with ink label; not read",
+    "surfaceTreatment": "panels one step lighter than the ground, flat, no border or",
+    "backgroundTexture": "none: flat deep teal; the only drawn marks are transcript ro",
+    "dataDisplay": "transcript cards with timecodes, tabular figures in the comp",
+    "iconLanguage": "single 2px line only for upload arrow, play wedge and pause",
+    "sectionSequence": [
+      "title-line",
+      "tool",
+      "short-answer",
+      "how-it-works",
+      "kinds-of-video",
+      "device-or-cloud",
+      "what-travels",
+      "limits",
+      "questions",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "press scales 0.97",
+      "stage word over one filling bar",
+      "result cards rise 8px and fade in"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1280,
+    "colors": {
+      "background": "#0e5f5c",
+      "surface": "#14706c",
+      "text": "#eef7f5",
+      "accent": "#ffc857",
+      "secondary": "#8fd0c8",
+      "gradient": {
+        "angle": 180,
+        "from": "#2b6c5b",
+        "to": "#567f5b"
+      },
+      "font": "'Albert Sans', 'Helvetica Neue', Arial, sans-serif",
+      "headingFont": "'Young Serif', Georgia, serif"
     },
-    "font": "'Albert Sans', 'Helvetica Neue', Arial, sans-serif",
-    "headingFont": "'Young Serif', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact line that names the page's thing; nothing else",
-    "tool": "workbench card: full-width drop zone, one primary under it;",
-    "cards": "titled paragraphs on the panel tone, no icons",
-    "faq": "question at body weight 600, answer in reading text, no boxe"
-  },
-  "aestheticDirection": "sentence seam: deep teal monitor field, amber cut seams, ser",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "one compact line that names the page's thing; nothing else",
+      "tool": "workbench card: full-width drop zone, one primary under it;",
+      "cards": "titled paragraphs on the panel tone, no icons",
+      "faq": "question at body weight 600, answer in reading text, no boxe"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Cuts land where sentences end.",
-    "lede": "Drop a long video and get captioned vertical shorts, cut on complete sentences, free on your own device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "sentence seam: deep teal monitor field, amber cut seams, ser",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact title line, nothing else"
-      },
-      {
-        "type": "tool",
-        "variant": "workbench card filling the first screen: full-width drop zon",
-        "capability": "clip-local-video"
-      },
-      {
-        "type": "prose",
-        "source": "how-it-works"
-      },
-      {
-        "type": "steps",
-        "variant": "plain numbers at text size, one sentence each"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "titled paragraphs on the panel tone, no icons",
-                "source": "kinds-of-video"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 4,
-            "children": [
-              {
-                "type": "media",
-                "variant": "rounded frame, one quiet credit line"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "table",
-        "variant": "ink header, tabular figures, panel rows",
-        "source": "device-or-cloud"
-      },
-      {
-        "type": "cards",
-        "variant": "titled paragraphs, quieter headings",
-        "source": "what-travels"
-      },
-      {
-        "type": "prose",
-        "source": "limits"
-      },
-      {
-        "type": "faq",
-        "variant": "question in body weight 600, answer in reading text, no boxe"
-      },
-      {
-        "type": "actions",
-        "variant": "one filled button using the tool's verb, anchored to the too",
-        "source": "start"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one line, nothing else"
-        },
-        {
-          "type": "cards",
-          "variant": "four plan cards side by side on one screen: monthly/yearly t",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "rows grouped under small headings, recommended column tinted",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed questions, reading answers",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Cuts land where sentences end.",
+      "lede": "Drop a long video and get captioned vertical shorts, cut on complete sentences, free on your own device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one line, nothing else"
-        },
-        {
-          "type": "form",
-          "variant": "plain bordered fields, one amber send button, status line un",
-          "capability": "contact-message",
-          "children": [
-            {
-              "type": "input",
-              "label": "Your name",
-              "name": "name",
-              "required": true,
-              "inputType": "text"
-            },
-            {
-              "type": "input",
-              "label": "Email",
-              "name": "email",
-              "required": true,
-              "inputType": "email"
-            },
-            {
-              "type": "textarea",
-              "label": "What happened",
-              "name": "message",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "titled paragraphs",
-          "source": "what-to-write"
-        },
-        {
-          "type": "cards",
-          "variant": "titled paragraphs, quieter headings",
-          "source": "not-helped"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "on-your-device"
-        },
-        {
-          "type": "prose",
-          "source": "cloud-minutes"
-        },
-        {
-          "type": "prose",
-          "source": "accounts-and-payment"
-        },
-        {
-          "type": "prose",
-          "source": "cookies"
-        },
-        {
-          "type": "prose",
-          "source": "your-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "your-content"
-        },
-        {
-          "type": "prose",
-          "source": "plans-and-cancellation"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "third-party"
-        },
-        {
-          "type": "prose",
-          "source": "your-controls"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-qualifies"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-not-refunded"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -681,440 +387,756 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line, nothing else"
+          },
+          {
+            "type": "cards",
+            "variant": "four plan cards side by side on one screen: monthly/yearly t",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "rows grouped under small headings, recommended column tinted",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions, reading answers",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line, nothing else"
+          },
+          {
+            "type": "form",
+            "variant": "plain bordered fields, one amber send button, status line un",
+            "capability": "contact-message",
+            "children": [
+              {
+                "type": "input",
+                "label": "Your name",
+                "name": "name",
+                "required": true,
+                "inputType": "text"
+              },
+              {
+                "type": "input",
+                "label": "Email",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
+              },
+              {
+                "type": "textarea",
+                "label": "What happened",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "titled paragraphs",
+            "source": "what-to-write"
+          },
+          {
+            "type": "cards",
+            "variant": "titled paragraphs, quieter headings",
+            "source": "not-helped"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "on-your-device"
+          },
+          {
+            "type": "prose",
+            "source": "cloud-minutes"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-and-payment"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "your-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "your-content"
+          },
+          {
+            "type": "prose",
+            "source": "plans-and-cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "third-party"
+          },
+          {
+            "type": "prose",
+            "source": "your-controls"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-qualifies"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-not-refunded"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line, nothing else"
+          },
+          {
+            "type": "tool",
+            "variant": "workbench card filling the first screen: full-width drop zon",
+            "capability": "clip-local-video"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbers at text size, one sentence each"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "titled paragraphs on the panel tone, no icons",
+                    "source": "kinds-of-video"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "rounded frame, one quiet credit line"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "ink header, tabular figures, panel rows",
+            "source": "device-or-cloud"
+          },
+          {
+            "type": "cards",
+            "variant": "titled paragraphs, quieter headings",
+            "source": "what-travels"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "faq",
+            "variant": "question in body weight 600, answer in reading text, no boxe"
+          },
+          {
+            "type": "actions",
+            "variant": "one filled button using the tool's verb, anchored to the too",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a message",
-    "summary": "Validates and trims the contact form fields, then hands the message to the site's contact route.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim"
+    {
+      "id": "contact-message",
+      "title": "Send a message",
+      "summary": "Validates and trims the contact form fields, then hands the message to the site's contact route.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ]
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site's server; nothing else is sent.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "What happened",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Status"
+        }
+      ],
+      "states": {
+        "idle": "form empty",
+        "working": "sending",
+        "success": "message sent status line",
+        "error": "field highlighted with message",
+        "empty": "nothing typed"
+      },
+      "validation": [
+        {
+          "id": "message-length",
+          "rule": "message.length = 20",
+          "message": "Tell us a little more, at least 20 characters."
+        }
+      ],
+      "limits": {
+        "notes": "no attachment"
+      },
+      "telemetry": [
+        "contact-sent"
       ]
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes to the site's server; nothing else is sent.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Email",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "What happened",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Status"
-      }
-    ],
-    "states": {
-      "idle": "form empty",
-      "working": "sending",
-      "success": "message sent status line",
-      "error": "field highlighted with message",
-      "empty": "nothing typed"
-    },
-    "validation": [
-      {
-        "id": "message-length",
-        "rule": "message.length = 20",
-        "message": "Tell us a little more, at least 20 characters."
-      }
-    ],
-    "limits": {
-      "notes": "no attachment"
-    },
-    "telemetry": [
-      "contact-sent"
-    ]
-  }
-],
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "clip-local-video",
-    "title": "AI Clipping",
-    "jtbd": "Given a local video file (MP4, MOV or WebM) the visitor drops in, the tool transcribes the speech on the visitor's device with timestamps, scores sentences to pick complete-thought segments of 15-60 seconds, and renders each as a captioned",
-    "inputs": [
-      {
-        "id": "file",
-        "kind": "file",
-        "label": "Drop a video",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Clips",
-      "description": "A value: on success a JSON list of clips (start, end, text, hook); otherwise one line saying why no clip was made"
-    },
-    "acceptance": [
-      {
-        "id": "rejects-non-video",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "MP4, MOV or WebM"
-          }
-        ],
-        "files": {
-          "file": {
-            "name": "sample.txt",
-            "mimeType": "text/plain",
-            "base64": "c2FtcGxlIHRleHQ="
-          }
+    {
+      "id": "clip-local-video",
+      "title": "AI Clipping",
+      "jtbd": "Given a local video file (MP4, MOV or WebM) the visitor drops in, the tool transcribes the speech on the visitor's device with timestamps, scores sentences to pick complete-thought segments of 15-60 seconds, and renders each as a captioned",
+      "inputs": [
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "Drop a video",
+          "required": true
         }
+      ],
+      "output": {
+        "label": "Clips",
+        "description": "A value: on success a JSON list of clips (start, end, text, hook); otherwise one line saying why no clip was made"
       },
-      {
-        "id": "no-speech-video",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "No speech"
+      "acceptance": [
+        {
+          "id": "rejects-non-video",
+          "given": {},
+          "expectedState": "error",
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "MP4, MOV or WebM"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.txt",
+              "mimeType": "text/plain",
+              "base64": "c2FtcGxlIHRleHQ="
+            }
           }
-        ],
-        "files": {
-          "file": {
-            "name": "silent.mp4",
-            "mimeType": "video/mp4",
-            "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc29tBmlzAW1vbDFhMDIAAAAAAAQA"
+        },
+        {
+          "id": "no-speech-video",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No speech"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "silent.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc29tBmlzAW1vbDFhMDIAAAAAAAQA"
+            }
+          }
+        },
+        {
+          "id": "error-stops",
+          "given": {},
+          "expectedState": "error",
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "could not load"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "silent.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc29tBmlzAW1vbDFhMDIAAAAAAAQA"
+            }
           }
         }
-      },
-      {
-        "id": "error-stops",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "could not load"
-          }
-        ],
-        "files": {
-          "file": {
-            "name": "silent.mp4",
-            "mimeType": "video/mp4",
-            "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc29tBmlzAW1vbDFhMDIAAAAAAAQA"
-          }
-        }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Transcription and rendering run in your browser; your file is not uploaded. The speech model (about 40 MB) downloads the first time you press the button."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Given a local video file (MP4, MOV or WebM) the visitor drops in, the tool transcribes the speech on the visitor's device with timestamps, scores sentences to pick complete-thought segments of 15-60 seconds, and renders each as a captioned vertical 9:16 MP4 the visitor can download."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Transcription and rendering run in your browser; your file is not uploaded. The speech model (about 40 MB) downloads the first time you press the button."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a local video file (MP4, MOV or WebM) the visitor drops in, the tool transcribes the speech on the visitor's device with timestamps, scores sentences to pick complete-thought segments of 15-60 seconds, and renders each as a captioned vertical 9:16 MP4 the visitor can download."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1bac2c4f5db80a51232c86c782d8577b659c6c0c1a6fe6e12dd4ecd7d34dbd1b",
   "assetPlan": [
-  {
-    "path": "/images/podcast-recording.png",
-    "subject": "a person speaking into a podcast microphone",
-    "purpose": "",
-    "alt": "A person speaking into a microphone while recording a podcast",
-    "source": "https://images.pexels.com/photos/41555615/pexels-photo-41555615.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/professional-studio-microphone-in-recording-booth-41555615/",
-    "license": "pexels-license",
-    "attribution": "Dan Davison via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "kinds-of-video",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "rounded 14px frame at column width with one quiet credit line, left on the teal ground without a border"
-  },
-  {
-    "path": "/images/entities/your-file.svg",
-    "subject": "Your file",
-    "purpose": "",
-    "alt": "Your file",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Your file",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/account.svg",
-    "subject": "Account",
-    "purpose": "",
-    "alt": "Account",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Account",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/speed.svg",
-    "subject": "Speed",
-    "purpose": "",
-    "alt": "Speed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Speed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/clip-titles.svg",
-    "subject": "Clip titles",
-    "purpose": "",
-    "alt": "Clip titles",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Clip titles",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cost.svg",
-    "subject": "Cost",
-    "purpose": "",
-    "alt": "Cost",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cost",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/when-the-allowance-is-used.svg",
-    "subject": "When the allowance is used",
-    "purpose": "",
-    "alt": "When the allowance is used",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "When the allowance is used",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/best-for.svg",
-    "subject": "Best for",
-    "purpose": "",
-    "alt": "Best for",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Best for",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-the-video-is-processed.svg",
-    "subject": "Where the video is processed",
-    "purpose": "",
-    "alt": "Where the video is processed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Where the video is processed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/long-videos.svg",
-    "subject": "Long videos",
-    "purpose": "",
-    "alt": "Long videos",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Long videos",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/how-long-the-minutes-last.svg",
-    "subject": "How long the minutes last",
-    "purpose": "",
-    "alt": "How long the minutes last",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "How long the minutes last",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/renewal.svg",
-    "subject": "Renewal",
-    "purpose": "",
-    "alt": "Renewal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Renewal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/podcast-recording.png",
+      "subject": "a person speaking into a podcast microphone",
+      "purpose": "",
+      "alt": "A person speaking into a microphone while recording a podcast",
+      "source": "https://images.pexels.com/photos/41555615/pexels-photo-41555615.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/professional-studio-microphone-in-recording-booth-41555615/",
+      "license": "pexels-license",
+      "attribution": "Dan Davison via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "kinds-of-video",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "rounded 14px frame at column width with one quiet credit line, left on the teal ground without a border"
+    },
+    {
+      "path": "/images/entities/your-file.svg",
+      "subject": "Your file",
+      "purpose": "",
+      "alt": "Your file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Your file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/account.svg",
+      "subject": "Account",
+      "purpose": "",
+      "alt": "Account",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Account",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/speed.svg",
+      "subject": "Speed",
+      "purpose": "",
+      "alt": "Speed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Speed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/clip-titles.svg",
+      "subject": "Clip titles",
+      "purpose": "",
+      "alt": "Clip titles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Clip titles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cost.svg",
+      "subject": "Cost",
+      "purpose": "",
+      "alt": "Cost",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cost",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/when-the-allowance-is-used.svg",
+      "subject": "When the allowance is used",
+      "purpose": "",
+      "alt": "When the allowance is used",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "When the allowance is used",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/best-for.svg",
+      "subject": "Best for",
+      "purpose": "",
+      "alt": "Best for",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Best for",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-the-video-is-processed.svg",
+      "subject": "Where the video is processed",
+      "purpose": "",
+      "alt": "Where the video is processed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where the video is processed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/long-videos.svg",
+      "subject": "Long videos",
+      "purpose": "",
+      "alt": "Long videos",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Long videos",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/how-long-the-minutes-last.svg",
+      "subject": "How long the minutes last",
+      "purpose": "",
+      "alt": "How long the minutes last",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "How long the minutes last",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renewal.svg",
+      "subject": "Renewal",
+      "purpose": "",
+      "alt": "Renewal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renewal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#0e5f5c;--surface:#14706c;--surface-alt:#0b5451;--text:#eef7f5;--accent:#ffc857;--on-accent:#14201f;--line:#8fd0c8;--muted:#b9dcd7;--radius:14px}\nbody{background:var(--background);color:var(--text);line-height:1.6}\n.ss-tool{background:var(--surface);border-radius:14px}\n.ss-tool-more summary{color:var(--muted)}\n.ss-tool-more summary:hover{color:var(--text)}\n.ss-drop{border:2px dashed var(--line);background:var(--surface-alt);border-radius:10px;color:var(--text)}\n.ss-drop:hover{background:#0d5b57;border-color:#b9e6df}\n.ss-drop.is-over,.ss-drop:active{border:3px solid var(--accent);background:#0d5b57}\n.ss-drop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.ss-choose{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:10px}\n.ss-choose:hover{background:#1b7f7a}\n.ss-choose:active{background:#0d5b57}\n.ss-choose:focus-visible,.ss-primary:focus-visible,.ss-secondary:focus-visible{outline:3px solid #eef7f5;outline-offset:3px}\n.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:10px}\n.ss-secondary:hover{border-color:var(--accent);background:#1b7f7a}\n.ss-secondary:active{background:#0d5b57}\n.ss-secondary:disabled{opacity:.55;cursor:not-allowed;border-color:#5f9a94}\n.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:10px}\n.ss-primary:hover{background:#ffd27a}\n.ss-primary:active{background:#e0a93c;transform:scale(.98)}\n.ss-primary[aria-disabled=true]{background:#a8874a;color:#1c2b29}\n.ss-primary[aria-disabled=true]:hover{background:#a8874a}\n.ss-field-control{background:#0b5451;border:2px solid var(--line);border-radius:10px;color:var(--text)}\n.ss-field-control:hover{border-color:#b9e6df}\n.ss-field-control:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:2px}\n.seam{background:var(--accent);width:3px;border-radius:2px}\n.is-playing .play-label::before{content:'Pause '}\n.play-label::before{content:'Play '}\n.is-playing .ss-secondary.play{background:#a8874a;color:#1c2b29;border-color:#ffc857}\n[data-state=working] .ss-result,[data-state=ready] .ss-result{display:none}\n[data-state=working] .ss-drop{display:none}\n[data-state=working] .file-row{display:flex}\n.file-row{display:none}\n.ss-progress{background:#0b5451;border-radius:6px;height:12px;border:1px solid var(--line)}\n.ss-progress>span{display:block;background:var(--accent);height:100%;border-radius:5px}\n.ss-clip{background:var(--surface-alt);border-radius:12px}\n.ss-clip:hover{background:#0d5b57}\n.ss-wave{background:#1b7f7a;border-radius:4px}\n[data-state=result] .ss-result>*{animation:clip-in .4s cubic-bezier(.3,0,.2,1) both}\n@keyframes clip-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "clip-local-video"
+    "executableCapabilityIds": [
+      "contact-message",
+      "clip-local-video"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"],
   "ogImage": "/images/podcast-recording.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "AI Clipping",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "AI Clipping",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Clipping is an independent site run by its owner. Free clipping runs entirely on your device; paid plans buy cloud audio minutes. Write to the address above.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "AI Clipping is an independent site run by its owner. Free clipping runs entirely on your device; paid plans buy cloud audio minutes. Write to the address above."
 }

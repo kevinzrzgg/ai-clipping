@@ -52,6 +52,7 @@
 .clip-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 300ms ease; }
 
 .clip-error { margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--text); font-weight: 600; }
+.clip-note { margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--text); }
 
 .clip-results { display: grid; gap: var(--gap); }
 .clip-results-title { margin: 0; font-size: 24px; }
