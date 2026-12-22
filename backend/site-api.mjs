@@ -34,24 +34,33 @@ export async function handleSiteApi(request, env, ctx) {
   // ---- contact ---------------------------------------------------------
   if (route === "POST /api/_site/contact") {
     if (!db) return fail("not_configured", 503);
+    // At most 5 messages per IP per rolling hour (contact_rate, migrations/0002).
     const ip = request.headers.get("cf-connecting-ip") || "0.0.0.0";
-    const bucket = Math.floor(Date.now() / 60000);
-    const key = await sha256(`${ip}:${bucket}`);
-    try {
-      const hit = await db.prepare("INSERT INTO pay_events (id, applied_at) VALUES (?, ?)").bind(`rl:${key}`, new Date().toISOString()).run();
-      void hit;
-    } catch {
-      return fail("rate_limited", 429);
-    }
-    await db.prepare("DELETE FROM pay_events WHERE id LIKE 'rl:%' AND applied_at < ?").bind(new Date(Date.now() - 120000).toISOString()).run();
+    const hourAgo = new Date(Date.now() - 3600000).toISOString();
+    const recent = await db.prepare("SELECT COUNT(*) AS n FROM contact_rate WHERE ip = ? AND at > ?").bind(ip, hourAgo).first();
+    if ((recent?.n ?? 0) >= 5) return fail("rate_limited", 429);
+    // The form posts FormData; the API also accepts JSON, so both reach the owner's inbox table.
     let body;
-    try { body = await request.json(); } catch { return fail("bad_request", 400); }
+    try {
+      const type = request.headers.get("content-type") || "";
+      if (type.includes("application/json")) body = await request.json();
+      else {
+        const form = await request.formData();
+        body = Object.fromEntries([...form.entries()].map(([k, v]) => [k, typeof v === "string" ? v : ""]));
+      }
+    } catch (e) { return json({ error: "bad_request", detail: String(e?.message || e) }, 400); }
     const email = clean(body?.email).slice(0, 200);
     const message = clean(body?.message).slice(0, 10000);
     if (!validEmail(email) || message.length < 5) return fail("invalid_input", 400);
-    const id = crypto.randomUUID();
-    await db.prepare("INSERT INTO contact_messages (id, created_at, email, name, subject, message, page) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .bind(id, new Date().toISOString(), email, clean(body?.name).slice(0, 120) || null, clean(body?.subject).slice(0, 200) || null, message, clean(body?.page).slice(0, 200) || null).run();
+    const now = new Date().toISOString();
+    await db.batch([
+      db.prepare("DELETE FROM contact_rate WHERE at < ?").bind(new Date(Date.now() - 86400000).toISOString()),
+      db.prepare("INSERT INTO contact_rate (ip, at) VALUES (?, ?)").bind(ip, now)
+    ]);
+    // shipsite_contact_messages is the shape the owner's Studio inbox reads: id msg_ + 16 lowercase hex.
+    const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    await db.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, clean(body?.page).slice(0, 200) || "/", JSON.stringify({ name: clean(body?.name).slice(0, 120), email, message }), now).run();
     return json({ ok: true, id });
   }
 

@@ -55,10 +55,10 @@ export default function PricingPage({ content, sections: _sections, ...rest }: N
                 <p className="plan-alt">${plan.yearlyMonthly}{ui.plansPerMonth} {ui.plansBilledYearly}{plan.save ? ` · ${plan.save}%` : ""}</p>
               ) : null}
               <p className="plan-body">{plan.body}</p>
-              {plan.once ? <p className="plan-note">{ui.plansSalesPaused}</p> : <p className="plan-note">{ui.plansSalesPaused}</p>}
             </article>
           ))}
         </div>
+        <p className="plan-note">{ui.plansSalesPaused}</p>
       </Section>
     </InnerPage>
   );

@@ -125,6 +125,7 @@
 .plan-price { margin: 0; font-family: var(--font-display); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
 .plan-price span { font-family: var(--font-text); font-size: 16px; color: var(--muted); margin-left: 6px; }
 .plan-alt, .plan-note { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.plan-grid + .plan-note { margin-top: 16px; }
 .plan-body { margin: 12px 0 20px; flex: 1; }
 .plan-card .clip-primary { align-self: start; }
 @media (max-width: 640px) { .plan-card { padding: 20px; } .contact-mail { font-size: 20px; } }

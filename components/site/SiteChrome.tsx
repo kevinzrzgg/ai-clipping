@@ -72,7 +72,7 @@ export default function SiteChrome({ children, language, path }: { children: Rea
     <>
       <a className="ss-skip" href="#ss-main">{ui.skipToContent}</a>
       <SiteHeader config={config} language={language} currentPath={path} />
-      <main id="ss-main">{children}</main>
+      <main id="ss-main" tabIndex={-1}>{children}</main>
       <SiteFooter language={language} />
     </>
   );
