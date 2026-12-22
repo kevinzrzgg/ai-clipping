@@ -18,19 +18,26 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Clips are rendered on your own device with no sign-in and no count, as captioned 9:16 MP4 files."
+          "body": "Clips are rendered on your own device with no sign-in and no count, as captioned 9:16 MP4 files."
         },
         {
           "title": "Creator",
-          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). 300 cloud audio minutes a month, for a weekly long video."
+          "price": 12,
+          "priceAlt": 10,
+          "save": 17,
+          "body": "300 cloud audio minutes a month, for a weekly long video."
         },
         {
           "title": "Studio",
-          "body": "$29 a month, or $290 billed yearly (about $24 a month, save 17%). Four times the Creator allowance: 1200 cloud audio minutes a month."
+          "price": 29,
+          "priceAlt": 24,
+          "save": 17,
+          "body": "Four times the Creator allowance: 1200 cloud audio minutes a month."
         },
         {
           "title": "300-Minute Pack",
-          "body": "$19 once. 300 cloud audio minutes that never expire, with no subscription: for one long project."
+          "once": 19,
+          "body": "300 cloud audio minutes that never expire, with no subscription: for one long project."
         }
       ]
     },

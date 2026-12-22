@@ -18,44 +18,26 @@
       "steps": [
         {
           "title": "Add your video",
-          "body": "Drop an MP4, MOV or WebM file from your computer into the tool. It can be a podcast episode, an interview, a webinar recording or a livestream replay. Files up to 2 GB fit in the free path."
+          "body": "Drop an MP4, MOV or WebM file from your computer into the tool: a podcast, interview, webinar or livestream replay up to 2 GB."
         },
         {
           "title": "The speech is transcribed",
-          "body": "Your computer listens to the audio and writes down each sentence with the moment it starts and ends. This is the slowest stage, and the wait grows with the length of the video."
+          "body": "Your computer writes down each sentence with its start and end time — the slowest stage, and the wait grows with the video's length."
         },
         {
           "title": "Sentences are scored",
-          "body": "Every sentence gets a score for how well it stands on its own: a clear claim, an answer to a question, the payoff of a story. Runs of well-scored sentences that hold one idea rise to the top."
+          "body": "Every sentence is scored for how well it stands on its own, and the runs that hold one idea rise to the top."
         },
         {
           "title": "Clips are cut and captioned",
-          "body": "The best runs become segments of 15 to 60 seconds. Each cut lands on sentence boundaries, so a short opens where a thought begins and closes where it ends. Local rendering then places the picture in a vertical frame, adds the words as auto captions, and writes each clip as an MP4."
+          "body": "The best runs become 15–60 second cuts on sentence boundaries, rendered locally as captioned vertical MP4s you download."
         }
       ]
     },
     {
       "id": "kinds-of-video",
       "title": "Which long videos clip well",
-      "body": "AI clipping pays off most on video where people talk for a long time and say a few things worth keeping.",
-      "items": [
-        {
-          "title": "Podcast clips",
-          "body": "An hour between two or three microphones holds many exchanges that make sense on their own. These are the easiest shorts to find."
-        },
-        {
-          "title": "Interviews and webinars",
-          "body": "One question and its answer already form a complete thought, so the speaker's best explanation often becomes a short without any editing."
-        },
-        {
-          "title": "Livestream replays",
-          "body": "A three-hour stream holds a few moments worth keeping and a lot of chatter in between. Scoring the sentences lifts out the former."
-        },
-        {
-          "title": "Long videos to shorts from your own channel",
-          "body": "Export an uploaded video, drop the file in, and get several Shorts ready to post on that same channel."
-        }
-      ]
+      "body": "Long, talky recordings pay off most: podcast episodes, interviews, webinars and livestream replays hold exchanges that make sense on their own, and an exported video from your own channel comes back as several Shorts ready to post."
     },
     {
       "id": "device-or-cloud",
@@ -121,19 +103,19 @@
       "items": [
         {
           "title": "A hook from the first line",
-          "body": "Because each short opens on a sentence boundary, the viewer hears a full statement straight away instead of the end of one. Read the first line of each candidate: if it only makes sense with the minute before it, leave that short out."
+          "body": "Read the first line of each candidate: if it only makes sense with the minute before it, leave that short out."
         },
         {
           "title": "A length platforms accept",
-          "body": "YouTube Shorts can run up to three minutes and take uploads up to 1080p, as [YouTube's Help page](https://support.google.com/youtube/answer/10059070?hl=en) states. Every clip is shorter than that ceiling and exported at 1080p, so it needs no trimming or re-sizing before upload."
+          "body": "Every clip runs 15–60 seconds at 1080p, inside what [YouTube Shorts accepts](https://support.google.com/youtube/answer/10059070?hl=en) (up to three minutes), so it needs no trimming or re-sizing before upload."
         },
         {
           "title": "Auto captions you can trust after a skim",
-          "body": "Words on screen keep a muted viewer watching. Here they come from the same transcript that chose the cut, so they line up with the spoken sentences. Names and unusual words can be misheard, so skim the captions before you post."
+          "body": "They come from the same transcript that chose the cut, so they line up with the speech; skim them for misheard names and unusual words before you post."
         },
         {
           "title": "Sound quality carries through",
-          "body": "Clear speech gives a cleaner transcript, and a cleaner transcript gives cleaner cuts and cleaner captions. A recording made with lapel or desk microphones will outperform one made with a camera mic across the room."
+          "body": "Clear speech makes a cleaner transcript, cleaner cuts and cleaner captions — a lapel or desk microphone beats a camera mic across the room."
         }
       ]
     },
@@ -144,7 +126,7 @@
       "items": [
         {
           "title": "It needs a desktop browser",
-          "body": "Recent browsers such as Chrome or Edge can encode video on the device itself, with hardware acceleration, as [the browser documentation at MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API) describes. On a phone the same job is slow and may not finish on a full episode, so use a computer for long files."
+          "body": "Recent Chrome or Edge [encode video on the device itself, with hardware acceleration](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API); on a phone the job is slow and may not finish on a full episode, so use a computer for long files."
         }
       ]
     },

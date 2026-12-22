@@ -25,8 +25,20 @@ export default function PricingPage({ content, sections: _sections, ...rest }: N
   const ui = uiStringsFor(props.config.language);
   const plans = ((content.sections ?? []) as SectionCopy[]).find((section) => section.id === "plans");
   const items = (plans?.items ?? []).map((item) => {
-    const copy = typeof item === "string" ? { title: "", body: item } : (item as { title?: string; body?: string });
-    return { title: copy.title ?? "", body: copy.body ?? "", ...planFigures(copy.body ?? "") };
+    const copy = typeof item === "string"
+      ? { title: "", body: item }
+      : (item as { title?: string; body?: string; price?: number; priceAlt?: number; save?: number; once?: number });
+    const figures = planFigures(copy.body ?? "");
+    // The numbers live in the card header alone; the body copy never repeats them.
+    return {
+      title: copy.title ?? "",
+      body: copy.body ?? "",
+      monthly: copy.price ?? figures.monthly,
+      yearlyMonthly: copy.priceAlt ?? figures.yearlyMonthly,
+      save: copy.save ?? figures.save,
+      once: copy.once ?? figures.once,
+      minutes: figures.minutes,
+    };
   });
   const [free, ...paid] = items;
   return (
