@@ -1,0 +1,123 @@
+{
+  "title": "Free AI Clip Maker: Make Clips for Free with AI",
+  "description": "What a free AI clip maker does, how the upload → auto-clip → export workflow runs on your device, where free ends and paid starts, and how to start in Ai Clipping.",
+  "h1": "Free AI Clip Maker: How to Make Clips for Free with AI",
+  "heroText": "A free AI clip maker takes one long talking video and hands back short, captioned vertical clips you can post the same day. Ai Clipping does this without an account, without a subscription and without uploading your video: [open the tool](/) and drop a file to see it work.",
+  "ctas": [
+    {
+      "label": "Make clips free now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a free AI clip maker actually does",
+      "body": "A free AI clip maker is a tool that turns one long talking video — a podcast, an interview, a stream, a lecture — into short vertical clips, and does it without charging you or asking you to sign up. The output is built for Shorts, Reels and TikTok: each clip is a captioned 9:16 vertical video, cut on complete sentences and running between 15 and 60 seconds. The AI part is the judgement work a human editor would otherwise do by hand: listening to the whole video, deciding which moments are worth posting, and cutting exactly where a sentence starts and ends so no clip begins or ends mid-word."
+    },
+    {
+      "id": "workflow",
+      "title": "The free workflow, step by step",
+      "body": "Every free clip maker runs the same four stages, and in Ai Clipping all four happen in your browser:",
+      "items": [
+        {
+          "title": "1. Drop a local video file",
+          "body": "You drop a video file from your own computer — MP4, MOV or WebM, up to 2 GB. The file is read directly from your disk; there is no upload step to wait through first."
+        },
+        {
+          "title": "2. On-device transcription with timestamps",
+          "body": "The tool transcribes the speech and records a timestamp for every sentence, so the transcript and the video stay in sync."
+        },
+        {
+          "title": "3. Sentences scored, highlights selected",
+          "body": "Each sentence is scored for clip-worthiness and the strongest stretches are selected as highlights, always starting and ending on sentence boundaries."
+        },
+        {
+          "title": "4. Export captioned vertical MP4 clips",
+          "body": "The selected highlights are rendered as captioned 9:16 vertical MP4 files, ready to download and post."
+        }
+      ]
+    },
+    {
+      "id": "no-upload",
+      "title": "Why this free path needs no account, no subscription and no upload",
+      "body": "The reason the free tier can ask for nothing in return is that the work never leaves your machine. Transcription, clip selection and rendering all run in your browser, on your own device, so your video is never uploaded anywhere — no server sees it, and there is nothing to create an account for. What you trade for this is patience rather than money: while it works you get a progress bar and an estimate of the remaining time, and you can leave the tab and come back. The free path finishes the whole job; it simply runs at your machine's pace, not a data center's."
+    },
+    {
+      "id": "yours-to-post",
+      "title": "The clips are watermark-free and yours to post",
+      "body": "Nothing is held back until you pay. The clips the free tool exports have no watermark, no branding burned into the frame and no usage limit — they are your footage, captioned and cut, and they are yours to post wherever you publish. The free version is not a preview of a locked result; it is the result."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Where free ends and paid starts",
+      "body": "Free and paid produce the same captioned vertical clips. What a paid plan buys is the wait: cloud transcription reads your audio on a server and returns results in minutes instead of the local run's patient on-device pace, and the paid tiers also add model-written titles and clip reasons, so each clip arrives with a suggested caption. The honest rule of thumb: choose free for occasional short videos, where the local wait is short and the zero cost is hard to beat; choose paid when long weekly videos make the local transcription the bottleneck of your publishing routine. The [pricing page](/pricing/) lays out the plans if you reach that point."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one interview, four stages",
+      "body": "Here is the whole workflow on a typical input: a ~30-minute English interview MP4 recorded for a podcast.",
+      "items": [
+        {
+          "title": "Stage 1 — the drop",
+          "body": "The interviewer drags the interview MP4 onto the tool on the homepage. The file is a local MP4 well under the 2 GB limit, so it is accepted immediately and read from disk."
+        },
+        {
+          "title": "Stage 2 — the transcript builds",
+          "body": "Transcription starts on the spot, with a progress bar and an estimate as the ~30 minutes of speech are worked through sentence by sentence, each sentence carrying its own timestamp. Nothing is uploaded during this stage; the network stays idle because the video never leaves the device."
+        },
+        {
+          "title": "Stage 3 — the highlights appear",
+          "body": "With the transcript complete, the sentences are scored and the strongest stretches are selected as clips. Each one is a complete thought: a clip opens where the guest starts a point and closes where the sentence ends, never mid-thought. The interviewer scans the sentence-aligned cuts and fine-tunes a start or end point on one clip before export."
+        },
+        {
+          "title": "Stage 4 — the download",
+          "body": "The selected highlights are rendered as captioned 9:16 vertical MP4s and downloaded. Each clip sits between 15 and 60 seconds, carries burned-in captions, and has no watermark — ready to post to Shorts, Reels or TikTok as-is."
+        }
+      ]
+    },
+    {
+      "id": "start-now",
+      "title": "How to start free with Ai Clipping right now",
+      "body": "There is no setup beyond opening the page. The steps, in order:",
+      "items": [
+        {
+          "title": "Open the tool",
+          "body": "The tool lives on the [homepage](/), ready to use with no sign-in."
+        },
+        {
+          "title": "Drop your file",
+          "body": "Drag in your MP4, MOV or WebM, up to 2 GB, straight from your computer."
+        },
+        {
+          "title": "Wait through on-device transcription",
+          "body": "Watch the progress bar and estimate while the transcript builds locally. The wait depends on your machine and the length of the video."
+        },
+        {
+          "title": "Review the cuts, download the MP4s",
+          "body": "Check the sentence-aligned cuts, fine-tune any start or end points, then download your captioned vertical MP4 clips."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "The edges of the free path",
+      "body": "Three limits to know before you start, so the workflow matches what you have. First, it needs a desktop browser: the on-device transcription and rendering run comfortably on a laptop or desktop, and the free tool is not built for phones. Second, transcription time grows with video length — a longer video means a proportionally longer local wait, which is exactly the trade the paid cloud lane exists to remove. Third, the free tool does not pull clips from platform links: paste in a YouTube or Twitch URL and it will not fetch anything. Download your own video from the platform first, then drop the file in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My file is bigger than 2 GB. What do I do?",
+      "answer": "Trim the section you most want clipped, or re-export the source at a lower resolution, so the file comes in under 2 GB. A shorter file has the side benefit of a shorter transcription wait."
+    },
+    {
+      "question": "Can I adjust where a clip starts and ends?",
+      "answer": "Yes. After the highlights are selected you can fine-tune each clip's start and end points before you export, and the sentence-aligned cuts are there as your reference."
+    },
+    {
+      "question": "Does the free tool write titles for my clips?",
+      "answer": "No. Model-written titles and clip reasons are part of the paid tiers. The free clips carry burned-in captions but no suggested titles."
+    }
+  ]
+}

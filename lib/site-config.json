@@ -210,6 +210,17 @@
       "copyContractRef": "copy:a01a8f902f59c1140cbdfe369a38cba5382a74adc489ffab54d951b82b27e336",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/use-cases/free-ai-clip-maker/",
+      "contentKey": "use-cases-free-ai-clip-maker",
+      "role": "guide",
+      "title": "Free AI Clip Maker: Make Clips for Free with AI",
+      "description": "What a free AI clip maker does, how the upload → auto-clip → export workflow runs on your device, where free ends and paid starts, and how to start in Ai Clipping.",
+      "index": true,
+      "navLabel": "Free AI clip maker",
+      "lastModified": "2026-12-22",
+      "canonical": "/use-cases/free-ai-clip-maker/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Free AI clip maker",
+      "href": "/use-cases/free-ai-clip-maker/"
     }
   ],
   "navGroups": [],
@@ -1091,6 +1106,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Free AI clip maker",
+          "href": "/use-cases/free-ai-clip-maker/"
         },
         {
           "label": "Contact",
