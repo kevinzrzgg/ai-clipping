@@ -245,9 +245,18 @@ export async function handleSiteApi(request, env, ctx) {
     return new Response(null, { status: 303, headers: { location: safeReturn(url.searchParams.get("returnTo")) || "/pricing/?paid=1" } });
   }
   if (route === "GET /api/pay/portal") {
+    // Answer by how the caller asked: a browser that opens the link is sent to
+    // sign-in (or to pricing) with a redirect; the page's own fetch keeps JSON.
+    const nav = isBrowserNav(request);
     const auth = await requireAccount(request, env);
-    if (auth.error) return fail(auth.error, auth.status);
-    if (!auth.row.subscription) return fail("no_subscription", 400);
+    if (auth.error) {
+      if (auth.status === 401 && nav) return new Response(null, { status: 303, headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}` } });
+      return fail(auth.error, auth.status);
+    }
+    if (!auth.row.subscription) {
+      if (nav) return new Response(null, { status: 303, headers: { location: "/pricing/" } });
+      return fail("no_subscription", 400);
+    }
     if (!(await salesOn(env))) return fail("sales_paused", 403);
     try {
       const link = await withKey(env, (creds) => portalUrlFor(creds, env.WAFFO_STORE_ID, auth.row.email));
@@ -318,6 +327,9 @@ export async function handleSiteApi(request, env, ctx) {
 
 function safeReturn(to) {
   return typeof to === "string" && to.startsWith("/") && !to.startsWith("//") && !/\s/.test(to) ? to : "/";
+}
+function isBrowserNav(request) {
+  return request.headers.get("sec-fetch-mode") === "navigate" || (request.headers.get("accept") || "").includes("text/html");
 }
 function readLimited(request, max) {
   return new Promise((resolve) => {
