@@ -971,6 +971,7 @@
     }
   ],
   "footerNote": "AI Clipping is an independent tool run by its owner. Clips you make are yours to publish; plan and refund terms are in the links above. Questions go through the contact form — we reply within two business days.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NVSMS9ZWZ6",
     "clarity": "zxbm506zdd",
