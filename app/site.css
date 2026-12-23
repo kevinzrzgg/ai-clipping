@@ -137,6 +137,8 @@
 .clip-table-checked { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
 .contact-form input, .contact-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
 .ss-header-drawer { max-inline-size: calc(100vw - 32px); }
+/* Reading measure for prose inside a section's aside (kit renders it as .ss-body aside.ss-flow). */
+.ss-body aside.ss-flow > p { max-width: 60ch; }
 
 /* Home, below the tool: the two-column record of the tool's answers (approved comp). */
 .clip-duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: start; }

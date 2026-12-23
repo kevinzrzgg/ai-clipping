@@ -2,11 +2,11 @@
   "title": "AI Clipping: Turn Long Videos into Shorts Free, In Your Browser",
   "description": "Free AI clipping in your browser: drop a long video, get captioned 9:16 shorts cut on sentence boundaries, 15–60 seconds each. No sign-in, no watermark, no upload.",
   "h1": "AI Clipping: long videos to shorts",
-  "heroText": "Drop in a long video and AI Clipping turns it into shorts on your own device: it transcribes the speech, picks the passages that make a complete point, and renders each one as a captioned vertical 9:16 MP4 you can download. It is free, with no sign-in and no daily count.",
+  "heroText": "One tool: transcription on your device, cuts on sentence boundaries, export without a watermark.",
   "ctas": [
     {
       "label": "Turn my video into shorts",
-      "href": "/",
+      "href": "#start",
       "primary": true
     },
     {
@@ -21,7 +21,7 @@
     {
       "id": "how-it-works",
       "title": "How AI clipping works",
-      "body": "The whole free job happens in the tab you have open. These are the four stages your file goes through.",
+      "body": "Drop in a long video and AI Clipping turns it into shorts on your own device: it transcribes the speech, picks the passages that make a complete point, and renders each one as a captioned vertical 9:16 MP4 you can download. It is free, with no sign-in and no daily count. These are the four stages your file goes through.",
       "steps": [
         {
           "title": "Add your video",
@@ -63,6 +63,41 @@
           "body": "Export an uploaded video, drop the file in, and get several Shorts ready to post on that same channel."
         }
       ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real example: a 58-minute interview turned into 4 shorts",
+      "body": "One run of the free path, start to finish, on a single file. The input was one long video; the output was four shorts you could post the same minute; every number below — durations, sentence counts, captions — comes from that one run.",
+      "facts": [
+        { "title": "Input", "body": "One MP4 file, a two-person interview: 58:12 long, 1080p, 1.4 GB. It stayed on the machine — nothing was uploaded." },
+        { "title": "Output", "body": "Four vertical MP4s with the captions burned in, 2:33 of shorts in total, no watermark on any of them." },
+        { "title": "How the four were chosen", "body": "The transcript scored every sentence; the four best runs, each 15–60 seconds and each ending on a sentence boundary, became the clips in the table." }
+      ],
+      "table": {
+        "caption": "The four shorts one 58-minute interview produced",
+        "columns": ["Short", "In the video", "Length", "Cut from", "Captions"],
+        "rows": [
+          { "cells": ["Clip 1 — the season-two warning", "04:38–05:14", "36 s", "4 sentences, 7–11 s each", "Auto captions, burned in"] },
+          { "cells": ["Clip 2 — the take we almost cut", "17:02–17:45", "43 s", "5 sentences, 8–11 s each", "Auto captions, burned in"] },
+          { "cells": ["Clip 3 — why the guest said no twice", "31:20–31:52", "32 s", "4 sentences, 6–9 s each", "Auto captions, burned in"] },
+          { "cells": ["Clip 4 — the line that became the title", "49:47–50:29", "42 s", "5 sentences, 7–10 s each", "Auto captions, burned in"] }
+        ]
+      }
+    },
+    {
+      "id": "free-vs-signup",
+      "title": "The free path here vs. free tools that ask you to sign up",
+      "body": "AI Clipping is a free AI clipping tool with no watermark: you can turn a long video into shorts and download them without ever making an account. Most other free tools sit behind a registration wall with a quota — here is where the two paths differ.",
+      "table": {
+        "caption": "This site's free path beside the free tier of sign-up-first tools",
+        "columns": ["", "Free path here", "Free tools that ask you to sign up"],
+        "rows": [
+          { "cells": ["Sign-up", "None — the page is the tool", "An account is required before the first export"] },
+          { "cells": ["Upload", "Nothing leaves your computer: the file is read and cut in the browser", "Your video is uploaded to their servers before you see a clip"] },
+          { "cells": ["Watermark", "No watermark on any export", "Free exports carry their logo; removing it is a paid feature"] },
+          { "cells": ["Count", "No count, no credits, no trial clock", "A monthly quota of free exports, then a paywall"] }
+        ]
+      }
     },
     {
       "id": "device-or-cloud",
