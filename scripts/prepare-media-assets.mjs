@@ -64,24 +64,36 @@ export async function verifiedResource(entry, cache, fetcher = fetch) {
     const bytes = await readFile(cached);
     if (hash(bytes) === entry.sha256) return bytes;
   }
-  const response = await fetcher(entry.url, { signal: AbortSignal.timeout(60000), credentials: 'omit' });
-  if (!response.ok || !response.body) throw Error(`Media resource unavailable: ${entry.path}`);
-  const length = response.headers.get('content-length');
-  // fetch decompresses the body, while Content-Length can describe gzip/br bytes.
-  const encoded = response.headers.get('content-encoding');
-  if ((!encoded || encoded === 'identity') && length && Number(length) !== entry.bytes) { await response.body.cancel(); throw Error(`Media resource size mismatch: ${entry.path}`); }
-  const bytes = Buffer.alloc(entry.bytes); let offset = 0;
-  const reader = response.body.getReader();
-  try {
-    while (true) {
-      const chunk = await reader.read(); if (chunk.done) break;
-      if (offset + chunk.value.length > bytes.length) throw Error(`Media resource too large: ${entry.path}`);
-      bytes.set(chunk.value, offset); offset += chunk.value.length;
-    }
-  } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
-  if (offset !== entry.bytes || hash(bytes) !== entry.sha256) throw Error(`Media resource integrity mismatch: ${entry.path}`);
-  await writeOwned(cache, cached, bytes);
-  return bytes;
+  const urls = [...(Array.isArray(entry.mirrors) ? entry.mirrors : []), entry.url];
+  let lastError = null;
+  for (const url of urls) {
+    try {
+      const bytes = await fetchVerified(url);
+      await writeOwned(cache, cached, bytes);
+      return bytes;
+    } catch (error) { lastError = error; }
+  }
+  throw lastError ?? Error(`Media resource unavailable: ${entry.path}`);
+
+  async function fetchVerified(url) {
+    const response = await fetcher(url, { signal: AbortSignal.timeout(60000), credentials: 'omit' });
+    if (!response.ok || !response.body) throw Error(`Media resource unavailable: ${entry.path}`);
+    const length = response.headers.get('content-length');
+    // fetch decompresses the body, while Content-Length can describe gzip/br bytes.
+    const encoded = response.headers.get('content-encoding');
+    if ((!encoded || encoded === 'identity') && length && Number(length) !== entry.bytes) { await response.body.cancel(); throw Error(`Media resource size mismatch: ${entry.path}`); }
+    const bytes = Buffer.alloc(entry.bytes); let offset = 0;
+    const reader = response.body.getReader();
+    try {
+      while (true) {
+        const chunk = await reader.read(); if (chunk.done) break;
+        if (offset + chunk.value.length > bytes.length) throw Error(`Media resource too large: ${entry.path}`);
+        bytes.set(chunk.value, offset); offset += chunk.value.length;
+      }
+    } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
+    if (offset !== entry.bytes || hash(bytes) !== entry.sha256) throw Error(`Media resource integrity mismatch: ${entry.path}`);
+    return bytes;
+  }
 }
 
 export async function prepareMediaAssets(project = process.cwd(), fetcher = fetch) {

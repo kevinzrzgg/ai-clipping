@@ -11,6 +11,8 @@ const primary = {
   backToTool: "Clip your first video",
   backToToolTitle: "Clip your first video free",
   backToToolLine: "Drop a long video on the home page and download the shorts it finds, on your own device.",
+  homeClosingTitle: "Turn a long video into shorts",
+  homeClosingLine: "The tool at the top of this page runs on your own device — free, no account, nothing uploaded.",
   contactEmail: "hello@aiclipping.app",
   // contact form
   contactFormLabel: "Contact form",

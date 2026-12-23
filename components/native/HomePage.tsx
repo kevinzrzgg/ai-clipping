@@ -12,7 +12,7 @@ type CopyTable = { caption?: string; columns?: string[]; rows?: Array<string[] |
 type CopyItem = { title?: string; body: string };
 
 /** One section of copy, rendered as a kit section: heading, prose, facts, steps, items or a table — in copy order. */
-function CopySection({ sec, aside }: { sec: SectionCopy; aside?: ReactNode }) {
+function CopySection({ sec, aside, below }: { sec: SectionCopy; aside?: ReactNode; below?: ReactNode }) {
   const table = (sec as { table?: CopyTable }).table;
   const steps = (sec as { steps?: CopyItem[] }).steps;
   const items = (sec as { items?: CopyItem[] }).items;
@@ -41,6 +41,7 @@ function CopySection({ sec, aside }: { sec: SectionCopy; aside?: ReactNode }) {
       {table?.lastCheckedAt ? (
         <p className="clip-table-checked"><time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time></p>
       ) : null}
+      {below}
     </Section>
   );
 }
@@ -73,6 +74,34 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         </p>
       ))}
     </aside>
+  ) : null;
+
+  // A code-drawn diagram for the device-vs-cloud section: both paths converge on the same shorts.
+  const deviceFigure = device ? (
+    <figure className="clip-paths">
+      <div className="clip-lanes">
+        <div className="clip-lane">
+          <h3>On your device</h3>
+          <p className="clip-lane-tag">Free, no account</p>
+          <p className="clip-step">Your file stays in your browser and is never uploaded</p>
+          <p className="clip-step-arrow" aria-hidden="true">↓</p>
+          <p className="clip-step">Transcribed and cut on your own machine</p>
+          <p className="clip-step-arrow" aria-hidden="true">↓</p>
+          <p className="clip-step">Download captioned 9:16 MP4s</p>
+        </div>
+        <div className="clip-lane">
+          <h3>In the cloud</h3>
+          <p className="clip-lane-tag">Paid plans</p>
+          <p className="clip-step">Your video is uploaded</p>
+          <p className="clip-step-arrow" aria-hidden="true">↓</p>
+          <p className="clip-step">Cut on faster machines — the faster route on long files</p>
+          <p className="clip-step-arrow" aria-hidden="true">↓</p>
+          <p className="clip-step">Kept as cloud projects</p>
+        </div>
+      </div>
+      <p className="clip-paths-drop" aria-hidden="true">↓</p>
+      <figcaption>The same shorts either way — captioned 9:16 MP4s, no watermark.</figcaption>
+    </figure>
   ) : null;
 
   const kindsAside = kinds ? (
@@ -112,7 +141,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
 
       {/* The detail: the four stages, the honest questions, the limits. */}
       {how ? <CopySection sec={how} /> : null}
-      {device ? <CopySection sec={device} aside={travelsAside} /> : null}
+      {device ? <CopySection sec={device} aside={travelsAside} below={deviceFigure} /> : null}
 
       {limits ? (
         <Section id={limits.id} title={limits.title} lead={limits.body}>
@@ -132,6 +161,13 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           <Faq items={faq.map((item) => ({ question: item.question, answer: item.answer }))} />
         </Section>
       ) : null}
+
+      {/* The page's last word: one line and one action back to the tool, so a convinced visitor starts here. */}
+      <Closing
+        title={ui.homeClosingTitle}
+        line={ui.homeClosingLine}
+        action={<a className="clip-primary" href="#start">{action.label}</a>}
+      />
     </SiteChrome>
   );
 }

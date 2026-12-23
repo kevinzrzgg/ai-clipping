@@ -161,7 +161,74 @@
 .clip-fact { background: var(--surface); border-radius: var(--radius-sm); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .clip-fact h3 { margin: 0; font-size: 19px; }
 .clip-fact p { margin: 0; color: var(--muted); }
-@media (max-width: 900px) { .clip-duo { grid-template-columns: 1fr; } }
+/* Device-vs-cloud section: a code-drawn diagram of both paths under the comparison table. */
+  .clip-paths {
+    margin: 28px 0 0;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .clip-lanes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .clip-lane {
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .clip-lane h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .clip-lane-tag {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .clip-step {
+    margin: 0;
+    background: var(--background);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .clip-step-arrow {
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1;
+  }
+  .clip-paths-drop {
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1;
+  }
+  .clip-paths figcaption {
+    margin-top: 4px;
+    border-top: 2px solid var(--line);
+    padding-top: 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .clip-lanes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .clip-duo {
+      grid-template-columns: 1fr;
+    }
+  }
 
 /* Pricing: billing toggle, the paid ladder with the entry offer leading, free below it. */
 .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 999px; margin-top: 20px; }
