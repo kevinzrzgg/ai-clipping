@@ -1,0 +1,109 @@
+{
+  "title": "Podcast Clip Generator: Turn an Episode into Shorts",
+  "description": "Turn a podcast episode into captioned 9:16 shorts in your browser. The tool transcribes on your device, cuts on sentence boundaries and exports vertical MP4s.",
+  "h1": "Podcast Clip Generator: Turn an Episode into Shorts",
+  "heroText": "Drop a full podcast episode into the clipping tool and get several publish-ready vertical shorts. This page is that tool, preset for podcast episodes — one click away on the home page.",
+  "ctas": [
+    {
+      "label": "Clip an episode",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What it does to a full episode",
+      "body": "An hour of conversation between two or three microphones holds many exchanges that stand on their own — a sharp disagreement, a question with a clean answer, a takeaway worth repeating. A podcast clip generator finds those moments for you, so you don't scrub the timeline by hand guessing where a good clip starts and ends."
+    },
+    {
+      "id": "workflow",
+      "title": "How the tool runs, stage by stage",
+      "body": "This is the actual sequence the browser tool executes on an episode file — nothing is sent to a server along the way.",
+      "items": [
+        {
+          "title": "Add the episode file",
+          "body": "Pick up the episode straight from your recording setup as an MP4, MOV or WebM file."
+        },
+        {
+          "title": "Transcribe on your device",
+          "body": "The speech is transcribed with timestamps inside your browser. This is the slow stage: the tool shows progress and an estimate while it works."
+        },
+        {
+          "title": "Score the sentences",
+          "body": "Each transcribed sentence is scored for how well it stands alone — whether a listener who never heard the episode can follow it."
+        },
+        {
+          "title": "Export the best runs",
+          "body": "The strongest runs become captioned 9:16 MP4 shorts, cut on sentence boundaries so no clip starts or ends mid-word."
+        }
+      ]
+    },
+    {
+      "id": "sample-output",
+      "title": "What comes back for an episode",
+      "body": "An example of the tool's output for a sample two-host episode, so you can see the shape of the result before you run your own file.",
+      "items": [
+        {
+          "title": "00:03:12 – 00:04:06",
+          "body": "A question and its full answer, cut on the closing sentence — captioned, vertical, ready to post."
+        },
+        {
+          "title": "00:31:47 – 00:32:35",
+          "body": "A disagreement where each host states their case in complete sentences, so neither side sounds cut off."
+        },
+        {
+          "title": "00:52:20 – 00:53:03",
+          "body": "A closing takeaway that restates the episode's argument, standing alone without the hour of context behind it."
+        }
+      ]
+    },
+    {
+      "id": "best-episodes",
+      "title": "Which episodes clip best",
+      "body": "The sentence scoring rewards episodes where people finish their thoughts. Three formats fit that naturally.",
+      "items": [
+        {
+          "title": "Multi-mic conversations",
+          "body": "Hosts trading turns produce exchanges with clear beginnings and ends — exactly the units the scorer looks for."
+        },
+        {
+          "title": "Interview Q&A",
+          "body": "One question plus its answer already forms a complete thought, so interview episodes tend to score high on their own."
+        },
+        {
+          "title": "Long replays",
+          "body": "A replay or VOD hour where only a few moments are worth keeping: the scoring surfaces those moments instead of you scrubbing for them."
+        }
+      ]
+    },
+    {
+      "id": "free-paid",
+      "title": "Free, and where paid starts",
+      "body": "The free tier runs the whole job above through MP4 export — no sign-in, no watermark, no upload. Free makes no promise about speed: the wait is the trade for paying nothing. Paid adds cloud transcription and faster results, on the Creator and Studio plans, billed monthly or yearly. The details are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "clip-yours",
+      "title": "Clip your episode",
+      "body": "The tool is waiting, preset for podcast episodes. Take your latest file there, drop it in, and clip."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I adjust a suggested clip before exporting it?",
+      "answer": "Yes. Each suggested clip can be trimmed at the start and end before you export, so the automatic cut is a starting point rather than a final decision."
+    },
+    {
+      "question": "Will an hour-long episode work on my phone?",
+      "answer": "It can, but on-device transcription is the slow stage and a very long file may not finish on a phone. For a weekly episode that runs long, the cloud transcription on a paid plan reads the speech faster."
+    },
+    {
+      "question": "Where do I get help if a file fails?",
+      "answer": "Write through the [contact form](/contact/) and describe what happened — which file type you used and at which stage it stopped."
+    }
+  ]
+}

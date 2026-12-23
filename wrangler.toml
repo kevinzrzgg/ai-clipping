@@ -59,6 +59,10 @@ WAFFO_PRODUCT_CREATOR_ANNUAL = "PROD_0AH1g6XBjQqC8re6W4nxak"
 WAFFO_PRODUCT_STUDIO = "PROD_319450GwVYMXuZsF9TdAEc"
 WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_3F0a9J72n2JrOIbfXV5L8v"
 WAFFO_PRODUCT_PACK_300 = "PROD_20IvgiWlkejPgJHgppfka5"
+# Waffo coupon "Creator first month $3.99": $8.01 off the Creator monthly
+# product, duration once, applied by the Worker only on the account's first
+# purchase. Test coupon on the preview, live coupon on production.
+WAFFO_COUPON_CREATOR = "CPN_0wG98kLc06pLUjRlmJ2rrJ"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -98,6 +102,7 @@ WAFFO_PRODUCT_CREATOR_ANNUAL = "PROD_0AH1g6XBjQqC8re6W4nxak"
 WAFFO_PRODUCT_STUDIO = "PROD_319450GwVYMXuZsF9TdAEc"
 WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_3F0a9J72n2JrOIbfXV5L8v"
 WAFFO_PRODUCT_PACK_300 = "PROD_20IvgiWlkejPgJHgppfka5"
+WAFFO_COUPON_CREATOR = "CPN_6cBwiBqWvZq9h7X0FHZU4Q"
 
 [[env.production.d1_databases]]
 binding = "DB"

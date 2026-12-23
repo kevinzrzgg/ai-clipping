@@ -62,9 +62,13 @@ const num = (s: string | null) => (s ? Number(s.replace(/,/g, "")) : 0);
 
 /** What one cloud minute costs on a plan: the charge over the minutes it buys in a month. */
 function perMinute(fig: Fig, period: "month" | "year") {
-  const price = num(fig.monthly) * (period === "year" ? 12 : 1);
-  const mins = num(period === "year" ? fig.minutesYearly ?? fig.minutes : fig.minutes);
-  return mins > 0 ? `$${(price / mins / 100).toFixed(2)}/min` : "";
+  // A year's charge covers twelve months of the same monthly minutes, so the
+  // minute's cost is the monthly-equivalent charge over the monthly minutes.
+  const price =
+    period === "year" && fig.monthlyEq ? num(fig.monthlyEq) : num(fig.monthly);
+  const mins = num(fig.minutes);
+  // The copy states dollars; a minute costs charge / minutes (e.g. $12 for 600 = $0.02).
+  return mins > 0 ? `$${(price / mins).toFixed(2)}/min` : "";
 }
 
 /**
@@ -245,18 +249,19 @@ export default function PricingPage(props: NativeRouteProps) {
               </div>
             ) : null}
           </div>
-
-          {freeItem ? (
-            <div className="ladder-free">
-              <h3>{freeItem.title}</h3>
-              <p>{freeItem.body}</p>
-              {freeCta ? <a className="clip-outline" href={freeCta.href}>{freeCta.label}</a> : null}
-            </div>
-          ) : null}
         </div>
       </section>
 
       {comparison ? <RenderSections sections={[comparison as SectionCopy]} /> : null}
+
+      {/* The free strip sits after the paid ladder and the comparison, quiet:
+          the owner moved it here so it never pulls a buyer off the paid plans. */}
+      {freeItem ? (
+        <Section id="free" title={freeItem.title}>
+          <p>{inline(freeItem.body)}</p>
+          {freeCta ? <a className="clip-outline" href={freeCta.href}>{freeCta.label}</a> : null}
+        </Section>
+      ) : null}
 
       {content.faq?.length ? (
         <Section id="faq" title={ui.faqTitle}>

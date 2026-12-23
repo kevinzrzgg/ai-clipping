@@ -210,18 +210,24 @@
       "copyContractRef": "copy:a01a8f902f59c1140cbdfe369a38cba5382a74adc489ffab54d951b82b27e336",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/use-cases/podcast-clip-generator/",
+      "contentKey": "use-cases-podcast-clip-generator",
+      "role": "tool_variant",
+      "title": "Podcast Clip Generator: Turn an Episode into Shorts",
+      "description": "Turn a podcast episode into captioned 9:16 shorts in your browser. The tool transcribes on your device, cuts on sentence boundaries and exports vertical MP4s.",
+      "index": true,
+      "navLabel": "Podcast clip generator",
+      "lastModified": "2026-12-23",
+      "canonical": "/use-cases/podcast-clip-generator/"
     }
   ],
   "nav": [
-    {
-      "label": "Home",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+      { "label": "Home", "href": "/" },
+      { "label": "Podcast clip generator", "href": "/use-cases/podcast-clip-generator/" },
+      { "label": "Pricing", "href": "/pricing/" }
+    ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -941,6 +947,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Podcast clip generator",
+          "href": "/use-cases/podcast-clip-generator/"
         },
         {
           "label": "Contact",

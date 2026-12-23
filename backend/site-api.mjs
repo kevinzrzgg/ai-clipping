@@ -219,7 +219,11 @@ export async function handleSiteApi(request, env, ctx) {
         expiresInSeconds: 1800,
         metadata: { shipsite_project_id: String(env.SHIPSITE_PROJECT_ID || ""), shipsite_tier_id: plan, period },
         orderMerchantExternalId: externalId,
-        ...(withTrial ? { withTrial: true } : {}),
+        // Waffo's own way to price a discounted first month: a fixed-amount coupon,
+        // duration Once, scoped to the Creator product (one per environment, recorded
+        // in wrangler.toml). Applied only when withTrial is true: the Worker already
+        // gated it to an account with no prior paid order and no plan.
+        ...(withTrial && env.WAFFO_COUPON_CREATOR ? { couponId: env.WAFFO_COUPON_CREATOR } : {}),
       }));
     } catch (e) {
       await db.prepare("UPDATE pay_orders SET status = 'failed' WHERE id = ?").bind(externalId).run();
