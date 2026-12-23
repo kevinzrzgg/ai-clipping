@@ -11,11 +11,10 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
-import FreeAiClipMakerGuidePage from "./FreeAiClipMakerGuidePage";
 
-// AUTO-COMPOSED by the per-route native authoring pass — entries are
-// merged per route from each accepted patch; hand edits are overwritten.
-// An unregistered route renders the deterministic composition.
+// Route table: each entry is one route's own composition. A route the plan
+// drops is removed here and its file deleted (the use-cases guide is a
+// post-launch page, not part of this build).
 
 export type NativeRouteProps = {
   route: Route;
@@ -31,6 +30,4 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
-  "/use-cases/free-ai-clip-maker/": FreeAiClipMakerGuidePage,
 };
-

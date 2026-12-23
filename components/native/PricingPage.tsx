@@ -1,77 +1,274 @@
-import { Section } from "@/components/Layout";
-import { InnerPage } from "@/components/site/InnerPage";
+"use client";
+
+import { useMemo, useState } from "react";
+
+import { Closing, Faq, Section, inline } from "@/components/Layout";
 import { RenderSections, type SectionCopy } from "@/components/site/RenderSections";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
-/** Reads the price, the yearly price and the one-time price from the approved plan copy, so the cards never drift from it. */
-export function planFigures(body: string) {
-  const monthly = body.match(/\$(\d+) a month/);
-  const yearly = body.match(/\$(\d+) a month[^.;]*?save (\d+)%/);
-  const once = body.match(/\$(\d+) once/);
-  const minutes = body.match(/(\d[\d,]*) (?:cloud )?minutes/);
+/** One plan bullet from the approved copy. */
+type PlanItem = { title: string; body: string };
+
+/** A call to action from the approved copy: where a tier checks out. */
+type Cta = { label: string; href: string; primary?: boolean; product?: string; offer?: string };
+
+type PricingSection = { id: string; title: string; body?: string; items?: PlanItem[] };
+
+/** The money the approved copy states for one plan, parsed once. */
+type Fig = {
+  monthly: string | null;
+  yearly: string | null;
+  monthlyEq: string | null;
+  savePct: string | null;
+  minutes: string | null;
+  minutesYearly: string | null;
+  intro: string | null;
+};
+
+/** One pickable row of the ladder: what it costs, what it gives, where it checks out. */
+type Row = {
+  id: string;
+  tier: string;
+  name: string;
+  period: "month" | "year";
+  price: string;
+  per: string;
+  minutes: string;
+  permin: string;
+  cta: Cta;
+  fig: Fig;
+};
+
+function figures(body: string): Fig {
+  const monthly = body.match(/\$([\d.]+) a month/);
+  const alt = body.match(/\(\$([\d.]+) a month, save (\d+)%\)/);
+  const yearly = body.match(/\$([\d.]+) billed yearly/);
+  const minutes = body.match(/([\d,]+) (?:cloud audio )?minutes a month/);
+  const minutesYearly = body.match(/([\d,]+) a month on the yearly plan/);
+  const intro = body.match(/\$([\d.]+) for your first month/);
   return {
-    monthly: monthly ? Number(monthly[1]) : null,
-    yearlyMonthly: yearly ? Number(yearly[1]) : null,
-    save: yearly ? Number(yearly[2]) : null,
-    once: once ? Number(once[1]) : null,
+    monthly: monthly ? monthly[1] : null,
+    yearly: yearly ? yearly[1] : null,
+    monthlyEq: alt ? `$${alt[1]}` : null,
+    savePct: alt ? alt[2] : null,
     minutes: minutes ? minutes[1] : null,
+    minutesYearly: minutesYearly ? minutesYearly[1] : null,
+    intro: intro ? `$${intro[1]}` : null,
   };
 }
 
-/** A pricing page: what the visitor gets on each plan first, the numbers side by side, then the questions. */
-export default function PricingPage({ content, sections: _sections, ...rest }: NativeRouteProps & { sections?: unknown }) {
-  const props = { ...rest, content } as NativeRouteProps;
+const num = (s: string | null) => (s ? Number(s.replace(/,/g, "")) : 0);
+
+/** What one cloud minute costs on a plan: the charge over the minutes it buys in a month. */
+function perMinute(fig: Fig, period: "month" | "year") {
+  const price = num(fig.monthly) * (period === "year" ? 12 : 1);
+  const mins = num(period === "year" ? fig.minutesYearly ?? fig.minutes : fig.minutes);
+  return mins > 0 ? `$${(price / mins / 100).toFixed(2)}/min` : "";
+}
+
+/**
+ * The visitor came to compare what they pay: the entry offer first ($3.99 the
+ * first month), the paid ladder above the free strip, the differences table
+ * after, then the way back to the tool.
+ */
+export default function PricingPage(props: NativeRouteProps) {
   const ui = uiStringsFor(props.config.language);
-  const plans = ((content.sections ?? []) as SectionCopy[]).find((section) => section.id === "plans");
-  const items = (plans?.items ?? []).map((item) => {
-    const copy = typeof item === "string"
-      ? { title: "", body: item }
-      : (item as { title?: string; body?: string; price?: number; priceAlt?: number; save?: number; once?: number });
-    const figures = planFigures(copy.body ?? "");
-    // The numbers live in the card header alone; the body copy never repeats them.
-    return {
-      title: copy.title ?? "",
-      body: copy.body ?? "",
-      monthly: copy.price ?? figures.monthly,
-      yearlyMonthly: copy.priceAlt ?? figures.yearlyMonthly,
-      save: copy.save ?? figures.save,
-      once: copy.once ?? figures.once,
-      minutes: figures.minutes,
-    };
-  });
-  const [free, ...paid] = items;
+  const content = props.content;
+  const sections = (content.sections ?? []) as PricingSection[];
+  const plans = sections.find((s) => s.id === "plans");
+  const comparison = sections.find((s) => s.id === "comparison");
+  const items = plans?.items ?? [];
+  const ctas = (content.ctas ?? []) as Cta[];
+  const ctaFor = (product?: string) => ctas.find((c) => c.product === product);
+
+  const creator = items.find((i) => i.title === "Creator");
+  const studio = items.find((i) => i.title === "Studio");
+  const pack = items.find((i) => i.title !== "Free" && i !== creator && i !== studio);
+  const freeItem = items.find((i) => i.title === "Free");
+  const freeCta = ctas.find((c) => !c.product);
+  const packCta = ctaFor("minutes-300");
+  const packPrice = pack?.body.match(/\$([\d.]+)/);
+
+  const [period, setPeriod] = useState<"month" | "year">("month");
+  const [pickedTier, setPickedTier] = useState("creator");
+
+  const rows = useMemo<Row[]>(() => {
+    const list: Row[] = [];
+    if (creator) {
+      const f = figures(creator.body);
+      const c = ctaFor("creator");
+      const cy = ctaFor("creator-annual");
+      if (c) list.push({ id: "creator-month", tier: "creator", name: creator.title, period: "month", price: `$${f.monthly}`, per: ui.plansPerMonth, minutes: f.minutes ? formatMessage(ui.plansMinutes, { minutes: f.minutes }) : "", permin: perMinute(f, "month"), cta: c, fig: f });
+      if (cy) list.push({ id: "creator-year", tier: "creator", name: formatMessage("{name} yearly", { name: creator.title }), period: "year", price: `$${f.yearly}`, per: ui.plansYearWord, minutes: formatMessage(ui.plansMinutes, { minutes: f.minutesYearly ?? f.minutes ?? "" }), permin: perMinute(f, "year"), cta: cy, fig: f });
+    }
+    if (studio) {
+      const f = figures(studio.body);
+      const c = ctaFor("studio");
+      const cy = ctaFor("studio-annual");
+      if (c) list.push({ id: "studio-month", tier: "studio", name: studio.title, period: "month", price: `$${f.monthly}`, per: ui.plansPerMonth, minutes: f.minutes ? formatMessage(ui.plansMinutes, { minutes: f.minutes }) : "", permin: perMinute(f, "month"), cta: c, fig: f });
+      if (cy) list.push({ id: "studio-year", tier: "studio", name: formatMessage("{name} yearly", { name: studio.title }), period: "year", price: `$${f.yearly}`, per: ui.plansYearWord, minutes: formatMessage(ui.plansMinutes, { minutes: f.minutesYearly ?? f.minutes ?? "" }), permin: perMinute(f, "year"), cta: cy, fig: f });
+    }
+    return list;
+  }, [items]);
+
+  const visible = rows.filter((r) => r.period === period);
+  const picked = visible.find((r) => r.tier === pickedTier) ?? visible[0] ?? rows[0];
+  if (!picked) return null;
+  const f = picked.fig;
+
+  // The featured figure: the entry offer on Creator monthly, the monthly
+  // equivalent on a yearly pick, the plain monthly price otherwise.
+  let big: string;
+  let per: string;
+  let was: string | null = null;
+  let note: string;
+  let saving: string | null = null;
+  let renew: string;
+  if (picked.period === "month" && f.intro) {
+    big = f.intro;
+    per = ui.plansFirstMonth;
+    was = f.monthly ? `$${f.monthly}` : null;
+    note = formatMessage(ui.plansThen, { price: `$${f.monthly}` });
+    saving = formatMessage(ui.plansSavesFirst, { n: `$${(num(f.monthly) - Number(f.intro.slice(1))).toFixed(2)}` });
+    renew = formatMessage(ui.plansRenews, { price: `$${f.monthly}`, period: "month" });
+  } else if (picked.period === "year") {
+    big = f.monthlyEq ?? `$${f.yearly}`;
+    per = ui.plansComparedMonthly;
+    note = f.yearly
+      ? `${formatMessage(ui.plansBilledYearlyNote, { price: `$${f.yearly}` })}${f.savePct ? `, ${formatMessage(ui.plansSave, { n: f.savePct })}` : ""}`
+      : ui.plansResetNote;
+    saving = f.monthly && f.yearly ? formatMessage(ui.plansSavesYear, { n: `$${(num(f.monthly) * 12 - num(f.yearly)).toFixed(0)}` }) : null;
+    renew = f.yearly ? formatMessage(ui.plansRenews, { price: `$${f.yearly}`, period: "year" }) : "";
+  } else {
+    big = `$${f.monthly}`;
+    per = ui.plansPerMonth;
+    note = ui.plansResetNote;
+    renew = formatMessage(ui.plansRenews, { price: `$${f.monthly}`, period: "month" });
+  }
+
+  const yearSavePct = rows.find((r) => r.period === "year")?.fig.savePct ?? "17";
+
   return (
-    <InnerPage {...props} own={["plans"]} closingTitle={ui.pricingClosingTitle} closingLine={ui.pricingClosingLine}>
-      <Section id="plans" title={plans?.title} lead={plans?.body}>
-        <div className="plan-grid">
-          {free ? (
-            <article className="plan-card" data-shipsite-plan="free">
-              <h3>{free.title}</h3>
-              <p className="plan-price">$0</p>
-              <p className="plan-body">{free.body}</p>
-              <a className="clip-primary" href="/">{ui.plansFreeAction}</a>
-            </article>
-          ) : null}
-          {paid.map((plan) => (
-            <article className="plan-card" data-shipsite-plan={plan.title.toLowerCase()} key={plan.title}>
-              <h3>{plan.title}</h3>
-              <p className="plan-price">
-                {plan.once ? (
-                  <>${plan.once}<span>{ui.plansOnce}</span></>
-                ) : (
-                  <>${plan.monthly ?? plan.once}<span>{ui.plansPerMonth}</span></>
-                )}
-              </p>
-              {plan.yearlyMonthly ? (
-                <p className="plan-alt">${plan.yearlyMonthly}{ui.plansPerMonth} {ui.plansBilledYearly}{plan.save ? ` · ${plan.save}%` : ""}</p>
-              ) : null}
-              <p className="plan-body">{plan.body}</p>
-            </article>
-          ))}
+    <article>
+      <section className="inner-head">
+        <div className="ss-container">
+          <h1>{content.h1}</h1>
+          <p className="inner-lead">{inline(content.heroText)}</p>
         </div>
-        <p className="plan-note">{ui.plansSalesPaused}</p>
-      </Section>
-    </InnerPage>
+      </section>
+
+      <section id="plans" className="ss-section" aria-labelledby="plans-title">
+        <div className="ss-container">
+          <h2 id="plans-title">{plans?.title ?? "Plans"}</h2>
+          {plans?.body ? <p className="ss-lead">{inline(plans.body)}</p> : null}
+
+          <div className="billing-toggle" role="group" aria-label={ui.plansToggleLabel}>
+            <button type="button" className="billing-option" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>{ui.plansMonthly}</button>
+            <button type="button" className="billing-option" aria-pressed={period === "year"} onClick={() => setPeriod("year")}>
+              {ui.plansYearly}
+              <span className="billing-save">{formatMessage(ui.plansSave, { n: yearSavePct })}</span>
+            </button>
+          </div>
+
+          <div className="plan-ladder">
+            <div className="ladder-col ladder-sub is-featured">
+              <p className="plan-figure">
+                <strong>{big}</strong>
+                <span className="plan-figure-per"> {per}</span>
+                {was ? <s className="plan-figure-was">{was}</s> : null}
+              </p>
+              <p className="plan-figure-note">{note}</p>
+              <p className="ladder-terms">
+                {saving ? <span className="ladder-saving">{saving}</span> : null}
+                <span>{renew}</span>
+              </p>
+              <p className="ladder-picklabel">{ui.plansSubLabel}</p>
+              <ul className="ladder-list" role="radiogroup" aria-label={ui.plansSubLabel}>
+                {rows.map((row) => {
+                  const active = row.period === period;
+                  const isPicked = picked.id === row.id;
+                  return (
+                    <li key={row.id} hidden={!active}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={isPicked}
+                        className={"ladder-row" + (isPicked ? " is-picked" : "")}
+                        onClick={() => setPickedTier(row.tier)}
+                        data-shipsite-plan-option
+                        data-product={row.cta.product}
+                      >
+                        <span className="ladder-row-name">{row.name}</span>
+                        <span className="ladder-row-price">{row.price}<span className="plan-figure-per"> {row.per}</span></span>
+                        <span className="ladder-row-meta">{row.minutes}</span>
+                        <span className="ladder-row-permin">{row.permin}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <a
+                className="clip-primary ladder-buy"
+                href={picked.cta.href}
+                data-shipsite-checkout
+                data-product={picked.cta.product}
+                data-shipsite-cta
+                data-shipsite-moment="page"
+                data-shipsite-offer={picked.cta.offer}
+              >
+                {formatMessage(ui.plansStartPlan, { plan: picked.name })}
+              </a>
+              <p className="ladder-terms">{ui.plansResetNote}</p>
+            </div>
+
+            {pack ? (
+              <div className="ladder-col">
+                <h3>{pack.title}</h3>
+                <p className="plan-figure">
+                  <strong>{packPrice ? `$${packPrice[1]}` : ""}</strong>
+                  <span className="plan-figure-per"> {ui.plansPackOnce}</span>
+                </p>
+                <p className="plan-figure-note">{ui.plansPackNote}</p>
+                {packCta ? (
+                  <a
+                    className="clip-primary ladder-buy"
+                    href={packCta.href}
+                    data-shipsite-checkout
+                    data-product={packCta.product}
+                    data-shipsite-cta
+                    data-shipsite-moment="page"
+                  >
+                    {ui.plansBuyPack}
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+
+          {freeItem ? (
+            <div className="ladder-free">
+              <h3>{freeItem.title}</h3>
+              <p>{freeItem.body}</p>
+              {freeCta ? <a className="clip-outline" href={freeCta.href}>{freeCta.label}</a> : null}
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {comparison ? <RenderSections sections={[comparison as SectionCopy]} /> : null}
+
+      {content.faq?.length ? (
+        <Section id="faq" title={ui.faqTitle}>
+          <Faq items={content.faq as ReadonlyArray<{ question: string; answer: string }>} />
+        </Section>
+      ) : null}
+
+      <Closing
+        title={ui.pricingClosingTitle}
+        line={ui.pricingClosingLine}
+        action={<a className="clip-primary" href="/#start">{ui.backToTool}</a>}
+      />
+    </article>
   );
 }

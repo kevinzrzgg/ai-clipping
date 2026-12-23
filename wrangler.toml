@@ -22,7 +22,10 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-a6f052db-bd3-ai-clipping.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a6f052db-bd3"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
+PAYMENT_PROVIDER = "waffo"
+LLM_BASE_URL = "https://api.openai.com/v1"
+LLM_MODEL = "gpt-4o-mini"
 WAFFO_STORE_ID = "STO_6Oq6jOBiyAm2N0u1iO4uIz"
 
 [env.preview]
@@ -45,8 +48,17 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-a6f052db-bd3-ai-clipping.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_a6f052db-bd3"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
+PAYMENT_PROVIDER = "waffo"
+PAYMENT_MODE = "test"
+LLM_BASE_URL = "https://api.openai.com/v1"
+LLM_MODEL = "gpt-4o-mini"
 WAFFO_STORE_ID = "STO_6Oq6jOBiyAm2N0u1iO4uIz"
+WAFFO_PRODUCT_CREATOR = "PROD_5zeyaYmWIpElPBw6lpz0Dc"
+WAFFO_PRODUCT_CREATOR_ANNUAL = "PROD_0AH1g6XBjQqC8re6W4nxak"
+WAFFO_PRODUCT_STUDIO = "PROD_319450GwVYMXuZsF9TdAEc"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_3F0a9J72n2JrOIbfXV5L8v"
+WAFFO_PRODUCT_PACK_300 = "PROD_20IvgiWlkejPgJHgppfka5"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -69,12 +81,23 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+# The domain is active and bound to production (check_site_setup): the site's
+# public address is the owner's domain, recorded here only.
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-a6f052db-bd3-ai-clipping.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aiclipping.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a6f052db-bd3"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
+PAYMENT_PROVIDER = "waffo"
+PAYMENT_MODE = "live"
+LLM_BASE_URL = "https://api.openai.com/v1"
+LLM_MODEL = "gpt-4o-mini"
 WAFFO_STORE_ID = "STO_6Oq6jOBiyAm2N0u1iO4uIz"
+WAFFO_PRODUCT_CREATOR = "PROD_5zeyaYmWIpElPBw6lpz0Dc"
+WAFFO_PRODUCT_CREATOR_ANNUAL = "PROD_0AH1g6XBjQqC8re6W4nxak"
+WAFFO_PRODUCT_STUDIO = "PROD_319450GwVYMXuZsF9TdAEc"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_3F0a9J72n2JrOIbfXV5L8v"
+WAFFO_PRODUCT_PACK_300 = "PROD_20IvgiWlkejPgJHgppfka5"
 
 [[env.production.d1_databases]]
 binding = "DB"

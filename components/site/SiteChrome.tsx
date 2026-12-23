@@ -7,6 +7,7 @@ import rawSiteConfig from "@/lib/site-config.json";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Header, Footer } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 
 const config = rawSiteConfig as SiteConfig;
 
@@ -34,6 +35,7 @@ export function SiteHeader({ config, language, currentPath }: { config: SiteConf
       className="site-header"
       brand={<Brand name={config.brandName} logo={brandMark()} />}
       links={links}
+      actions={<AccountArea />}
       menuLabel={ui.siteMenu}
     />
   );

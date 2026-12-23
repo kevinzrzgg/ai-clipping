@@ -4,10 +4,6 @@ export type Clip = {
   start: number; end: number; text: string; hook: string; score: number;
   reasons: ("question" | "number" | "you" | "complete" | "dense")[]; segments: Segment[];
 };
-export type ClipLength = "short" | "standard" | "long";
-export const LENGTHS: Record<ClipLength, { min: number; max: number }> = {
-  short: { min: 15, max: 30 }, standard: { min: 15, max: 60 }, long: { min: 30, max: 90 },
-};
 
 const norm = (h: Record<string, unknown>): Segment => ({
   start: Number(h.start ?? h.startSeconds ?? h.begin ?? 0),
@@ -52,8 +48,9 @@ function scoreWindow(segs: Segment[]): Clip {
 }
 
 /** Every window of consecutive segments between min and max seconds, best non-overlapping first. */
-export function chooseClips(segments: Segment[], length: ClipLength, count: number): Clip[] {
-  const { min, max } = LENGTHS[length] ?? LENGTHS.standard;
+export function chooseClips(segments: Segment[], wantedMin = 15, wantedMax = 60, count = 5): Clip[] {
+  const min = Math.max(1, Math.min(wantedMin, wantedMax));
+  const max = Math.max(min + 1, Math.max(wantedMin, wantedMax));
   const ordered = [...segments].sort((a, b) => a.start - b.start);
   const windows: Clip[] = [];
   const seen = new Set<string>();

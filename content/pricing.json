@@ -2,59 +2,60 @@
   "title": "AI Clipping Pricing: Free on Your Device, Paid in the Cloud",
   "description": "AI Clipping pricing: make shorts free on your own device, or pay for cloud minutes on long videos. Monthly, yearly and one-time pack plans.",
   "h1": "AI Clipping pricing",
-  "heroText": "The plans are for people who clip long videos regularly: podcasters, streamers, interviewers and course makers. The free tool stays free; a paid plan buys faster transcription when a file is too long for your device. You can also [make clips free first](/) and decide later.",
+  "heroText": "Cloud minutes for long files, from $3.99 the first month. The free tool stays free on your own device.",
   "ctas": [
     {
-      "label": "Make shorts free",
-      "href": "/",
-      "primary": true
-    },
-    {
       "label": "Choose Creator",
-      "href": "/pricing/",
-      "primary": false,
+      "href": "/api/pay/checkout?plan=creator",
+      "primary": true,
       "action": "checkout",
       "product": "creator",
-      "provider": "stripe"
+      "offer": "creator-intro",
+      "provider": "waffo"
     },
     {
       "label": "Choose Creator yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=creator-annual",
       "primary": false,
       "action": "checkout",
-      "product": "creator-yearly",
-      "provider": "stripe"
+      "product": "creator-annual",
+      "provider": "waffo"
     },
     {
       "label": "Choose Studio",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": false,
       "action": "checkout",
       "product": "studio",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Choose Studio yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio-annual",
       "primary": false,
       "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "product": "studio-annual",
+      "provider": "waffo"
     },
     {
       "label": "Buy the pack",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=minutes-300",
       "primary": false,
       "action": "checkout",
-      "product": "pack-300",
-      "provider": "stripe"
+      "product": "minutes-300",
+      "provider": "waffo"
+    },
+    {
+      "label": "Make shorts free",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Payments are processed by Stripe. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
+      "body": "Payments are processed by Waffo. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
       "items": [
         {
           "title": "Free",
@@ -62,11 +63,11 @@
         },
         {
           "title": "Creator",
-          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). 300 cloud audio minutes a month, for a weekly long video."
+          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). $3.99 for your first month, once, for new customers. 600 cloud audio minutes a month, for a weekly long video."
         },
         {
           "title": "Studio",
-          "body": "$29 a month, or $290 billed yearly (about $24 a month, save 17%). 1200 cloud audio minutes a month, for several long videos a week."
+          "body": "$29 a month, or $288 billed yearly ($24 a month, save 17%). 2400 cloud audio minutes a month, for several long videos a week."
         },
         {
           "title": "300-Minute Pack",
@@ -214,7 +215,7 @@
           {
             "@type": "Offer",
             "name": "Studio (yearly)",
-            "price": "290",
+            "price": "288",
             "priceCurrency": "USD"
           },
           {

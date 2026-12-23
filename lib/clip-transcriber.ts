@@ -3,7 +3,8 @@ export type ClipPhase = "reading" | "loading" | "transcribing" | "scoring";
 export type Segment = { start: number; end: number; text: string };
 
 type Reply = { id: number; ok?: boolean; type?: string; error?: string; highlights?: { highlights?: unknown[] } };
-export const CLIP_MAX_BYTES = 800 * 1024 * 1024;
+// The contract's free tier takes files up to 2 GB in the browser (pricing.md, free.max_upload_mb 2048).
+export const CLIP_MAX_BYTES = 2 * 1024 * 1024 * 1024;
 import { MediaTranscriptionError } from "@/lib/media-transcription";
 const WINDOW = 20; // seconds per model pass; 20 s windows time reliably on speech over music
 

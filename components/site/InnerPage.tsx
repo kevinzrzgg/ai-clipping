@@ -63,7 +63,7 @@ export function InnerPage({ content, config, route, children, own = [], toc = fa
         id="back-to-tool"
         title={closingTitle ?? ui.backToToolTitle}
         line={closingLine ?? ui.backToToolLine}
-        action={<a className="clip-primary" href={`/${back.href === "/" ? "" : back.href.replace(/^\//, "")}#clip`}>{back.label}</a>}
+        action={<a className="clip-primary" href={`/${back.href === "/" ? "" : back.href.replace(/^\//, "")}#start`}>{back.label}</a>}
       />
     </SiteChrome>
   );

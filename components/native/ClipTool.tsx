@@ -2,7 +2,8 @@
 
 import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
-import { chooseClips, fmtTime, type Clip, type ClipLength } from "@/lib/clip-engine";
+import { LimitCard, OfferCard, PaywallMoments } from "@/components/Paywall";
+import { chooseClips, fmtTime, type Clip } from "@/lib/clip-engine";
 import { CLIP_MAX_BYTES, ClipTranscribeError, isVideoFile, renderClip, transcribeVideo, type ClipPhase } from "@/lib/clip-transcriber";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -11,12 +12,15 @@ export const TOOL_ID = "clip";
 type Render = { blob: Blob; ext: "mp4" | "webm"; url: string; fraction: number; error?: boolean };
 type Props = { ui: UiStrings };
 
-const COUNTS = [3, 5, 8];
-const MB_LIMIT = Math.round(CLIP_MAX_BYTES / (1024 * 1024));
+const GB_LIMIT = CLIP_MAX_BYTES / (1024 * 1024 * 1024);
+
+/** The pricing contract's entry offer: Creator, $3.99 the first month, then $12 a month. */
+const ENTRY_OFFER = { id: "creator-intro", tierId: "creator", href: "/api/pay/checkout?plan=creator" };
 
 export function ClipTool({ ui }: Props) {
   const [file, setFile] = useState<File | null>(null);
-  const [badFile, setBadFile] = useState<string | null>(null);
+  const [badType, setBadType] = useState<string | null>(null);
+  const [overLimit, setOverLimit] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const [phase, setPhase] = useState<ClipPhase | null>(null);
@@ -24,21 +28,24 @@ export function ClipTool({ ui }: Props) {
   const [total, setTotal] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [clips, setClips] = useState<Clip[]>([]);
-  const [length, setLength] = useState<ClipLength>("standard");
-  const [count, setCount] = useState(5);
+  const [minS, setMinS] = useState(15);
+  const [maxS, setMaxS] = useState(60);
   const [renders, setRenders] = useState<Record<number, Render>>({});
+  const [playing, setPlaying] = useState<Record<number, boolean>>({});
+  const [clock, setClock] = useState<Record<number, number>>({});
   const input = useRef<HTMLInputElement>(null);
   const aborter = useRef<AbortController | null>(null);
+  const vids = useRef<Record<number, HTMLVideoElement | null>>({});
 
   const working = phase !== null;
-  const state = working ? "working" : error || badFile ? "error" : note || clips.length ? "result" : "idle";
+  const state = working ? "working" : error || badType || overLimit ? "error" : note || clips.length ? "result" : "idle";
 
   const take = (picked: File | undefined | null) => {
     if (!picked) return;
-    setError(null); setClips([]); setRenders({}); setNote(null);
-    if (!isVideoFile(picked)) { setBadFile(ui.clipWrongType); setFile(null); return; }
-    if (picked.size > CLIP_MAX_BYTES) { setBadFile(formatMessage(ui.clipTooLarge, { limit: `${MB_LIMIT} MB` })); setFile(null); return; }
-    setBadFile(null); setFile(picked);
+    setError(null); setClips([]); setRenders({}); setNote(null); setBadType(null); setOverLimit(false);
+    if (!isVideoFile(picked)) { setBadType(ui.clipWrongType); setFile(null); return; }
+    if (picked.size > CLIP_MAX_BYTES) { setOverLimit(true); setFile(null); return; }
+    setFile(picked);
   };
   const onChange = (event: ChangeEvent<HTMLInputElement>) => { take(event.target.files?.[0]); event.target.value = ""; };
   const onDrop = (event: DragEvent) => { event.preventDefault(); setOver(false); take(event.dataTransfer.files?.[0]); };
@@ -56,7 +63,7 @@ export function ClipTool({ ui }: Props) {
       const { segments } = await transcribeVideo(file, onPhase, controller.signal);
       onPhase("scoring");
       await new Promise((r) => setTimeout(r, 30));
-      const found = chooseClips(segments, length, count);
+      const found = chooseClips(segments, minS, maxS);
       if (!found.length) throw new ClipTranscribeError("no_clips", "no_clips");
       setClips(found);
       setPhase(null);
@@ -64,7 +71,7 @@ export function ClipTool({ ui }: Props) {
       const code = thrown instanceof ClipTranscribeError ? thrown.code : "generic";
       setPhase(null);
       if (code === "no_speech") setNote(ui.clipNoSpeech);
-      else if (code === "no_clips") setNote(formatMessage(ui.clipNoClips, { min: length === "long" ? 30 : 15 }));
+      else if (code === "no_clips") setNote(formatMessage(ui.clipNoClips, { min: minS, max: maxS }));
       else if (code === "cancelled") setNote(ui.clipCancelled);
       else failWith(code);
     } finally { aborter.current = null; }
@@ -83,6 +90,11 @@ export function ClipTool({ ui }: Props) {
     }
   };
 
+  const togglePlay = (index: number) => {
+    const v = vids.current[index]; if (!v) return;
+    if (v.paused) void v.play(); else v.pause();
+  };
+
   const reasonText: Record<Clip["reasons"][number], string> = {
     question: ui.clipReasonHookQuestion, number: ui.clipReasonHookNumber, you: ui.clipReasonHookYou, complete: ui.clipReasonComplete, dense: ui.clipReasonDense,
   };
@@ -93,91 +105,134 @@ export function ClipTool({ ui }: Props) {
   const progress = phase === "reading" ? 4 : phase === "loading" ? 10 : phase === "transcribing" ? 10 + Math.round((done / total) * 85) : phase === "scoring" ? 98 : 0;
   const errorMessages: Record<string, string> = {
     decode: ui.clipCouldNotLoad, could_not_load: ui.clipCouldNotLoad, generic: ui.clipGenericError,
+    decode_error: ui.clipDecodingError, read_error: ui.clipReadError, runtime_unavailable: ui.clipCouldNotLoad,
   };
   const errorText = error ? errorMessages[error] ?? ui.clipGenericError : null;
   const errorCode = error === "could_not_load" ? "runtime_unavailable" : error ? "decode_error" : undefined;
+  const offer = { ...ENTRY_OFFER, button: ui.paywallOfferButton, terms: ui.paywallOfferTerms };
 
   return (
-    <div data-capability="clip-local-video" data-operation="clip" data-tool="clip-local-video" data-state={state} className={over ? "is-over" : undefined}>
-      <ToolFrame id="clip-tool" label={ui.clipToolLabel} state={state} error={errorCode}
-        input={
-          <div className="clip-input">
-            <div className="clip-drop" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over}
-              file={<input ref={input} id="clip-file" data-tool-input="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
-              choose={ui.clipChoose}>
-              <p className="clip-drop-text">{ui.clipDropText}</p>
-              <p className="clip-drop-hint">{ui.clipDropHint}</p>
-              {file ? <p className="clip-file-ready" data-file-ready>{formatMessage(ui.clipFileReady, { name: file.name })}</p> : null}
-              {badFile ? <p className="clip-error" role="alert">{badFile}</p> : null}
-            </Dropzone></div>
-            {working ? (
-              <div className="clip-progress" data-progress>
-                <p role="status" aria-live="polite">{stageText}</p>
-                <div className="clip-bar" role="progressbar" aria-label={ui.clipProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
-                <button type="button" className="clip-link" onClick={cancel}>{ui.clipCancel}</button>
-              </div>
-            ) : (
-              <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run} aria-disabled={!file && !badFile || undefined}>{file || badFile ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
-            )}
-            {!working && error ? <p className="clip-error" role="alert" data-error-message>{errorText}</p> : null}
-          </div>
-        }
-        result={clips.length ? (
-          <div className="clip-results" data-tool-output={JSON.stringify(clips.map((c) => ({ start: c.start, end: c.end, score: c.score, title: c.hook })))}>
-            <h2 className="clip-results-title">{formatMessage(ui.clipResultsTitle, { n: clips.length })}</h2>
-            <ol className="clip-list">
-              {clips.map((clip, index) => {
-                const r = renders[index];
-                return (
-                  <li key={index} className="clip-card" data-clip-score={clip.score}>
-                    <div className="clip-card-head">
-                      <span className="clip-score" role="img" aria-label={formatMessage(ui.clipScore, { score: clip.score })}>{clip.score}</span>
-                      <div>
-                        <h3 className="clip-title">{clip.hook}</h3>
-                        <p className="clip-meta">{formatMessage(ui.clipDuration, { seconds: Math.round(clip.end - clip.start) })} · {formatMessage(ui.clipFrom, { start: fmtTime(clip.start) })}</p>
+    <PaywallMoments>
+      <div data-capability="clip-local-video" data-operation="clip" data-tool="clip-local-video" data-state={state} className={over ? "is-over" : undefined}>
+        <ToolFrame id="clip-tool" label={ui.clipToolLabel} state={state} error={errorCode}
+          input={
+            <div className="clip-input">
+              <div className="clip-drop" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over}
+                file={<input ref={input} id="clip-file" data-tool-input="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
+                choose={ui.clipChoose}>
+                <p className="clip-drop-text">{ui.clipDropText}</p>
+                <p className="clip-drop-hint">{ui.clipDropHint}</p>
+                {file ? <p className="clip-file-ready" data-file-ready>{formatMessage(ui.clipFileReady, { name: file.name })}</p> : null}
+                {badType ? <p className="clip-error" role="alert">{badType}</p> : null}
+              </Dropzone></div>
+              {overLimit ? (
+                <LimitCard offer={offer} title={ui.paywallLimitTitle}
+                  limit={{ free: GB_LIMIT, paid: 5, unit: "gigabyte" }}
+                  freeLabel={ui.clipLimitFree}
+                  paidLabel={ui.clipLimitPaid}
+                  workaround={ui.paywallLimitWorkaround} />
+              ) : null}
+              {working ? (
+                <div className="clip-progress" data-progress>
+                  <p role="status" aria-live="polite">{stageText}</p>
+                  <div className="clip-bar" role="progressbar" aria-label={ui.clipProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
+                  <button type="button" className="clip-link" onClick={cancel}>{ui.clipCancel}</button>
+                </div>
+              ) : (
+                <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run} aria-disabled={!file || undefined}>{file ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
+              )}
+              {!working && error ? <p className="clip-error" role="alert" data-error-message>{errorText}</p> : null}
+            </div>
+          }
+          result={clips.length ? (
+            <div className="clip-results" data-tool-output={JSON.stringify(clips.map((c) => ({ start: c.start, end: c.end, score: c.score, title: c.hook })))}>
+              <h2 className="clip-results-title">{formatMessage(ui.clipResultsTitle, { n: clips.length, name: file?.name ?? "" })}</h2>
+              <ol className="clip-list">
+                {clips.map((clip, index) => {
+                  const r = renders[index];
+                  const seconds = Math.round(clip.end - clip.start);
+                  return (
+                    <li key={index} className="clip-card" data-clip-score={clip.score}>
+                      <div className="clip-card-head">
+                        <span className="clip-score" role="img" aria-label={formatMessage(ui.clipScore, { score: clip.score })}>{clip.score}</span>
+                        <div>
+                          <h3 className="clip-title">{clip.hook}</h3>
+                          <p className="clip-meta">{formatMessage(ui.clipDuration, { seconds })} · {fmtTime(clip.start)}–{fmtTime(clip.end)}</p>
+                        </div>
                       </div>
-                    </div>
-                    <p className="clip-reason">{clip.reasons.map((k) => reasonText[k]).join(". ")}.</p>
-                    {r?.url ? (
-                      <video className={r.fraction >= 1 ? undefined : "is-rendering"} src={r.url} controls preload="metadata" aria-label={formatMessage(ui.clipPlayClip, { n: index + 1 })} />
-                    ) : null}
-                    {r && !r.url && !r.error ? <p className="clip-rendering" role="status">{formatMessage(ui.clipRendering, { seconds: Math.round((clip.end - clip.start) * (1 - r.fraction)) })}</p> : null}
-                    {r?.error ? <p className="clip-error" role="alert">{ui.clipRenderError}</p> : null}
-                    <div className="clip-card-actions">
-                      {!r?.url ? <button type="button" className="clip-secondary" onClick={() => render(index)}>{ui.clipRender}</button> : null}
-                      {r?.url ? <a className="clip-primary" href={r.url} download={`${file?.name.replace(/\.\w+$/, "") || "clip"}-${index + 1}.${r.ext}`} data-download={r.ext}>{r.ext === "mp4" ? ui.clipDownloadMp4 : ui.clipDownloadWebm}</a> : null}
-                    </div>
-                    <details className="clip-transcript">
-                      <summary>{ui.clipTranscript}</summary>
-                      <p>{clip.segments.map((s) => `${fmtTime(s.start)} ${s.text}`).join(" ")}</p>
-                    </details>
-                  </li>
-                );
-              })}
-            </ol>
-            {file ? <button type="button" className="clip-link clip-again" onClick={() => { setClips([]); setRenders({}); setError(null); setNote(null); }}>{ui.clipNew}</button> : null}
-          </div>
-        ) : note ? (
-          <div className="clip-note" data-tool-output={JSON.stringify({ status: "no-speech", message: note })}>{note}</div>
-        ) : null}
-        options={
-          <Fields columns={2}>
-            <Field label={ui.clipClipLength} htmlFor="clip-length">
-              <select id="clip-length" value={length} onChange={(e) => setLength(e.target.value as ClipLength)}>
-                <option value="short">{ui.clipLengthShort}</option>
-                <option value="standard">{ui.clipLengthStandard}</option>
-                <option value="long">{ui.clipLengthLong}</option>
-              </select>
-            </Field>
-            <Field label={ui.clipCount} htmlFor="clip-count">
-              <select id="clip-count" value={count} onChange={(e) => setCount(Number(e.target.value))}>
-                {COUNTS.map((n) => <option key={n} value={n}>{formatMessage(ui.clipCountOne, { n })}</option>)}
-              </select>
-            </Field>
-          </Fields>
-        }
-        optionsLabel={ui.clipOptions}
-      />
-    </div>
+                      <p className="clip-reason">{clip.reasons.map((k) => reasonText[k]).join(". ")}.</p>
+                      <p className="clip-seam">{clip.segments.map((s) => s.text).join(" ")}</p>
+                      {r?.url ? (
+                        <div className="clip-player">
+                          <video className="clip-video"
+                            ref={(el) => { vids.current[index] = el; }}
+                            src={r.url} preload="metadata" playsInline
+                            aria-label={formatMessage(ui.clipPlayClip, { n: index + 1 })}
+                            onPlay={() => setPlaying((p) => ({ ...p, [index]: true }))}
+                            onPause={() => setPlaying((p) => ({ ...p, [index]: false }))}
+                            onEnded={() => { setPlaying((p) => ({ ...p, [index]: false })); setClock((c) => ({ ...c, [index]: 0 })); }}
+                            onTimeUpdate={() => setClock((c) => ({ ...c, [index]: vids.current[index]?.currentTime ?? 0 }))}
+                          />
+                          <div className="clip-player-row">
+                            <button type="button"
+                              className={"clip-play" + (playing[index] ? " is-playing" : "")}
+                              aria-label={playing[index] ? formatMessage(ui.clipPauseLabel, { n: index + 1 }) : formatMessage(ui.clipPlayLabel, { n: index + 1 })}
+                              onClick={() => togglePlay(index)}>
+                              <svg className="clip-ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+                              <svg className="clip-ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>
+                              <span>{playing[index] ? ui.clipPause : ui.clipPlay}</span>
+                            </button>
+                            <input className="clip-seek" type="range" min={0} max={100} step={0.1}
+                              value={seconds ? ((clock[index] ?? 0) / seconds) * 100 : 0}
+                              aria-label={ui.clipSeek}
+                              onChange={(e) => {
+                                const v = vids.current[index]; if (!v) return;
+                                v.currentTime = (Number(e.target.value) / 100) * seconds;
+                                setClock((c) => ({ ...c, [index]: v.currentTime }));
+                              }} />
+                            <span className="clip-clock">{fmtTime(clock[index] ?? 0)} / {fmtTime(seconds)}</span>
+                          </div>
+                        </div>
+                      ) : null}
+                      {r && !r.url && !r.error ? <p className="clip-rendering" role="status">{formatMessage(ui.clipRendering, { seconds: Math.round(seconds * (1 - r.fraction)) })}</p> : null}
+                      {r?.error ? <p className="clip-error" role="alert">{ui.clipRenderError}</p> : null}
+                      <div className="clip-card-actions">
+                        {!r?.url ? <button type="button" className="clip-secondary" onClick={() => render(index)}>{ui.clipRender}</button> : null}
+                        {r?.url ? <a className="clip-secondary clip-dl" href={r.url} download={`${file?.name.replace(/\.\w+$/, "") || "clip"}-${index + 1}.${r.ext}`} data-download={r.ext}>{r.ext === "mp4" ? ui.clipDownloadMp4 : ui.clipDownloadWebm}</a> : null}
+                      </div>
+                      <details className="clip-transcript">
+                        <summary>{ui.clipTranscript}</summary>
+                        <p>{clip.segments.map((s) => `${fmtTime(s.start)} ${s.text}`).join(" ")}</p>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ol>
+              <OfferCard moment="result" offer={offer} title={ui.paywallResultTitle}
+                bullets={[ui.paywallBulletMinutes, ui.paywallBulletUploads]} />
+              {file ? <button type="button" className="clip-link clip-again" onClick={() => { setClips([]); setRenders({}); setError(null); setNote(null); }}>{ui.clipNew}</button> : null}
+            </div>
+          ) : note ? (
+            <div className="clip-note" data-tool-output={JSON.stringify({ status: "no-speech", message: note })}>{note}</div>
+          ) : null}
+          options={
+            <div className="clip-options">
+              <Fields columns={2}>
+                <Field label={ui.clipMinLabel} htmlFor="clip-min">
+                  <input id="clip-min" data-tool-input="minseconds" type="number" inputMode="numeric" min={10} max={180} step={1} value={minS}
+                    onChange={(e) => setMinS(Number(e.target.value) || 0)} />
+                </Field>
+                <Field label={ui.clipMaxLabel} htmlFor="clip-max">
+                  <input id="clip-max" data-tool-input="maxseconds" type="number" inputMode="numeric" min={10} max={180} step={1} value={maxS}
+                    onChange={(e) => setMaxS(Number(e.target.value) || 0)} />
+                </Field>
+              </Fields>
+              <p className="clip-options-note">{ui.clipMoreOptionsNote}</p>
+            </div>
+          }
+          optionsLabel={ui.clipOptions}
+        />
+      </div>
+    </PaywallMoments>
   );
 }
