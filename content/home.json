@@ -185,8 +185,8 @@
       "body": "The free tool is deliberately small. These are its edges; if a result looks wrong, tell us what you dropped in and what you expected on the [contact page](/contact/).",
       "items": [
         {
-          "title": "It needs a desktop browser",
-          "body": "Recent browsers such as Chrome or Edge can encode video on the device itself, with hardware acceleration, as [the browser documentation at MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API) describes. On a phone the same job is slow and may not finish on a full episode, so use a computer for long files."
+          "title": "A phone runs it too, just slower",
+          "body": "The free tool works in mainstream phone browsers — Chrome on Android and Safari on iOS — with no account, exactly as on a computer. A phone has no WebGPU or hardware-accelerated encoding to help, so transcription and rendering run on the processor alone: they are noticeably slower, and a full episode can take a long time. For long files a computer is the comfortable choice; for a short clip a phone does the whole job."
         }
       ]
     },

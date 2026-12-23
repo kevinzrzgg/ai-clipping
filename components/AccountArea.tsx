@@ -243,7 +243,7 @@ function ContinueHere({ here, options, googleReady, words }: {
           <strong id={title}>{words.signIn}</strong>
           <button type="button" aria-label={words.close} style={{border:0,borderRadius:"50%",width:36,height:36,background:"#f1f4f6",color:"#223344",fontSize:22,cursor:"pointer"}} onClick={() => modal.current?.close()}>&times;</button>
         </div>
-        {googleReady && <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted}
+        {googleReady && options.google && <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted}
           style={{...look.signIn,justifyContent:"center"}}>{words.google}</a>}
         {options.email && <form style={{display:"grid",gap:10}} onSubmit={async e=>{
           e.preventDefault();
@@ -299,9 +299,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
+    const options = account.status === "signed-out" ? account.options : undefined;
+    // When Google sign-in is configured the visible control is the Google link itself. A closed
+    // <dialog> keeps its link in the DOM but never on screen, so a visitor could not reach the
+    // Google consent page; the modal is only for a sign-in choice without Google.
+    const emailOnly = Boolean(options && !options.google);
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {account.status === "signed-out" && account.options ? <ContinueHere here={here} options={account.options} googleReady={ready} words={words}/> : ready
+        {emailOnly && options ? <ContinueHere here={here} options={options} googleReady={ready} words={words}/> : ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
