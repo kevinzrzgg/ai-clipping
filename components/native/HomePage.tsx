@@ -73,17 +73,17 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           {rowA[0] ? <DuoSection sec={rowA[0]} /> : null}
         </div>
         <div className="clip-duo-side">
-          {kinds ? (
-            <figure className="clip-photo-frame">
-              <picture>
-                <source type="image/avif" srcSet="/images/derived/podcast-recording.w480.avif" />
-                <source type="image/webp" srcSet="/images/derived/podcast-recording.w480.webp" />
-                <img src="/images/podcast-recording.png" alt={kinds.title ?? ""} width={480} height={320} loading="lazy" className="clip-photo" />
-              </picture>
-            </figure>
-          ) : null}
           {rowA.filter((s) => s !== sections[0]).map((sec) => <DuoSection key={sec.id} sec={sec} />)}
         </div>
+        {kinds ? (
+          <figure className="clip-photo-frame clip-duo-full">
+            <picture>
+              <source type="image/avif" srcSet="/images/derived/podcast-recording.w480.avif" />
+              <source type="image/webp" srcSet="/images/derived/podcast-recording.w480.webp" />
+              <img src="/images/podcast-recording.png" alt={kinds.title ?? ""} width={480} height={320} loading="lazy" className="clip-photo" />
+            </picture>
+          </figure>
+        ) : null}
       </div>
 
       <div className="ss-container clip-duo clip-duo-b">

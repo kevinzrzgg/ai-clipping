@@ -149,6 +149,7 @@
 .clip-duo-body ol, .clip-duo-body ul { margin: 0 0 12px; padding-left: 1.3em; }
 .clip-duo-body li + li { margin-top: 8px; }
 .clip-photo-frame { margin: 0 0 44px; background: var(--surface); border-radius: var(--radius); padding: 16px; }
+.clip-duo-full { grid-column: 1 / -1; justify-self: center; inline-size: min(100%, 480px); margin: 0; }
 .clip-photo { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); filter: grayscale(1) contrast(1.06) brightness(1.02); mix-blend-mode: multiply; }
 .clip-aside { background: var(--surface); border-radius: var(--radius); padding: 26px; }
 .clip-aside h2 { font-size: 21px; margin: 0 0 14px; }
