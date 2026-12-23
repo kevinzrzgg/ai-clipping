@@ -39,6 +39,8 @@ const primary = {
   plansComparedMonthly: "per month",
   plansBilledYearlyNote: "billed {price} yearly",
   plansRenews: "Renews {price}/{period}. Cancel anytime.",
+  billingPortal: "Manage or cancel your subscription",
+  plansLastUpdated: "Prices last updated",
   plansSubLabel: "Pick your plan",
   plansMinutes: "{minutes} min/mo",
   plansPerMinute: "{price}/min",

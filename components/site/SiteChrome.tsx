@@ -49,6 +49,7 @@ export function SiteFooter({ language }: { language: string }) {
       smallprint={
         <>
           <p><a href={`mailto:${ui.contactEmail}`}>{ui.contactEmail}</a></p>
+          <p><a href="/api/pay/portal" data-shipsite-billing-portal>{ui.billingPortal}</a></p>
           {config.footerNote ? <p>{config.footerNote}</p> : null}
         </>
       }
@@ -72,9 +73,9 @@ export default function SiteChrome({ children, language, path }: { children: Rea
   const ui = uiStringsFor(language);
   return (
     <>
-      <a className="ss-skip" href="#ss-main">{ui.skipToContent}</a>
+      <a className="ss-skip" href="#main">{ui.skipToContent}</a>
       <SiteHeader config={config} language={language} currentPath={path} />
-      <main id="ss-main" tabIndex={-1}>{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <SiteFooter language={language} />
     </>
   );

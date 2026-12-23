@@ -2,6 +2,7 @@
   "title": "AI Clipping Pricing: Free on Your Device, Paid in the Cloud",
   "description": "AI Clipping pricing: make shorts free on your own device, or pay for cloud minutes on long videos. Monthly, yearly and one-time pack plans.",
   "h1": "AI Clipping pricing",
+  "dateModified": "2026-12-23",
   "heroText": "Cloud minutes for long files, from $3.99 the first month. The free tool stays free on your own device.",
   "ctas": [
     {
@@ -148,7 +149,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your account's billing page or by writing through the [contact form](/contact/). The plan stays active until the end of the period you already paid for, and you are not charged again."
+      "answer": "Cancel through the billing portal, the Manage or cancel your subscription link on this page and in the site footer, or by writing through the [contact form](/contact/). The plan stays active until the end of the period you already paid for, and you are not charged again."
     },
     {
       "question": "Can I get a refund?",
@@ -250,7 +251,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account's billing page or by writing through the contact form. The plan stays active until the end of the period you already paid for, and you are not charged again."
+              "text": "Cancel through the billing portal, the Manage or cancel your subscription link on this page and in the site footer, or by writing through the contact form. The plan stays active until the end of the period you already paid for, and you are not charged again."
             }
           },
           {

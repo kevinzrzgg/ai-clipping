@@ -300,6 +300,14 @@ export async function handleSiteApi(request, env, ctx) {
   if (route === "POST /api/_site/events") {
     let body; try { body = await request.json(); } catch { return fail("bad_request", 400); }
     if (body?.name === "trial_task") return fail("forbidden", 403);
+    const name = String(body?.name ?? "").slice(0, 80);
+    if (name && db) {
+      try {
+        await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)")
+          .bind(crypto.randomUUID(), name, String(body?.path ?? "/").slice(0, 300), JSON.stringify(body?.props ?? {}), new Date().toISOString(), String(body?.sid ?? "").slice(0, 80))
+          .run();
+      } catch { /* a failed report must never break the page that sent it */ }
+    }
     return json({ ok: true });
   }
   if (route === "GET /api/pay/plan" || path.startsWith("/api/pay/")) return fail("not_found", 404);

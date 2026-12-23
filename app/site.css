@@ -179,7 +179,7 @@
 .ladder-terms { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .ladder-saving { display: inline-block; margin-right: 12px; color: var(--accent); font-weight: 600; }
 .ladder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.ladder-row { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; text-align: left; font: inherit; color: var(--text); background: var(--background); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 14px 16px; cursor: pointer; appearance: none; }
+.ladder-row { box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; text-align: left; font: inherit; color: var(--text); background: var(--background); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 14px 16px; cursor: pointer; appearance: none; }
 .ladder-row:hover { border-color: var(--text); }
 .ladder-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ladder-row.is-picked { border-color: var(--accent); }
@@ -187,7 +187,9 @@
 .ladder-row-meta { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
 .ladder-row-price { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 17px; }
 .ladder-row-permin { grid-column: 2; text-align: right; color: var(--muted); font-size: 14px; }
-.ladder-buy { width: 100%; justify-content: center; margin-top: 18px; min-height: 56px; font-size: 18px; }
+.ladder-buy { box-sizing: border-box; width: 100%; justify-content: center; margin-top: 18px; min-height: 56px; font-size: 18px; }
+.plan-updated { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.plans-portal { margin: 16px 0 0; font-size: 15px; }
 .ladder-free { margin-top: 20px; background: var(--surface); border-radius: var(--radius); padding: 22px clamp(22px, 3vw, 32px); display: grid; gap: 6px; justify-items: start; }
 .ladder-free h3 { margin: 0; font-size: 18px; }
 .ladder-free p { margin: 0; color: var(--muted); max-width: 70ch; }

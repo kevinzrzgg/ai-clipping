@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Closing, Faq, Section, inline } from "@/components/Layout";
+import SiteChrome from "@/components/site/SiteChrome";
 import { RenderSections, type SectionCopy } from "@/components/site/RenderSections";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -89,6 +90,7 @@ export default function PricingPage(props: NativeRouteProps) {
   const freeCta = ctas.find((c) => !c.product);
   const packCta = ctaFor("minutes-300");
   const packPrice = pack?.body.match(/\$([\d.]+)/);
+  const updated = (content as unknown as { dateModified?: string }).dateModified;
 
   const [period, setPeriod] = useState<"month" | "year">("month");
   const [pickedTier, setPickedTier] = useState("creator");
@@ -130,7 +132,6 @@ export default function PricingPage(props: NativeRouteProps) {
     per = ui.plansFirstMonth;
     was = f.monthly ? `$${f.monthly}` : null;
     note = formatMessage(ui.plansThen, { price: `$${f.monthly}` });
-    saving = formatMessage(ui.plansSavesFirst, { n: `$${(num(f.monthly) - Number(f.intro.slice(1))).toFixed(2)}` });
     renew = formatMessage(ui.plansRenews, { price: `$${f.monthly}`, period: "month" });
   } else if (picked.period === "year") {
     big = f.monthlyEq ?? `$${f.yearly}`;
@@ -150,6 +151,7 @@ export default function PricingPage(props: NativeRouteProps) {
   const yearSavePct = rows.find((r) => r.period === "year")?.fig.savePct ?? "17";
 
   return (
+    <SiteChrome language={props.config.language} path={props.route.path}>
     <article>
       <section className="inner-head">
         <div className="ss-container">
@@ -162,6 +164,7 @@ export default function PricingPage(props: NativeRouteProps) {
         <div className="ss-container">
           <h2 id="plans-title">{plans?.title ?? "Plans"}</h2>
           {plans?.body ? <p className="ss-lead">{inline(plans.body)}</p> : null}
+          {updated ? <p className="plan-updated">{ui.plansLastUpdated} <time dateTime={updated}>{new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}</time></p> : null}
 
           <div className="billing-toggle" role="group" aria-label={ui.plansToggleLabel}>
             <button type="button" className="billing-option" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>{ui.plansMonthly}</button>
@@ -246,6 +249,8 @@ export default function PricingPage(props: NativeRouteProps) {
             ) : null}
           </div>
 
+          <p className="plans-portal"><a href="/api/pay/portal" data-shipsite-billing-portal>{ui.billingPortal}</a></p>
+
           {freeItem ? (
             <div className="ladder-free">
               <h3>{freeItem.title}</h3>
@@ -270,5 +275,6 @@ export default function PricingPage(props: NativeRouteProps) {
         action={<a className="clip-primary" href="/#start">{ui.backToTool}</a>}
       />
     </article>
+    </SiteChrome>
   );
 }

@@ -97,7 +97,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               {travels.body ? <p>{inline(travels.body)}</p> : null}
               {((travels as { items?: Array<{ title?: string; body: string }> }).items ?? []).map((i, k) => (
                 <p key={k} className="clip-aside-item">
-                  {i.title ? <strong>{i.title}</strong> : null} {i.body}
+                  {i.title ? <strong>{i.title}</strong> : null} {inline(i.body)}
                 </p>
               ))}
             </aside>
