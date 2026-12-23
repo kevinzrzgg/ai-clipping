@@ -7,11 +7,11 @@ const fail = (code, status) => json({ error: code }, status);
 
 // Paid tiers, as /pricing/ states them (same ids as the pricing contract).
 export const TIERS = {
-  creator: { minutes: 300, upload_gb: 10 },
-  "creator-yearly": { minutes: 300, upload_gb: 10, period: "year" },
-  studio: { minutes: 1200, upload_gb: 10 },
-  "studio-yearly": { minutes: 1200, upload_gb: 10, period: "year" },
-  "pack-300": { minutes: 300, upload_gb: 10, one_time: true },
+  creator: { minutes: 600, upload_gb: 10, price_cents: 1200, period: "month", intro_price_cents: 399 },
+  "creator-annual": { minutes: 600, upload_gb: 10, price_cents: 12000, period: "year" },
+  studio: { minutes: 2400, upload_gb: 10, price_cents: 2900, period: "month" },
+  "studio-annual": { minutes: 2400, upload_gb: 10, price_cents: 28800, period: "year" },
+  "minutes-300": { minutes: 300, upload_gb: 10, price_cents: 1900, one_time: true },
 };
 const FREE = { id: "free", price_cents: 0, period: "none", minutes_limit: 0, upload_limit_bytes: 1073741824, features: ["unlimited local clipping", "MP4 and WebM export", "no account needed"] };
 
@@ -67,7 +67,10 @@ export async function handleSiteApi(request, env, ctx) {
   // ---- plans -----------------------------------------------------------
   if (route === "GET /api/pay/plan") {
     const selling = await salesOn(env);
-    const plans = selling ? Object.entries(TIERS).map(([id, t]) => ({ id, ...t, price_cents: null })) : [];
+    const plans = selling ? Object.entries(TIERS).map(([id, t]) => {
+      const { intro_price_cents, ...rest } = t as Record<string, unknown>;
+      return { id, ...rest, ...(intro_price_cents ? { intro_price_cents } : {}) };
+    }) : [];
     return json({ plan: "free", subscription: false, selling, plans, freeTier: FREE });
   }
 

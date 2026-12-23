@@ -8,36 +8,69 @@
       "label": "Make shorts free",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Choose Creator",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "creator",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Creator yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "creator-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-300",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Payments are processed by Waffo. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
+      "body": "Payments are processed by Stripe. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
       "items": [
         {
           "title": "Free",
-          "body": "Clips are rendered on your own device with no sign-in and no count, as captioned 9:16 MP4 files."
+          "body": "$0. Clips are rendered on your own device with no sign-in and no count, as captioned 9:16 MP4 files."
         },
         {
           "title": "Creator",
-          "price": 12,
-          "priceAlt": 10,
-          "save": 17,
-          "body": "300 cloud audio minutes a month, enough for a weekly long video, with everything the free tool already does and the same captioned export."
+          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). 300 cloud audio minutes a month, for a weekly long video."
         },
         {
           "title": "Studio",
-          "price": 29,
-          "priceAlt": 24,
-          "save": 17,
-          "body": "Four times the Creator allowance: 1200 cloud audio minutes a month, for a daily show, several channels, or one feature-length video at a time."
+          "body": "$29 a month, or $290 billed yearly (about $24 a month, save 17%). 1200 cloud audio minutes a month, for several long videos a week."
         },
         {
           "title": "300-Minute Pack",
-          "once": 19,
-          "body": "300 cloud audio minutes that never expire, with no subscription: for one long project, a backlog of episodes, or a month when your channel publishes more than your plan usually covers."
+          "body": "$19 once. 300 cloud audio minutes that never expire, with no subscription: for one long project."
         }
       ]
     },

@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-23 · AI Clipping 渲染「播放中」瞬间时，播放控件本身要同时翻到 Pause（图标、可见文字、aria-label 三者都翻），不能只靠外层 data-state；渲染器按屏幕上控件的可见状态量 play-pause。拖入态同理：拖入瞬间拖放区的边和文案要真的变。 — why: run render（2026-12-23）量出 [tool-states:play-pause]：result-playing 画面里仍显示 Play 即判阻断；记忆里已有的类名教训（.is-playing）只解决了 CSS 选择器，控件文字和 aria-label 也要在瞬间里翻转。 (from run_b6bbc593-33e-design)
 - 2026-12-22 · AI Clipping 首屏工具的控件状态必须用类名切换（播放中加 .is-playing，拖入加 .is-over），不要只靠 aria-label 属性选择器；上传区、次级按钮和输入框的边要 ≥3:1（用 --line #8fd0c8 或 surface-alt #0b5451，不要 #2a9a93）。 — why: 渲染器的控件状态表不识别属性选择器，首轮把它量成「没有 Pause 样式」；#2a9a93 对 #14706c 只有 1.4:1，被量成对比度不足。 (from run_2fc37a7f-991-design)
