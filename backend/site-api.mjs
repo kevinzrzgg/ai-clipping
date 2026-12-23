@@ -183,7 +183,12 @@ export async function handleSiteApi(request, env, ctx) {
     const tier = TIERS[plan];
     if (!tier) return fail("unknown_plan", 400);
     const auth = await requireAccount(request, env);
-    if (auth.error) return fail(auth.error, auth.status);
+    if (auth.error) {
+      // A visitor who clicks a buy link before signing in goes through sign-in first
+      // (returnTo leads straight back to this checkout), never a raw JSON error page.
+      if (auth.status === 401) return new Response(null, { status: 303, headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}` } });
+      return fail(auth.error, auth.status);
+    }
     if (!db) return fail("not_configured", 503);
     if (!(await salesOn(env))) return fail("sales_paused", 403);
     const productId = env[PRODUCT_VAR[plan]];
