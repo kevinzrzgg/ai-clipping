@@ -127,7 +127,17 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       {freePath ? <CopySection sec={freePath} /> : null}
 
       {/* 3 — which long videos clip well */}
-      {kinds ? <CopySection sec={kinds} aside={kindsAside} /> : null}
+      {kinds ? (
+        <CopySection
+          sec={kinds}
+          aside={kindsAside}
+          below={
+            <p className="clip-options-note">
+              Clipping a whole podcast episode? <a href="/use-cases/podcast-clip-generator/">Podcast clip generator</a> opens the tool on the podcast preset.
+            </p>
+          }
+        />
+      ) : null}
 
       {/* 4 — back to the tool */}
       {start ? (

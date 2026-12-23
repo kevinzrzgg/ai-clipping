@@ -112,6 +112,7 @@ const primary = {
   // clip length fields (More options)
   clipMinLabel: "Shortest clip (seconds)",
   clipMaxLabel: "Longest clip (seconds)",
+  clipPresetLabel: "Clip length preset",
   // the card player: one play control that flips, a seek range, a visible clock
   clipPlay: "Play",
   clipPause: "Pause",

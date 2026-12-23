@@ -10,14 +10,16 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 export const TOOL_ID = "clip";
 
 type Render = { blob: Blob; ext: "mp4" | "webm"; url: string; fraction: number; error?: boolean };
-type Props = { ui: UiStrings };
+export type ClipPreset = { id: string; label: string; min: number; max: number };
+type Props = { ui: UiStrings; presets?: ClipPreset[]; initialPreset?: string };
 
 const GB_LIMIT = CLIP_MAX_BYTES / (1024 * 1024 * 1024);
 
 /** The pricing contract's entry offer: Creator, $3.99 the first month, then $12 a month. */
 const ENTRY_OFFER = { id: "creator-intro", tierId: "creator", href: "/api/pay/checkout?plan=creator" };
 
-export function ClipTool({ ui }: Props) {
+export function ClipTool({ ui, presets, initialPreset }: Props) {
+  const initial = presets?.find((p) => p.id === initialPreset);
   const [file, setFile] = useState<File | null>(null);
   const [badType, setBadType] = useState<string | null>(null);
   const [overLimit, setOverLimit] = useState(false);
@@ -28,8 +30,9 @@ export function ClipTool({ ui }: Props) {
   const [total, setTotal] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [clips, setClips] = useState<Clip[]>([]);
-  const [minS, setMinS] = useState(15);
-  const [maxS, setMaxS] = useState(60);
+  const [minS, setMinS] = useState(initial?.min ?? 15);
+  const [maxS, setMaxS] = useState(initial?.max ?? 60);
+  const [preset, setPreset] = useState<string | null>(initial?.id ?? null);
   const [renders, setRenders] = useState<Record<number, Render>>({});
   const [playing, setPlaying] = useState<Record<number, boolean>>({});
   const [clock, setClock] = useState<Record<number, number>>({});
@@ -49,6 +52,7 @@ export function ClipTool({ ui }: Props) {
   };
   const onChange = (event: ChangeEvent<HTMLInputElement>) => { take(event.target.files?.[0]); event.target.value = ""; };
   const onDrop = (event: DragEvent) => { event.preventDefault(); setOver(false); take(event.dataTransfer.files?.[0]); };
+  const applyPreset = (p: ClipPreset) => { setMinS(p.min); setMaxS(p.max); setPreset(p.id); };
 
   const onPhase = (next: ClipPhase, d?: number, t?: number) => { setPhase(next); if (t) { setTotal(t); setDone(d ?? 0); } };
   const failWith = (code: string) => { setError(code); setPhase(null); };
@@ -217,14 +221,24 @@ export function ClipTool({ ui }: Props) {
           ) : null}
           options={
             <div className="clip-options">
+              {presets?.length ? (
+                <div className="clip-presets" role="group" aria-label={ui.clipPresetLabel}>
+                  {presets.map((p) => (
+                    <button key={p.id} type="button"
+                      className={"clip-secondary clip-preset" + (preset === p.id ? " is-active" : "")}
+                      aria-pressed={preset === p.id}
+                      onClick={() => applyPreset(p)}>{p.label}</button>
+                  ))}
+                </div>
+              ) : null}
               <Fields columns={2}>
                 <Field label={ui.clipMinLabel} htmlFor="clip-min">
                   <input id="clip-min" data-tool-input="minseconds" type="number" inputMode="numeric" min={10} max={180} step={1} value={minS}
-                    onChange={(e) => setMinS(Number(e.target.value) || 0)} />
+                    onChange={(e) => { setMinS(Number(e.target.value) || 0); setPreset(null); }} />
                 </Field>
                 <Field label={ui.clipMaxLabel} htmlFor="clip-max">
                   <input id="clip-max" data-tool-input="maxseconds" type="number" inputMode="numeric" min={10} max={180} step={1} value={maxS}
-                    onChange={(e) => setMaxS(Number(e.target.value) || 0)} />
+                    onChange={(e) => { setMaxS(Number(e.target.value) || 0); setPreset(null); }} />
                 </Field>
               </Fields>
               <p className="clip-options-note">{ui.clipMoreOptionsNote}</p>

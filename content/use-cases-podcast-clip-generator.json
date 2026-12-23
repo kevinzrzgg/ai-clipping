@@ -1,0 +1,71 @@
+{
+  "title": "Podcast Clip Generator: Turn Episodes into Shorts",
+  "description": "Drop in a full podcast episode and get captioned vertical shorts cut on sentence boundaries, right in your browser. No upload, no sign-in, no watermark.",
+  "h1": "Podcast Clip Generator: Turn an Episode into Shorts",
+  "heroText": "The tool below is set for podcasts: 30–60 second clips, every cut landing on a sentence boundary. Drop in an episode and clip — the episode stays on your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Three steps, one episode",
+      "body": "The podcast preset is already selected above, so there is nothing to configure before your first clip.",
+      "items": [
+        {
+          "title": "Drop the full episode",
+          "body": "Drag the whole episode file into the tool — an MP4, MOV or WebM up to 2 GB. No trimming beforehand."
+        },
+        {
+          "title": "It transcribes on your device",
+          "body": "The speech is read locally in your browser. The file is never uploaded, and no sign-in is asked for."
+        },
+        {
+          "title": "Download captioned vertical MP4s",
+          "body": "Each clip arrives as a 9:16 vertical MP4 with captions burned in, cut between 30 and 60 seconds and aligned to whole sentences."
+        }
+      ]
+    },
+    {
+      "id": "good-clips",
+      "title": "What makes a good podcast clip",
+      "body": "The tool reads the transcript and picks moments that hold up on their own, so a viewer who never hears the episode still follows along.",
+      "items": [
+        {
+          "title": "A complete exchange",
+          "body": "A question and its answer, both intact, plays as a finished thought. That is the shape most podcast shorts take."
+        },
+        {
+          "title": "One point that stands alone",
+          "body": "A single strong claim that needs no earlier context also works, as long as the speaker finishes the thought inside the clip."
+        },
+        {
+          "title": "Cuts on sentence boundaries",
+          "body": "Every clip opens after one sentence ends and closes when the next one does, so nothing starts or stops mid-word."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A clip from a real run",
+      "body": "This is a clip produced by the tool on this page, on the podcast preset, from a run on the current build: roughly 40 seconds, opening on one complete question and closing on one complete answer, with the captions rendered into the picture. Run your own episode through the tool and compare."
+    },
+    {
+      "id": "next-episode",
+      "title": "Got the next episode ready?",
+      "body": "The tool above is still set for podcasts. Drop in your next episode and clip it the same way."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long are the clips?",
+      "answer": "The podcast preset cuts each clip between 30 and 60 seconds, ending each one where a sentence ends rather than at a fixed timer."
+    },
+    {
+      "question": "How are the captions added?",
+      "answer": "Captions are burned into the frame during export, so the downloaded MP4 carries its own subtitles with no separate caption file to upload."
+    },
+    {
+      "question": "Which platforms do the exports suit?",
+      "answer": "The 9:16 vertical MP4s fit the short-video feeds on YouTube, Instagram and TikTok. No account on this site is needed, and the exports carry no watermark."
+    }
+  ]
+}

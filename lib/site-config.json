@@ -210,12 +210,27 @@
       "copyContractRef": "copy:a01a8f902f59c1140cbdfe369a38cba5382a74adc489ffab54d951b82b27e336",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/use-cases/podcast-clip-generator/",
+      "contentKey": "use-cases-podcast-clip-generator",
+      "role": "tool_variant",
+      "title": "Podcast Clip Generator: Turn Episodes into Shorts",
+      "description": "Drop in a full podcast episode and get captioned vertical shorts cut on sentence boundaries, right in your browser. No upload, no sign-in, no watermark.",
+      "index": true,
+      "navLabel": "Podcast clipper",
+      "lastModified": "2026-12-23",
+      "canonical": "/use-cases/podcast-clip-generator/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Podcast clipper",
+      "href": "/use-cases/podcast-clip-generator/"
     },
     {
       "label": "Pricing",
@@ -937,6 +952,10 @@
         {
           "label": "Home",
           "href": "/"
+        },
+        {
+          "label": "Podcast clipper",
+          "href": "/use-cases/podcast-clip-generator/"
         },
         {
           "label": "Pricing",

@@ -273,6 +273,10 @@
 .clip-seam::after { right: 0; }
 .clip-options-note { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
+/* The quiet preset switch beside the length fields: one group of outline toggles. */
+.clip-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.clip-preset.is-active { background: var(--surface-alt); border-color: var(--text); }
+
 /* The card player: one play control that flips with .is-playing, a seek range and its clock. */
 .clip-player { display: grid; gap: 10px; margin-top: 4px; }
 .clip-player video { width: 100%; max-width: 240px; display: block; border-radius: 10px; background: #000; }
