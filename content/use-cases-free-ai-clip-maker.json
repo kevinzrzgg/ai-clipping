@@ -103,7 +103,7 @@
     {
       "id": "limits",
       "title": "The edges of the free path",
-      "body": "Three limits to know before you start, so the workflow matches what you have. First, it needs a desktop browser: the on-device transcription and rendering run comfortably on a laptop or desktop, and the free tool is not built for phones. Second, transcription time grows with video length — a longer video means a proportionally longer local wait, which is exactly the trade the paid cloud lane exists to remove. Third, the free tool does not pull clips from platform links: paste in a YouTube or Twitch URL and it will not fetch anything. Download your own video from the platform first, then drop the file in."
+      "body": "Three limits to know before you start, so the workflow matches what you have. First, the pace follows your browser: on a laptop or desktop the on-device transcription and rendering run comfortably, and the free tool also works in a modern phone browser — where GPU acceleration is missing it runs on the CPU, so it is noticeably slower; expect roughly several times the video's length on a phone. Second, transcription time grows with video length — a longer video means a proportionally longer local wait, which is exactly the trade the paid cloud lane exists to remove. Third, the free tool does not pull clips from platform links: paste in a YouTube or Twitch URL and it will not fetch anything. Download your own video from the platform first, then drop the file in."
     }
   ],
   "faq": [

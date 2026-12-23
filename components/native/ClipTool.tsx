@@ -158,7 +158,7 @@ export function ClipTool({ ui }: Props) {
             {file ? <button type="button" className="clip-link clip-again" onClick={() => { setClips([]); setRenders({}); setError(null); setNote(null); }}>{ui.clipNew}</button> : null}
           </div>
         ) : note ? (
-          <div className="clip-note" data-tool-output={note}>{note}</div>
+          <div className="clip-note" data-tool-output={JSON.stringify({ status: "no-speech", message: note })}>{note}</div>
         ) : null}
         options={
           <Fields columns={2}>
