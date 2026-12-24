@@ -78,7 +78,9 @@ export default function PricingPage(props: NativeRouteProps) {
   const content = props.content;
   const sections = (content.sections ?? []) as PricingSection[];
   const plans = sections.find((s) => s.id === "plans");
+  const example = sections.find((s) => s.id === "paid-lane-example");
   const comparison = sections.find((s) => s.id === "comparison");
+  const faqIntro = sections.find((s) => s.id === "faq");
   const items = plans?.items ?? [];
   const ctas = (content.ctas ?? []) as Cta[];
   const ctaFor = (product?: string) => ctas.find((c) => c.product === product);
@@ -261,10 +263,13 @@ export default function PricingPage(props: NativeRouteProps) {
         </div>
       </section>
 
+      {example ? <RenderSections sections={[example as SectionCopy]} /> : null}
+
       {comparison ? <RenderSections sections={[comparison as SectionCopy]} /> : null}
 
       {content.faq?.length ? (
         <Section id="faq" title={ui.faqTitle}>
+          {faqIntro?.body ? <p className="ss-lead">{inline(faqIntro.body)}</p> : null}
           <Faq items={content.faq as ReadonlyArray<{ question: string; answer: string }>} />
         </Section>
       ) : null}
