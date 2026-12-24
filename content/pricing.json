@@ -54,32 +54,36 @@
   ],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans",
       "body": "Payments are processed by Waffo. Each paid plan includes everything the free tool does, plus cloud minutes for long files.",
+      "id": "plans",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. Clips are rendered on your own device with no sign-in and no count, as captioned 9:16 MP4 files."
+          "body": "$0. Clips are rendered on your own device with no sign-in and no count, as captioned 9:16 MP4 files.",
+          "title": "Free"
         },
         {
-          "title": "Creator",
-          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). $3.99 for your first month, once, for new customers. 600 cloud audio minutes a month, for a weekly long video."
+          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). $3.99 for your first month, once, for new customers. 600 cloud audio minutes a month, for a weekly long video.",
+          "title": "Creator"
         },
         {
-          "title": "Studio",
-          "body": "$29 a month, or $288 billed yearly ($24 a month, save 17%). 2400 cloud audio minutes a month, for several long videos a week."
+          "body": "$29 a month, or $288 billed yearly ($24 a month, save 17%). 2400 cloud audio minutes a month, for several long videos a week.",
+          "title": "Studio"
         },
         {
-          "title": "300-Minute Pack",
-          "body": "$19 once. 300 cloud audio minutes that never expire, with no subscription: for one long project."
+          "body": "$19 once. 300 cloud audio minutes that never expire, with no subscription: for one long project.",
+          "title": "300-Minute Pack"
         }
-      ]
+      ],
+      "title": "Plans"
     },
     {
-      "id": "comparison",
-      "title": "What separates the plans",
+      "body": "The paid cloud lane transcribes a long video, such as a 45-minute podcast episode, on the site's server. It splits the transcript into captioned 9:16 clips and writes a title and a description for each clip. A stronger model reads the speech, so this usually finishes in minutes; the free on-device path processes the same file on the visitor's own machine and can take an hour or more on a long file.",
+      "id": "paid-lane-example",
+      "title": "What the paid cloud lane does"
+    },
+    {
       "body": "Every plan produces the same captioned vertical MP4 clips. The difference is where the transcript is made and how much of it a plan covers.",
+      "id": "comparison",
       "table": {
         "caption": "Plan differences",
         "columns": [
@@ -130,12 +134,13 @@
             ]
           }
         ]
-      }
+      },
+      "title": "What separates the plans"
     },
     {
+      "body": "Billing, cancelling and refund questions. The full rules are in the [refund policy](/refund/) and the [terms of service](/terms/).",
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Billing, cancelling and refund questions. The full rules are in the [refund policy](/refund/) and the [terms of service](/terms/)."
+      "title": "Billing questions"
     }
   ],
   "faq": [
