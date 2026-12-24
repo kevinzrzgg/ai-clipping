@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Closing, Faq, Section, inline } from "@/components/Layout";
 import SiteChrome from "@/components/site/SiteChrome";
@@ -96,6 +96,12 @@ export default function PricingPage(props: NativeRouteProps) {
 
   const [period, setPeriod] = useState<"month" | "year">("month");
   const [pickedTier, setPickedTier] = useState("creator");
+  // A buy click whose checkout could not start comes back here (?checkout=failed,
+  // set by the checkout route's browser redirect): say so instead of a silent landing.
+  const [checkoutFailed, setCheckoutFailed] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("checkout") === "failed") setCheckoutFailed(true);
+  }, []);
 
   const rows = useMemo<Row[]>(() => {
     const list: Row[] = [];
@@ -165,6 +171,7 @@ export default function PricingPage(props: NativeRouteProps) {
       <section id="plans" className="ss-section" aria-labelledby="plans-title">
         <div className="ss-container">
           <h2 id="plans-title">{plans?.title ?? "Plans"}</h2>
+          {checkoutFailed ? <p className="plan-checkout-error" role="alert">Payment could not be started just now — nothing was charged. You can try again below.</p> : null}
           {plans?.body ? <p className="ss-lead">{inline(plans.body)}</p> : null}
           {updated ? <p className="plan-updated">{ui.plansLastUpdated} <time dateTime={updated}>{new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}</time></p> : null}
 

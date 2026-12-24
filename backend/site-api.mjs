@@ -181,18 +181,32 @@ export async function handleSiteApi(request, env, ctx) {
   if (route === "GET /api/pay/checkout") {
     const plan = url.searchParams.get("plan");
     const tier = TIERS[plan];
-    if (!tier) return fail("unknown_plan", 400);
+    if (!tier) {
+      await recordCheckoutEvent(db, "checkout_error", request, { plan: String(plan || ""), error: "unknown_plan" });
+      return checkoutFail(request, String(plan || ""), "unknown_plan", 400);
+    }
     const auth = await requireAccount(request, env);
     if (auth.error) {
       // A visitor who clicks a buy link before signing in goes through sign-in first
       // (returnTo leads straight back to this checkout), never a raw JSON error page.
-      if (auth.status === 401) return new Response(null, { status: 303, headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}` } });
-      return fail(auth.error, auth.status);
+      // The sign-in-required moment is recorded so the funnel shows this drop.
+      if (auth.status === 401) {
+        await recordCheckoutEvent(db, "sign_in_required", request, { plan });
+        return new Response(null, { status: 303, headers: { location: `/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}` } });
+      }
+      await recordCheckoutEvent(db, "checkout_error", request, { plan, error: auth.error });
+      return checkoutFail(request, plan, auth.error, auth.status);
     }
     if (!db) return fail("not_configured", 503);
-    if (!(await salesOn(env))) return fail("sales_paused", 403);
+    if (!(await salesOn(env))) {
+      await recordCheckoutEvent(db, "checkout_error", request, { plan, error: "sales_paused" });
+      return checkoutFail(request, plan, "sales_paused", 403);
+    }
     const productId = env[PRODUCT_VAR[plan]];
-    if (!productId) return fail("product_missing", 503);
+    if (!productId) {
+      await recordCheckoutEvent(db, "checkout_error", request, { plan, error: "product_missing" });
+      return checkoutFail(request, plan, "product_missing", 503);
+    }
     const returnTo = safeReturn(url.searchParams.get("returnTo")) || "/pricing/?paid=1";
     // The intro ($2 first month) is for first purchases only: never again after
     // any paid order, and never for an account already on a plan.
@@ -222,11 +236,17 @@ export async function handleSiteApi(request, env, ctx) {
         ...(withTrial ? { withTrial: true } : {}),
       }));
     } catch (e) {
+      const detail = String(e?.errors?.[0]?.message || e?.message || e).slice(0, 200);
       await db.prepare("UPDATE pay_orders SET status = 'failed' WHERE id = ?").bind(externalId).run();
-      return json({ error: "checkout_failed", detail: String(e?.errors?.[0]?.message || e?.message || e).slice(0, 200) }, 502);
+      await recordCheckoutEvent(db, "checkout_error", request, { plan, error: "checkout_failed", detail });
+      return checkoutFail(request, plan, "checkout_failed", 502, detail);
     }
     await db.prepare("UPDATE pay_orders SET checkout_id = ? WHERE id = ?").bind(String(session?.sessionId || ""), externalId).run();
-    if (!session?.checkoutUrl) return json({ error: "checkout_failed", detail: "provider returned no checkout url" }, 502);
+    if (!session?.checkoutUrl) {
+      const detail = "provider returned no checkout url";
+      await recordCheckoutEvent(db, "checkout_error", request, { plan, error: "checkout_failed", detail });
+      return checkoutFail(request, plan, "checkout_failed", 502, detail);
+    }
     return new Response(null, { status: 303, headers: { location: String(session.checkoutUrl) } });
   }
   if (route === "GET /api/pay/status") {
@@ -323,6 +343,30 @@ export async function handleSiteApi(request, env, ctx) {
 
   if (path.startsWith("/api/")) return fail("not_found", 404);
   return null;
+}
+
+/** The checkout funnel is recorded server-side too: a buy click that never reaches
+ *  the provider (sign-in needed, an error) is a real event, so the drop between the
+ *  buy click and payment is visible. Recording must never break checkout itself. */
+async function recordCheckoutEvent(db, name, request, props) {
+  if (!db) return;
+  try {
+    const url = new URL(request.url);
+    await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)")
+      .bind(crypto.randomUUID(), name, url.pathname + url.search, JSON.stringify(props), new Date().toISOString(), cookie(request, "sid") || "")
+      .run();
+  } catch { /* the checkout answer matters more than the record */ }
+}
+
+/** A checkout error reached from a buy link click (a browser navigation) never lands
+ *  on a raw JSON page: it goes back to the pricing page, whose retry hint already
+ *  reads ?checkout=failed&plan=<plan>. fetch calls keep the structured JSON answer. */
+function checkoutFail(request, plan, code, status, detail) {
+  if (isBrowserNav(request)) {
+    const tag = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(plan) ? `&plan=${encodeURIComponent(plan)}` : "";
+    return new Response(null, { status: 303, headers: { location: `/pricing/?checkout=failed${tag}` } });
+  }
+  return json(detail ? { error: code, detail } : { error: code }, status);
 }
 
 function safeReturn(to) {
