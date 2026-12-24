@@ -314,7 +314,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }
 
   const { user, plan, subscription } = account;
-  const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
+  const PLAN_LABELS: Record<string, string> = { creator: "Pro", "creator-annual": "Pro", "minutes-300": "Credit pack" };
+  const shownPlan = planName?.(plan) ?? PLAN_LABELS[plan] ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>

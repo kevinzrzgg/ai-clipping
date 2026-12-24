@@ -43,7 +43,7 @@ type Row = {
 
 function figures(body: string): Fig {
   const monthly = body.match(/\$([\d.]+) a month/);
-  const alt = body.match(/\(\$([\d.]+) a month, save (\d+)%\)/);
+  const alt = body.match(/\(\$([\d.]+) a month, save (\d+)%/);
   const yearly = body.match(/\$([\d.]+) billed yearly/);
   const minutes = body.match(/([\d,]+) (?:cloud audio )?minutes a month/);
   const minutesYearly = body.match(/([\d,]+) a month on the yearly plan/);
@@ -69,7 +69,7 @@ function perMinute(fig: Fig, period: "month" | "year") {
 }
 
 /**
- * The visitor came to compare what they pay: the entry offer first ($3.99 the
+ * The visitor came to compare what they pay: the entry offer first ($2 the
  * first month), the paid ladder above the free strip, the differences table
  * after, then the way back to the tool.
  */
@@ -85,7 +85,7 @@ export default function PricingPage(props: NativeRouteProps) {
   const ctas = (content.ctas ?? []) as Cta[];
   const ctaFor = (product?: string) => ctas.find((c) => c.product === product);
 
-  const creator = items.find((i) => i.title === "Creator");
+  const creator = items.find((i) => i.title === "Pro");
   const studio = items.find((i) => i.title === "Studio");
   const pack = items.find((i) => i.title !== "Free" && i !== creator && i !== studio);
   const freeItem = items.find((i) => i.title === "Free");
@@ -121,7 +121,7 @@ export default function PricingPage(props: NativeRouteProps) {
   if (!picked) return null;
   const f = picked.fig;
 
-  // The featured figure: the entry offer on Creator monthly, the monthly
+  // The featured figure: the entry offer on Pro monthly, the monthly
   // equivalent on a yearly pick, the plain monthly price otherwise.
   let big: string;
   let per: string;
@@ -178,6 +178,7 @@ export default function PricingPage(props: NativeRouteProps) {
 
           <div className="plan-ladder">
             <div className="ladder-col ladder-sub is-featured">
+              {picked.period === "month" && f.intro ? <p className="plan-trial-badge">{ui.plansTrialBadge}</p> : null}
               <p className="plan-figure">
                 <strong>{big}</strong>
                 <span className="plan-figure-per"> {per}</span>

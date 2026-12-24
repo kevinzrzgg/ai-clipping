@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · Waffo live (prod) product version still bills creator/Pro trial 3.99; the $2 first month is set on the test version only. When the owner adds live payment keys (PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY), run the live up — why: Waffo update-product with test keys reported "To update the live product, use update() with a production API key"; no live credentials exist in the environment yet ($SHIPSITE_SECRET_NAMES has only PAYMENT_TEST_*). (from run_74fb60f4-b36)
 
 ## Lessons
 - 2026-12-23 · AI Clipping 渲染「播放中」瞬间时，播放控件本身要同时翻到 Pause（图标、可见文字、aria-label 三者都翻），不能只靠外层 data-state；渲染器按屏幕上控件的可见状态量 play-pause。拖入态同理：拖入瞬间拖放区的边和文案要真的变。 — why: run render（2026-12-23）量出 [tool-states:play-pause]：result-playing 画面里仍显示 Play 即判阻断；记忆里已有的类名教训（.is-playing）只解决了 CSS 选择器，控件文字和 aria-label 也要在瞬间里翻转。 (from run_b6bbc593-33e-design)

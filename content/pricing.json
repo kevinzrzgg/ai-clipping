@@ -6,7 +6,7 @@
   "heroText": "Cloud minutes for long files. The free tool stays free on your own device.",
   "ctas": [
     {
-      "label": "Choose Creator",
+      "label": "Choose Pro",
       "href": "/api/pay/checkout?plan=creator",
       "primary": true,
       "action": "checkout",
@@ -15,7 +15,7 @@
       "provider": "waffo"
     },
     {
-      "label": "Choose Creator yearly",
+      "label": "Choose Pro yearly",
       "href": "/api/pay/checkout?plan=creator-annual",
       "primary": false,
       "action": "checkout",
@@ -62,8 +62,8 @@
           "title": "Free"
         },
         {
-          "body": "$12 a month, or $120 billed yearly ($10 a month, save 17%). $3.99 for your first month, once, for new customers. 600 cloud audio minutes a month, for a weekly long video.",
-          "title": "Creator"
+          "body": "$12 a month, or $120 billed yearly ($10 a month, 17% off the regular monthly price). $2 for your first month, once, for new customers; then it renews at the regular $12 a month. 600 cloud audio minutes a month, for a weekly long video.",
+          "title": "Pro"
         },
         {
           "body": "$29 a month, or $288 billed yearly ($24 a month, save 17%). 2400 cloud audio minutes a month, for several long videos a week.",
@@ -71,7 +71,7 @@
         },
         {
           "body": "$19 once. 300 cloud audio minutes that never expire, with no subscription: for one long project.",
-          "title": "300-Minute Pack"
+          "title": "Credit pack"
         }
       ],
       "title": "Plans"
@@ -89,8 +89,8 @@
         "columns": [
           "Feature or limit",
           "Free",
-          "Creator and Studio",
-          "300-Minute Pack"
+          "Pro and Studio",
+          "Credit pack"
         ],
         "rows": [
           {
@@ -146,7 +146,7 @@
   "faq": [
     {
       "question": "What happens when my cloud minutes run out?",
-      "answer": "The tool tells you plainly that this month's allowance is used. You can wait for it to reset at the start of your next billing cycle, buy a 300-Minute Pack, or keep clipping on your own device at no cost."
+      "answer": "The tool tells you plainly that this month's allowance is used. You can wait for it to reset at the start of your next billing cycle, buy a Credit pack, or keep clipping on your own device at no cost."
     },
     {
       "question": "How does a yearly plan bill?",
@@ -202,13 +202,13 @@
           },
           {
             "@type": "Offer",
-            "name": "Creator",
+            "name": "Pro",
             "price": "12",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Creator (yearly)",
+            "name": "Pro (yearly)",
             "price": "120",
             "priceCurrency": "USD"
           },
@@ -226,7 +226,7 @@
           },
           {
             "@type": "Offer",
-            "name": "300-Minute Pack",
+            "name": "Credit pack",
             "price": "19",
             "priceCurrency": "USD"
           }
@@ -240,7 +240,7 @@
             "name": "What happens when my cloud minutes run out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool tells you plainly that this month's allowance is used. You can wait for it to reset at the start of your next billing cycle, buy a 300-Minute Pack, or keep clipping on your own device at no cost."
+              "text": "The tool tells you plainly that this month's allowance is used. You can wait for it to reset at the start of your next billing cycle, buy a Credit pack, or keep clipping on your own device at no cost."
             }
           },
           {

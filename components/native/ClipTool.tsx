@@ -15,7 +15,7 @@ type Props = { ui: UiStrings; presets?: ClipPreset[]; initialPreset?: string };
 
 const GB_LIMIT = CLIP_MAX_BYTES / (1024 * 1024 * 1024);
 
-/** The pricing contract's entry offer: Creator, $3.99 the first month, then $12 a month. */
+/** The pricing contract's entry offer: Pro, $2 the first month, then $12 a month. */
 const ENTRY_OFFER = { id: "creator-intro", tierId: "creator", href: "/api/pay/checkout?plan=creator" };
 
 export function ClipTool({ ui, presets, initialPreset }: Props) {

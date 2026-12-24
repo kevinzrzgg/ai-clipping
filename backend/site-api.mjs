@@ -8,14 +8,14 @@ const json = (body, status = 200, headers = {}) =>
 const fail = (code, status) => json({ error: code }, status);
 
 // Paid tiers, exactly as the pricing contract states them (same ids and numbers
-// as /pricing/ shows). creator carries the entry offer: first month $3.99, once,
+// as /pricing/ shows). creator carries the entry offer: first month $2, once,
 // for new customers; renewal at the regular $12/month.
 export const TIERS = {
-  creator: { label: "Creator", minutes: 600, upload_gb: 5, retention_days: 7, ai_titles: 200, price_cents: 1200, period: "month", intro_price_cents: 399, intro_terms: "First month $3.99 for new customers, once; renews at $12/month" },
-  "creator-annual": { label: "Creator yearly", minutes: 600, upload_gb: 5, retention_days: 7, ai_titles: 200, price_cents: 12000, period: "year" },
+  creator: { label: "Pro", minutes: 600, upload_gb: 5, retention_days: 7, ai_titles: 200, price_cents: 1200, period: "month", intro_price_cents: 200, intro_terms: "First month $2 for new customers, once; renews at the regular price" },
+  "creator-annual": { label: "Pro yearly", minutes: 600, upload_gb: 5, retention_days: 7, ai_titles: 200, price_cents: 12000, period: "year" },
   studio: { label: "Studio", minutes: 2400, upload_gb: 10, retention_days: 30, ai_titles: 1000, price_cents: 2900, period: "month" },
   "studio-annual": { label: "Studio yearly", minutes: 2400, upload_gb: 10, retention_days: 30, ai_titles: 1000, price_cents: 28800, period: "year" },
-  "minutes-300": { label: "300-Minute Pack", minutes_total: 300, upload_gb: 10, retention_days: 7, ai_titles: 100, price_cents: 1900, one_time: true },
+  "minutes-300": { label: "Credit pack", minutes_total: 300, upload_gb: 10, retention_days: 7, ai_titles: 100, price_cents: 1900, one_time: true },
 };
 const FREE = { id: "free", label: "Free", price_cents: 0, period: "none", minutes_limit: 0, upload_limit_bytes: 2147483648, features: ["unlimited local clipping", "MP4 and WebM export", "no account needed"] };
 
@@ -137,7 +137,7 @@ export async function handleSiteApi(request, env, ctx) {
     const account = await db.prepare("SELECT id FROM accounts WHERE email = ?").bind(me.email.toLowerCase()).first();
     const sid = crypto.randomUUID() + crypto.randomUUID();
     await db.prepare("INSERT INTO sessions (id, account_id, created_at, expires_at) VALUES (?, ?, ?, ?)").bind(sid, account.id, now, new Date(Date.now() + 30 * 86400000).toISOString()).run();
-    return new Response(null, { status: 303, headers: { "set-cookie": [`sid=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`, "oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"], location: safeReturn(saved[1]) } });
+    return new Response(null, { status: 303, headers: { "set-cookie": [`sid=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`, "shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000", "oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"], location: safeReturn(saved[1]) } });
   }
 
   // ---- cloud clipping (paid minutes) ------------------------------------
@@ -194,7 +194,7 @@ export async function handleSiteApi(request, env, ctx) {
     const productId = env[PRODUCT_VAR[plan]];
     if (!productId) return fail("product_missing", 503);
     const returnTo = safeReturn(url.searchParams.get("returnTo")) || "/pricing/?paid=1";
-    // The intro ($3.99 first month) is for first purchases only: never again after
+    // The intro ($2 first month) is for first purchases only: never again after
     // any paid order, and never for an account already on a plan.
     let withTrial = false;
     if (tier.intro_price_cents) {

@@ -247,6 +247,7 @@
 .plan-figure-was { color: var(--muted); font-size: 20px; }
 .plan-figure-note { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 52ch; }
 .ladder-terms { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.plan-trial-badge { display: inline-block; margin: 0 0 14px; width: fit-content; padding: 5px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; letter-spacing: .01em; }
 .ladder-saving { display: inline-block; margin-right: 12px; color: var(--accent); font-weight: 600; }
 .ladder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .ladder-row { box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; text-align: left; font: inherit; color: var(--text); background: var(--background); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 14px 16px; cursor: pointer; appearance: none; }
