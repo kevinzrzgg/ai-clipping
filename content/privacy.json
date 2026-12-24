@@ -18,7 +18,7 @@
     {
       "id": "accounts-and-payment",
       "title": "Accounts and payment",
-      "body": "Buying a plan creates an account with your email address. Payment card details go to our payment processor, Stripe, and never touch our server. We store your plan, your minute usage and your billing history so the service can run."
+      "body": "Buying a plan creates an account with your email address. Payment card details go to our payment processor, Waffo, and never touch our server. We store your plan, your minute usage and your billing history so the service can run."
     },
     {
       "id": "cookies",
