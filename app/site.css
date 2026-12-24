@@ -17,9 +17,10 @@
   background: var(--surface-alt);
   padding: 28px 24px;
   text-align: center;
+  cursor: pointer;
   transition: border-color var(--motion, 160ms) ease, background-color var(--motion, 160ms) ease;
 }
-.clip-drop .ss-drop[data-over], .clip-drop.is-over .ss-drop, [data-capability].is-over .clip-drop .ss-drop {
+.clip-drop .ss-drop[data-over], .clip-drop.is-over .ss-drop, .clip-drop.is-picking .ss-drop, [data-capability].is-over .clip-drop .ss-drop {
   border-color: var(--accent);
   background: var(--surface);
 }

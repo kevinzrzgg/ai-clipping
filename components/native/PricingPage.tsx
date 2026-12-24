@@ -220,6 +220,7 @@ export default function PricingPage(props: NativeRouteProps) {
                 data-shipsite-checkout
                 data-product={picked.cta.product}
                 data-shipsite-cta
+                data-shipsite-paywall
                 data-shipsite-moment="page"
                 data-shipsite-offer={picked.cta.offer}
               >
@@ -243,7 +244,9 @@ export default function PricingPage(props: NativeRouteProps) {
                     data-shipsite-checkout
                     data-product={packCta.product}
                     data-shipsite-cta
+                    data-shipsite-paywall
                     data-shipsite-moment="page"
+                    data-shipsite-offer={packCta.offer ?? undefined}
                   >
                     {ui.plansBuyPack}
                   </a>

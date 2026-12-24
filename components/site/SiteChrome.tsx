@@ -8,6 +8,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Header, Footer } from "@/components/Layout";
 import { AccountArea } from "@/components/AccountArea";
+import { CheckoutPress } from "@/components/CheckoutPress";
 
 const config = rawSiteConfig as SiteConfig;
 
@@ -73,6 +74,7 @@ export default function SiteChrome({ children, language, path }: { children: Rea
   const ui = uiStringsFor(language);
   return (
     <>
+      <CheckoutPress />
       <a className="ss-skip" href="#main">{ui.skipToContent}</a>
       <SiteHeader config={config} language={language} currentPath={path} />
       <main id="main" tabIndex={-1}>{children}</main>

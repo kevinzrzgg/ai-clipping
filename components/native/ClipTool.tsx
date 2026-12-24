@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useRef, useState, type ChangeEvent, type DragEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { LimitCard, OfferCard, PaywallMoments } from "@/components/Paywall";
 import { chooseClips, fmtTime, type Clip } from "@/lib/clip-engine";
@@ -25,6 +25,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
   const [overLimit, setOverLimit] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [over, setOver] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [phase, setPhase] = useState<ClipPhase | null>(null);
   const [done, setDone] = useState(0);
   const [total, setTotal] = useState(1);
@@ -50,8 +51,17 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
     if (picked.size > CLIP_MAX_BYTES) { setOverLimit(true); setFile(null); return; }
     setFile(picked);
   };
-  const onChange = (event: ChangeEvent<HTMLInputElement>) => { take(event.target.files?.[0]); event.target.value = ""; };
-  const onDrop = (event: DragEvent) => { event.preventDefault(); setOver(false); take(event.dataTransfer.files?.[0]); };
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => { setPicking(false); take(event.target.files?.[0]); event.target.value = ""; };
+  const onDrop = (event: DragEvent) => { event.preventDefault(); setOver(false); setPicking(false); take(event.dataTransfer.files?.[0]); };
+  // Clicking anywhere in the drop zone (not just the Choose-file label) opens the picker and highlights the zone
+  // while the browser dialog is up; the highlight clears when the dialog closes or a file lands.
+  const openPicker = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("label, input, button, a")) return;
+    setPicking(true);
+    input.current?.click();
+    window.addEventListener("focus", () => setPicking(false), { once: true });
+    window.setTimeout(() => setPicking(false), 60000);
+  };
   const applyPreset = (p: ClipPreset) => { setMinS(p.min); setMaxS(p.max); setPreset(p.id); };
 
   const onPhase = (next: ClipPhase, d?: number, t?: number) => { setPhase(next); if (t) { setTotal(t); setDone(d ?? 0); } };
@@ -121,7 +131,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
         <ToolFrame id="clip-tool" label={ui.clipToolLabel} state={state} error={errorCode}
           input={
             <div className="clip-input">
-              <div className="clip-drop" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over}
+              <div className={picking ? "clip-drop is-picking" : "clip-drop"} onClick={openPicker} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over || picking}
                 file={<input ref={input} id="clip-file" data-tool-input="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
                 choose={ui.clipChoose}>
                 <p className="clip-drop-text">{ui.clipDropText}</p>
