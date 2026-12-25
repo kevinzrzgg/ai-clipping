@@ -200,9 +200,9 @@ import { handleSiteApi } from "./backend/site-api.mjs";
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname.startsWith("/api/")) return handleSiteApi(request, env, ctx);
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (new URL(request.url).pathname.startsWith("/api/")) return handleSiteApi(request, env, ctx);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

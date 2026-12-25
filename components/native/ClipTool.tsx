@@ -7,6 +7,7 @@ import { chooseClips, fmtTime, type Clip } from "@/lib/clip-engine";
 import { CLIP_MAX_BYTES, ClipTranscribeError, isVideoFile, renderClip, transcribeVideo, type ClipPhase } from "@/lib/clip-transcriber";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
+
 export const TOOL_ID = "clip";
 
 type Render = { blob: Blob; ext: "mp4" | "webm"; url: string; fraction: number; error?: boolean };
@@ -63,6 +64,15 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
     window.setTimeout(() => setPicking(false), 60000);
   };
   const applyPreset = (p: ClipPreset) => { setMinS(p.min); setMaxS(p.max); setPreset(p.id); };
+
+  // The kit waits 1.2s after a download click before it posts "export", and a
+  // blob download can leave the page before that lands. Post it at the click,
+  // with the same body the kit sends, so the row is stored before the file starts.
+  const reportExport = (format: string) => {
+    const body = JSON.stringify({ name: "export", path: window.location.pathname, props: { format }, sid: "" });
+    if (navigator.sendBeacon?.("/api/_site/events", new Blob([body], { type: "application/json" }))) return;
+    void fetch("/api/_site/events", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
+  };
 
   const onPhase = (next: ClipPhase, d?: number, t?: number) => { setPhase(next); if (t) { setTotal(t); setDone(d ?? 0); } };
   const failWith = (code: string) => { setError(code); setPhase(null); };
@@ -212,7 +222,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
                       {r?.error ? <p className="clip-error" role="alert">{ui.clipRenderError}</p> : null}
                       <div className="clip-card-actions">
                         {!r?.url ? <button type="button" className="clip-secondary" onClick={() => render(index)}>{ui.clipRender}</button> : null}
-                        {r?.url ? <a className="clip-secondary clip-dl" href={r.url} download={`${file?.name.replace(/\.\w+$/, "") || "clip"}-${index + 1}.${r.ext}`} data-download={r.ext}>{r.ext === "mp4" ? ui.clipDownloadMp4 : ui.clipDownloadWebm}</a> : null}
+                        {r?.url ? <a className="clip-secondary clip-dl" href={r.url} download={`${file?.name.replace(/\.\w+$/, "") || "clip"}-${index + 1}.${r.ext}`} data-download={r.ext} data-shipsite-export={r.ext} onClick={() => reportExport(r.ext)}>{r.ext === "mp4" ? ui.clipDownloadMp4 : ui.clipDownloadWebm}</a> : null}
                       </div>
                       <details className="clip-transcript">
                         <summary>{ui.clipTranscript}</summary>
