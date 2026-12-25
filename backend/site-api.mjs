@@ -257,7 +257,10 @@ export async function handleSiteApi(request, env, ctx) {
       await recordCheckoutEvent(db, "checkout_error", request, { plan, error: "checkout_failed", detail });
       return checkoutFail(request, plan, "checkout_failed", 502, detail);
     }
-    // The payment page is about to open. Record that open with the same opaque order id stored before the redirect.
+    // The payment page is about to open. The visitor's buy press is this request:
+    // the page leaves for the provider before a click beacon can be stored, so the
+    // row is written here, before the redirect, with the client event id shape.
+    await recordCheckoutEvent(db, "cta_click", request, { label: "buy", plan_id: plan, offer_id: plan, order_id: externalId, provider: "waffo" });
     await recordCheckoutEvent(db, "checkout_started", request, { plan_id: plan, offer_id: plan, order_id: externalId, provider: "waffo" });
     return new Response(null, { status: 303, headers: { location: String(session.checkoutUrl) } });
   }
@@ -340,14 +343,18 @@ export async function handleSiteApi(request, env, ctx) {
   }
   if (route === "POST /api/_site/events") {
     let body; try { body = await request.json(); } catch { return fail("bad_request", 400); }
-    if (body?.name === "trial_task") return fail("forbidden", 403);
-    const name = String(body?.name ?? "").slice(0, 80);
-    if (name && db) {
-      try {
-        await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)")
-          .bind(crypto.randomUUID(), name, String(body?.path ?? "/").slice(0, 300), JSON.stringify(body?.props ?? {}), new Date().toISOString(), String(body?.sid ?? "").slice(0, 80))
-          .run();
-      } catch { /* a failed report must never break the page that sent it */ }
+    const rows = Array.isArray(body?.events) ? body.events : [body];
+    if (rows.some((row) => row?.name === "trial_task")) return fail("forbidden", 403);
+    if (db) {
+      for (const row of rows.slice(0, 20)) {
+        const name = String(row?.name ?? "").slice(0, 80);
+        if (!name || !/^[a-z][a-z0-9_]{0,63}$/.test(name)) continue;
+        try {
+          await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)")
+            .bind(eventId("evt"), name, String(row?.path ?? "/").slice(0, 300), JSON.stringify(row?.props ?? {}), new Date().toISOString(), String(row?.sid ?? "").slice(0, 80))
+            .run();
+        } catch { /* a failed report must never break the page that sent it */ }
+      }
     }
     return json({ ok: true });
   }
@@ -359,13 +366,14 @@ export async function handleSiteApi(request, env, ctx) {
 
 /** The checkout funnel is recorded server-side too: a buy click that never reaches
  *  the provider (sign-in needed, an error) is a real event, so the drop between the
- *  buy click and payment is visible. Recording must never break checkout itself. */
+ *  buy click and payment is visible. Recording must never break checkout itself.
+ *  The visitor's own press (cta_click) uses the client id shape; server-only rows stay evs_. */
 async function recordCheckoutEvent(db, name, request, props) {
   if (!db) return;
   try {
     const url = new URL(request.url);
     await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)")
-      .bind(crypto.randomUUID(), name, url.pathname + url.search, JSON.stringify(props), new Date().toISOString(), cookie(request, "sid") || "")
+      .bind(eventId(name === "cta_click" ? "evt" : "evs"), name, url.pathname + url.search, JSON.stringify(props), new Date().toISOString(), cookie(request, "sid") || "")
       .run();
   } catch { /* the checkout answer matters more than the record */ }
 }
@@ -373,6 +381,11 @@ async function recordCheckoutEvent(db, name, request, props) {
 /** A checkout error reached from a buy link click (a browser navigation) never lands
  *  on a raw JSON page: it goes back to the pricing page, whose retry hint already
  *  reads ?checkout=failed&plan=<plan>. fetch calls keep the structured JSON answer. */
+/** Client reports are "evt_" + 16 hex. Server-only rows stay "evs_" so this route never writes them. */
+function eventId(prefix) {
+  return prefix + "_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function checkoutFail(request, plan, code, status, detail) {
   if (isBrowserNav(request)) {
     const tag = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(plan) ? `&plan=${encodeURIComponent(plan)}` : "";
