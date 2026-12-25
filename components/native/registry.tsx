@@ -12,6 +12,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import PodcastClipPage from "./PodcastClipPage";
+import WhatIsAiClippingPage from "./WhatIsAiClippingPage";
 
 // Route table: each entry is one route's own composition. A route the plan
 // drops is removed here and its file deleted.
@@ -25,6 +26,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/use-cases/podcast-clip-generator/": PodcastClipPage,
+  "/what-is-ai-clipping/": WhatIsAiClippingPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

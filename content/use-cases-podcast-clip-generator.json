@@ -46,7 +46,7 @@
     {
       "id": "example",
       "title": "A clip from a real run",
-      "body": "This is a clip produced by the tool on this page, on the podcast preset, from a run on the current build: roughly 40 seconds, opening on one complete question and closing on one complete answer, with the captions rendered into the picture. Run your own episode through the tool and compare."
+      "body": "This is a clip produced by the tool on this page, on the podcast preset, from a run on the current build: roughly 40 seconds, opening on one complete question and closing on one complete answer, with the captions rendered into the picture. Run your own episode through the tool and compare. If you want the whole pipeline in one place, the guide [What Is AI Clipping?](/what-is-ai-clipping/) explains how one long video becomes captioned shorts."
     },
     {
       "id": "next-episode",

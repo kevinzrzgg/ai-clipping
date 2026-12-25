@@ -1,0 +1,102 @@
+{
+  "title": "What Is AI Clipping? How Long Videos Become Shorts",
+  "description": "AI clipping explained: how one long video or podcast becomes captioned vertical shorts — transcription, highlight picking, subtitle burn-in and 9:16 export.",
+  "h1": "What Is AI Clipping? How One Long Video Becomes Shorts",
+  "heroText": "One long video goes in. Captioned vertical shorts come out, cut on sentence boundaries — and on the free path, none of it leaves your device.",
+  "ctas": [
+    {
+      "label": "Try the tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the podcast workflow",
+      "href": "/use-cases/podcast-clip-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "AI clipping, defined",
+      "body": "AI clipping means dropping in one long video or podcast episode and getting vertical, subtitled short clips back automatically — without editing a timeline by hand. Instead of scrubbing through an hour of footage looking for the good bits, dragging cut points, and typing captions, you hand the whole file to a tool that finds the moments, cuts them, captions them, and frames them for a phone screen. The output is not a rough draft of a short; it is a captioned 9:16 MP4 you can post after a quick look. That last part matters: the machine does the searching and the cutting, and you stay the editor of record. Everything below explains what happens between the file you drop in and the clips you get back, so you know exactly what the tool does and what is still yours to check."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How AI clipping works, step by step",
+      "body": "The whole flow runs in one pass. Here is what happens to your file, in order.",
+      "items": [
+        {
+          "title": "1. You drop in a local video",
+          "body": "Pick the file from your device — a podcast episode, an interview, a livestream replay. Nothing is sent anywhere on the free path; the tool works on the copy already on your machine."
+        },
+        {
+          "title": "2. The speech is transcribed with timestamps",
+          "body": "Every spoken sentence is written out and pinned to the moment in the video where it was said. This transcript is the map everything else works from."
+        },
+        {
+          "title": "3. Sentences are scored",
+          "body": "The AI reads the transcript and scores the sentences, looking for stretches where a speaker lands a point, tells a story, or gives a take worth hearing on its own."
+        },
+        {
+          "title": "4. Highlights must form a complete thought",
+          "body": "A highlight is not just a loud moment. The pick has to make sense as a self-contained clip: a thought that starts, lands, and finishes, so a viewer who has never seen the long video still gets it."
+        },
+        {
+          "title": "5. Cuts land on sentence boundaries",
+          "body": "Wherever the clip starts and ends, the cut falls between sentences, not inside one. No half-spoken opener, no thought that stops mid-clause — the most common tell of a badly clipped short."
+        },
+        {
+          "title": "6. Subtitles are burned in and the clip exports as 9:16",
+          "body": "Each highlight becomes a 15–60 second clip, reframed to vertical 9:16 with the subtitles rendered into the picture, and exports as an MP4 ready to post."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from input to checked output",
+      "body": "Say you recorded an interview and you want three shorts out of it. You drop the file in and the transcript appears, each line tied to its timestamp. While reading, the AI finds a stretch where the guest says: “Most people quit because they measure progress monthly. In the gym I learned to measure it daily. That habit changed how I work too.” The second and third sentences stand on their own — a complete thought a stranger can follow — so the clip starts at “In the gym” and ends at the full stop after “too.” The first sentence stays out, because the clip does not need it, and cutting into it would leave a dangling setup. Subtitles are burned into the vertical frame and the MP4 lands in your exports. Your check takes a minute: does the thought land? Is the text readable over the picture? Does the framing sit on the speaker? If yes, post it. If a cut feels off, that is a judgment call the machine made from text alone — and the one place you step back in."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "The free path and the paid step",
+      "body": "The free path runs the whole flow described above in your browser, on your own device: transcription, highlight picking, subtitle burn-in and export, with no sign-in and no watermark on the output. Nothing to install, nothing to subscribe to, nothing to pay for the clips you make this way. The paid step is cloud transcription and faster processing — the same flow, with the transcript produced on the site's server by a stronger model, which matters on long files where on-device transcription is the slow part. If you want the exact plans and what each includes, the [pricing page](/pricing/) lays them out; this guide only needs the split: free does everything on your machine, paid moves transcription to the cloud and speeds the run up."
+    },
+    {
+      "id": "when-to-use",
+      "title": "When AI clipping beats manual editing — and when it does not",
+      "body": "AI clipping earns its keep on talking-head podcasts, interviews and livestream replays — long stretches of one or two people speaking, where the highlights are buried in an hour of speech and finding them by hand means scrubbing the whole thing. That searching is exactly what the scoring step automates, and sentence-boundary cutting removes the fiddliest part of manual clipping. Where it does not finish the job: AI picks and cuts, but a person still reviews the final clips before posting. The machine reads text and timing; it cannot judge whether a take will land with your audience, whether a claim needs context the cut dropped, or whether the framing sits right on that particular shot. Treat the exports as near-final and spend your saved hour on that review — quality control on the last cut stays human."
+    },
+    {
+      "id": "documented-example",
+      "title": "A documented run",
+      "body": "The homepage keeps a recorded run as its proof: one 58-minute interview went in and 4 postable shorts came out of it. That is the shape of a typical result — a single long session of speech yielding a handful of self-contained clips, each captioned and vertical, with no timeline touched by hand. You can watch that example where it ran, and then point the same flow at your own file."
+    },
+    {
+      "id": "try-it",
+      "title": "Try it on your own video",
+      "body": "Reading about the flow takes longer than running it. The [tool on the homepage](/) takes a file and returns clips through every step above — free, on your own device, no account needed. If your long video is a podcast episode specifically, the [podcast clip generator page](/use-cases/podcast-clip-generator/) walks that case in detail, from episode file to postable shorts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is AI clipping, in one sentence?",
+      "answer": "You give it one long video or podcast episode and it returns vertical, subtitled short clips — highlights found, cut on sentence boundaries and exported as 9:16 MP4s, with no timeline editing by you."
+    },
+    {
+      "question": "Is my video uploaded to a server?",
+      "answer": "Not on the free path. The whole flow runs in your browser on your own device, so the file stays where it is. Only the paid step sends your input to the site's server, and only for cloud transcription."
+    },
+    {
+      "question": "What does the free path include?",
+      "answer": "Everything in the flow on this page: transcription with timestamps, AI highlight picking with sentence-boundary cuts, burned-in subtitles and 9:16 MP4 export — with no sign-in and no watermark. Paid plans add cloud transcription and faster processing."
+    },
+    {
+      "question": "When is AI clipping worth using instead of cutting by hand?",
+      "answer": "On speech-heavy long videos — talking-head podcasts, interviews, livestream replays — where the hard part is finding the highlights in an hour of talk. For any clip, plan a quick human review before posting; the final quality call is yours."
+    },
+    {
+      "question": "How long is each clip it makes?",
+      "answer": "Each exported clip runs 15–60 seconds, framed 9:16 with subtitles burned in — the range short-video platforms are built around."
+    }
+  ]
+}

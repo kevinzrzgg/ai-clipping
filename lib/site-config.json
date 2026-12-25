@@ -221,6 +221,17 @@
       "navLabel": "Podcast clipper",
       "lastModified": "2026-12-23",
       "canonical": "/use-cases/podcast-clip-generator/"
+    },
+    {
+      "path": "/what-is-ai-clipping/",
+      "contentKey": "what-is-ai-clipping",
+      "role": "guide",
+      "title": "What Is AI Clipping? How Long Videos Become Shorts",
+      "description": "AI clipping explained: how one long video or podcast becomes captioned vertical shorts — transcription, highlight picking, subtitle burn-in and 9:16 export.",
+      "index": true,
+      "navLabel": "What is AI clipping",
+      "lastModified": "2026-12-25",
+      "canonical": "/what-is-ai-clipping/"
     }
   ],
   "nav": [
@@ -235,6 +246,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "What is AI clipping",
+      "href": "/what-is-ai-clipping/"
     }
   ],
   "navGroups": [],

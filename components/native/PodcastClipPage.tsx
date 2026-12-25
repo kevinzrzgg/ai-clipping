@@ -40,6 +40,8 @@ export default function PodcastClipPage({ content, config, route }: NativeRouteP
   const faq = (content.faq ?? []) as FaqItem[];
   const toolRoute = config.routes.find((r) => r.path === "/");
   const toolLabel = toolRoute?.navLabel ?? toolRoute?.title ?? config.brandName;
+  const guideRoute = config.routes.find((r) => r.path === "/what-is-ai-clipping/");
+  const guideLabel = guideRoute?.navLabel ?? guideRoute?.title ?? "What is AI clipping";
 
   return (
     <SiteChrome language={config.language} path={route.path}>
@@ -78,7 +80,7 @@ export default function PodcastClipPage({ content, config, route }: NativeRouteP
 
       <div className="ss-container">
         <p className="clip-options-note">
-          Related: <a href="/">{toolLabel}</a> · <a href="/pricing/">Plans and pricing</a>
+          Related: <a href="/">{toolLabel}</a> · <a href="/what-is-ai-clipping/">{guideLabel}</a> · <a href="/pricing/">Plans and pricing</a>
         </p>
       </div>
     </SiteChrome>
