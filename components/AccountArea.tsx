@@ -111,8 +111,8 @@ export function useAccount(): Account {
     () => ({ status: "loading" }) as Account,
   );
   useEffect(() => {
-    if (current.status === "loading") void refreshAccount();
-    const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
+    if (current.status === "loading" || (current.status !== "signed-in" && hasSessionHint())) void refreshAccount();
+    const restored = (event: PageTransitionEvent) => { if (event.persisted || hasSessionHint()) void refreshAccount(); };
     window.addEventListener("pageshow", restored);
     return () => window.removeEventListener("pageshow", restored);
   }, []);

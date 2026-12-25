@@ -56,7 +56,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
   // Clicking anywhere in the drop zone (not just the Choose-file label) opens the picker and highlights the zone
   // while the browser dialog is up; the highlight clears when the dialog closes or a file lands.
   const openPicker = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("label, input, button, a")) return;
+    if ((event.target as HTMLElement).closest("button, a")) return;
     setPicking(true);
     input.current?.click();
     window.addEventListener("focus", () => setPicking(false), { once: true });
@@ -131,7 +131,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
         <ToolFrame id="clip-tool" label={ui.clipToolLabel} state={state} error={errorCode}
           input={
             <div className="clip-input">
-              <div className={picking ? "clip-drop is-picking" : "clip-drop"} onClick={openPicker} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over || picking}
+              <div className={picking ? "clip-drop is-picking" : "clip-drop"} data-primary-upload="" onPointerDown={() => setPicking(true)} onClick={openPicker} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over || picking}
                 file={<input ref={input} id="clip-file" data-tool-input="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
                 choose={ui.clipChoose}>
                 <p className="clip-drop-text">{ui.clipDropText}</p>

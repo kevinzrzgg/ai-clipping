@@ -98,9 +98,12 @@ export async function handleSiteApi(request, env, ctx) {
   if (route === "POST /api/auth/logout") {
     const sid = cookie(request, "sid");
     if (db && sid) await db.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
-    const headers = { "set-cookie": "sid=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" };
+    const headers = new Headers();
+    headers.append("Set-Cookie", "sid=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0");
     if (request.headers.get("x-requested-with") === "fetch") return json({ ok: true }, 200, headers);
-    return new Response(null, { status: 303, headers: { ...headers, location: "/" } });
+    headers.set("Location", "/");
+    return new Response(null, { status: 303, headers });
   }
   if (route === "GET /api/auth/google/start") {
     const base = url.origin;
@@ -137,7 +140,14 @@ export async function handleSiteApi(request, env, ctx) {
     const account = await db.prepare("SELECT id FROM accounts WHERE email = ?").bind(me.email.toLowerCase()).first();
     const sid = crypto.randomUUID() + crypto.randomUUID();
     await db.prepare("INSERT INTO sessions (id, account_id, created_at, expires_at) VALUES (?, ?, ?, ?)").bind(sid, account.id, now, new Date(Date.now() + 30 * 86400000).toISOString()).run();
-    return new Response(null, { status: 303, headers: { "set-cookie": [`sid=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`, "shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000", "oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"], location: safeReturn(saved[1]) } });
+    // Fetch Headers stringifies an array into one comma-joined set-cookie, so the
+    // browser stores none of the later cookies. Append each cookie on its own.
+    const headers = new Headers();
+    headers.append("Set-Cookie", `sid=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`);
+    headers.append("Set-Cookie", "shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000");
+    headers.append("Set-Cookie", `${proof}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    headers.set("Location", safeReturn(saved[1]));
+    return new Response(null, { status: 303, headers });
   }
 
   // ---- cloud clipping (paid minutes) ------------------------------------
@@ -247,6 +257,8 @@ export async function handleSiteApi(request, env, ctx) {
       await recordCheckoutEvent(db, "checkout_error", request, { plan, error: "checkout_failed", detail });
       return checkoutFail(request, plan, "checkout_failed", 502, detail);
     }
+    // The payment page is about to open. Record that open with the same opaque order id stored before the redirect.
+    await recordCheckoutEvent(db, "checkout_started", request, { plan_id: plan, offer_id: plan, order_id: externalId, provider: "waffo" });
     return new Response(null, { status: 303, headers: { location: String(session.checkoutUrl) } });
   }
   if (route === "GET /api/pay/status") {
