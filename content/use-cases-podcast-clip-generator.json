@@ -27,7 +27,7 @@
     {
       "id": "good-clips",
       "title": "What makes a good podcast clip",
-      "body": "The tool reads the transcript and picks moments that hold up on their own, so a viewer who never hears the episode still follows along.",
+      "body": "The tool reads the transcript and picks moments that hold up on their own, so a viewer who never hears the episode still follows along. For interview episodes, [compare a local workflow with Opus Clip](/opus-clip-alternative/) using the same recording.",
       "items": [
         {
           "title": "A complete exchange",

@@ -1,0 +1,54 @@
+{
+  "title": "Opus Clip Alternative: Test Your Interview Footage",
+  "description": "Compare AI Clipping and OpusClip using the same interview MP4. Check sentence endings, caption accuracy, vertical crop, and speed on your own device.",
+  "h1": "Is a local workflow a good Opus Clip alternative for your interviews?",
+  "heroText": "Try AI Clipping first if you want to process an interview in your browser on your own device. Then judge the clips you actually save: would you publish them, and did they arrive in time for your edit?",
+  "ctas": [
+    {
+      "label": "Open the AI Clipping tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "comparison-checklist",
+      "title": "A comparison checklist, not a benchmark",
+      "body": "Use the same interview MP4 in both workflows. Pick footage you own and are authorized to process in both. If the interview is confidential, check where OpusClip would process it before submitting. Choose a file with a speaker change, a moment when people talk over each other, and a name whose spelling you can verify. A clean monologue won't tell you how either workflow handles the moments that usually send you back to the source.\n\nOn each device, match the output settings that matter to the edit where both workflows make them available. Write down any differences, including defaults you can't change. If one result uses a tighter frame, for example, note that before deciding whether a face was lost because of the setting or the way the shot was framed. If you're testing an episode rather than just an interview segment, the [podcast clip generator guide](/use-cases/podcast-clip-generator/) can help you plan what to pull from the full recording."
+    },
+    {
+      "id": "scorecard",
+      "title": "Score the suggested cuts before you edit",
+      "body": "Review the suggestions as they come. In each blank cell, mark whether the result is usable as-is, needs a fix, or should be dropped. When something needs work, note the timestamp and the exact fix. “Restore the word ‘not’” is more useful than “captions off.”\n\n| What to check | AI Clipping | OpusClip |\n| --- | --- | --- |\n| **Opening:** Listen for a clipped first word or a missing question that makes the answer hard to follow. | | |\n| **Ending:** Listen through the last word. Does the cut keep the qualification or punch line that completes the thought? | | |\n| **Captions:** Compare them with the source audio. Check names, negations, and errors that change what the speaker meant. | | |\n| **Vertical crop:** Watch the speaker handoff in motion. Is the person you need to see still in frame, and can you follow the reaction if it matters? | | |\n\nDecide which flaws are worth fixing. A misspelled name may be a quick correction; an answer that only works with a long setup may be the wrong clip altogether. If a fix requires another editor, count that handoff as part of the work."
+    },
+    {
+      "id": "timing-and-playback",
+      "title": "Time the run through the saved export",
+      "body": "Start the timer when you submit the file. Record elapsed time when clips are ready to review and again when the first export is saved. Note any time you spend reviewing or making edits between those points so you can tell a long export from a long edit.\n\nOpen the saved file in a player rather than relying on the editor preview. Check that the sound plays and that you can read the captions at the size your audience will see them. A preview is enough to judge a suggestion; the saved file is what you can actually deliver.\n\nKeep a separate note for the device, browser, first-run setup, and any failures. Repeat the comparison on the device you expect to use for regular edits if it isn't the one you started with. Keep the runs separate: averaging them can hide a wait that would make one device impractical for your schedule."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: when a short answer needs its question",
+      "body": "Say you've recorded an interview with a guest named Nia Saleh. In the source, the host asks, “What did the trial tell you about weekend demand?” Nia replies, “We didn't measure weekends. We only had weekday data.” Submit that recording, then look for a suggested cut around the exchange. This is an example of how to review a cut, not a result from either tool.\n\nSuppose a suggestion starts on the reply. The words may be intact, but viewers don't know why weekends matter. Compare two options: bring in the host's question if the workflow lets you extend the cut, or pick a different moment that stands on its own. If the added question comes with distracting crosstalk, the second option may take less work. Before keeping the export, play it without the source beside you. The finished clip should make clear that the trial left weekends unmeasured, not that it found no weekend demand."
+    },
+    {
+      "id": "decision-rule",
+      "title": "Choose the workflow that leaves you less to fix",
+      "body": "Set your cutoff from a real editing deadline. Rule out a workflow if the wait doesn't fit or if its clips aren't usable for the job. If both pass, choose the one that leaves fewer fixes on your footage. OpusClip is the better choice if its clips take less work to finish and arrive in time; don't let a faster preview decide the comparison by itself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the tools pick different moments?",
+      "answer": "Judge each set against the same brief. If you need a standalone answer to a listener's question, compare the best candidate for that job from each tool rather than trying to pair clips by timestamp."
+    },
+    {
+      "question": "Why might my phone results differ from desktop?",
+      "answer": "The hardware and browser can differ, and a phone may pause work when you switch apps or lock the screen. Try a run with the browser in the foreground before treating the difference as typical."
+    },
+    {
+      "question": "What should I do if a run fails?",
+      "answer": "Save the error message and check that the source plays past the point where the run stopped, if you can locate it. If you retry with a fresh copy, keep that attempt separate from the original."
+    }
+  ]
+}

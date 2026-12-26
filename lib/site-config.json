@@ -232,6 +232,17 @@
       "navLabel": "What is AI clipping",
       "lastModified": "2026-12-25",
       "canonical": "/what-is-ai-clipping/"
+    },
+    {
+      "path": "/opus-clip-alternative/",
+      "contentKey": "opus-clip-alternative",
+      "role": "compare",
+      "title": "Opus Clip Alternative: Test Your Interview Footage",
+      "description": "Compare AI Clipping and OpusClip using the same interview MP4. Check sentence endings, caption accuracy, vertical crop, and speed on your own device.",
+      "index": true,
+      "navLabel": "Opus Clip alternative",
+      "lastModified": "2026-12-26",
+      "canonical": "/opus-clip-alternative/"
     }
   ],
   "nav": [
@@ -971,6 +982,10 @@
         {
           "label": "Podcast clipper",
           "href": "/use-cases/podcast-clip-generator/"
+        },
+        {
+          "label": "Opus Clip alternative",
+          "href": "/opus-clip-alternative/"
         },
         {
           "label": "Pricing",

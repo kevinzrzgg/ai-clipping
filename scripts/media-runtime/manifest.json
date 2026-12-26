@@ -204,6 +204,7 @@
     },
     {
       "path": "models/vad/silero_vad.onnx",
+      "mirrors": ["https://cdn.jsdelivr.net/gh/snakers4/silero-vad@867c2aa692646a1f1de3e94a15c9dd9f614c0acb/src/silero_vad/data/silero_vad.onnx"],
       "url": "https://raw.githubusercontent.com/snakers4/silero-vad/867c2aa692646a1f1de3e94a15c9dd9f614c0acb/src/silero_vad/data/silero_vad.onnx",
       "bytes": 2327524,
       "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
@@ -216,12 +217,14 @@
     },
     {
       "path": "LICENSE-onnxruntime.txt",
+      "mirrors": ["https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@b7804b056c30aa35c1748f8e4e239d0e2ff25d6d/LICENSE"],
       "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/b7804b056c30aa35c1748f8e4e239d0e2ff25d6d/LICENSE",
       "bytes": 1073,
       "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
     },
     {
       "path": "LICENSE-silero.txt",
+      "mirrors": ["https://cdn.jsdelivr.net/gh/snakers4/silero-vad@867c2aa692646a1f1de3e94a15c9dd9f614c0acb/LICENSE"],
       "url": "https://raw.githubusercontent.com/snakers4/silero-vad/867c2aa692646a1f1de3e94a15c9dd9f614c0acb/LICENSE",
       "bytes": 1075,
       "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"

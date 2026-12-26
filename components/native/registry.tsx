@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import PodcastClipPage from "./PodcastClipPage";
 import WhatIsAiClippingPage from "./WhatIsAiClippingPage";
+import OpusClipAlternativePage from "./OpusClipAlternativePage";
 
 // Route table: each entry is one route's own composition. A route the plan
 // drops is removed here and its file deleted.
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/use-cases/podcast-clip-generator/": PodcastClipPage,
   "/what-is-ai-clipping/": WhatIsAiClippingPage,
+  "/opus-clip-alternative/": OpusClipAlternativePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
