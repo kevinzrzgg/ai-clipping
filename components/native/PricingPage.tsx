@@ -102,6 +102,13 @@ export default function PricingPage(props: NativeRouteProps) {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("checkout") === "failed") setCheckoutFailed(true);
   }, []);
+  // Checkout recovery: the buyer's explicit one-reminder opt-in, captured here
+  // before any checkout starts. The buy link carries remind=1 only while this
+  // box is checked; visiting the page or clicking buy alone never stores
+  // consent, and the checkbox says the one thing recovery may say — that we
+  // can remind once after the buyer agrees, never that anyone was reminded.
+  const [remindConsent, setRemindConsent] = useState(false);
+  const checkoutHref = (href: string) => (remindConsent ? `${href}${href.includes("?") ? "&" : "?"}remind=1` : href);
 
   const rows = useMemo<Row[]>(() => {
     const list: Row[] = [];
@@ -223,7 +230,7 @@ export default function PricingPage(props: NativeRouteProps) {
               </ul>
               <a
                 className="clip-primary ladder-buy"
-                href={picked.cta.href}
+                href={checkoutHref(picked.cta.href)}
                 data-shipsite-checkout
                 data-product={picked.cta.product}
                 data-shipsite-cta
@@ -233,6 +240,14 @@ export default function PricingPage(props: NativeRouteProps) {
               >
                 {formatMessage(ui.plansStartPlan, { plan: picked.name })}
               </a>
+              <label className="ladder-remind">
+                <input
+                  type="checkbox"
+                  checked={remindConsent}
+                  onChange={(event) => setRemindConsent(event.target.checked)}
+                />
+                <span>If I don't finish paying for a checkout I start here, email me one reminder about it — the only reminder we would ever send.</span>
+              </label>
               <p className="ladder-terms">{ui.plansResetNote}</p>
             </div>
 
@@ -247,7 +262,7 @@ export default function PricingPage(props: NativeRouteProps) {
                 {packCta ? (
                   <a
                     className="clip-primary ladder-buy"
-                    href={packCta.href}
+                    href={checkoutHref(packCta.href)}
                     data-shipsite-checkout
                     data-product={packCta.product}
                     data-shipsite-cta

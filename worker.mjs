@@ -197,6 +197,7 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleSiteApi } from "./backend/site-api.mjs";
+import { runCheckoutReminders } from "./backend/checkout-recovery.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -248,5 +249,17 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // Checkout recovery (owner request orq_r1yqgmxglt): this job never runs on
+  // its own — no cron trigger is registered in wrangler.toml, and the run is
+  // also gated on CHECKOUT_REMINDER_ENABLED=1 plus an outbound email endpoint
+  // (CHECKOUT_REMINDER_EMAIL_URL), so the site ships with reminders disabled
+  // (see backend/checkout-recovery.mjs). If the owner later enables it, it
+  // reads pay_orders rows only — never aggregate click totals — and reminds
+  // each expired, unpaid, explicitly-consented checkout at most once, with the
+  // send recorded on the row so it cannot send again.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runCheckoutReminders(env, env.DB).catch((error) => console.warn(`checkout-reminder-run-failed: ${String(error?.message || error)}`)));
   },
 };

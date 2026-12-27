@@ -229,9 +229,17 @@ export async function handleSiteApi(request, env, ctx) {
     const mode = payCredentials(env).mode;
     const externalId = "ord_" + [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, "0")).join("");
     // The opaque order is saved before the buyer is sent away, so a return or a
-    // webhook can only ever grant this exact, project-bound checkout.
-    await db.prepare("INSERT INTO pay_orders (id, created_at, project_id, mode, store_id, provider, checkout_id, order_id, account_id, session_id, tier_id, period, amount_cents, currency, status) VALUES (?, ?, ?, ?, ?, 'waffo', '', '', ?, ?, ?, ?, ?, 'USD', 'pending')")
-      .bind(externalId, new Date().toISOString(), String(env.SHIPSITE_PROJECT_ID || ""), mode, env.WAFFO_STORE_ID || "", auth.row.id, cookie(request, "sid") || "", plan, period, withTrial ? tier.intro_price_cents : tier.price_cents).run();
+    // webhook can only ever grant this exact, project-bound checkout. Recovery
+    // (owner request orq_r1yqgmxglt): the row also stores the provider expiry
+    // (1800 s, the same seconds expiresInSeconds gives the session) and the
+    // buyer's explicit one-reminder opt-in — ?remind=1 arrives only from the
+    // pricing page's consent checkbox, never inferred from a visit or a buy
+    // click, so everything a reminder needs is stored per checkout here.
+    const startedAt = new Date().toISOString();
+    const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+    const reminderConsent = url.searchParams.get("remind") === "1" ? 1 : 0;
+    await db.prepare("INSERT INTO pay_orders (id, created_at, project_id, mode, store_id, provider, checkout_id, order_id, account_id, session_id, tier_id, period, amount_cents, currency, status, expires_at, reminder_consent) VALUES (?, ?, ?, ?, ?, 'waffo', '', '', ?, ?, ?, ?, ?, 'USD', 'pending', ?, ?)")
+      .bind(externalId, startedAt, String(env.SHIPSITE_PROJECT_ID || ""), mode, env.WAFFO_STORE_ID || "", auth.row.id, cookie(request, "sid") || "", plan, period, withTrial ? tier.intro_price_cents : tier.price_cents, expiresAt, reminderConsent).run();
     let session;
     try {
       session = await withKey(env, (creds) => createCheckoutSession(creds, {
