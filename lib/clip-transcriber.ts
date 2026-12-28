@@ -52,27 +52,47 @@ export async function transcribeVideo(file: File, onPhase: (phase: ClipPhase, do
   if (!decoded.length) throw new ClipTranscribeError("no_speech", "no_speech");
   const pcm = pcmOf(decoded);
   const rate = decoded.sampleRate;
-  const worker = new Worker("/__shipsite/media/worker.mjs", { type: "module" });
   const pending = new Map<number, { resolve: (r: Reply) => void; reject: (e: Error) => void }>();
   let sequence = 0;
-  worker.onmessage = ({ data }: MessageEvent<Reply>) => {
-    if (data.type === "progress") return; // the worker's live stage notes; the job ends with one reply
-    const job = pending.get(data.id); if (job) { pending.delete(data.id); job.resolve(data); }
-  };
-  let loadError: Error | null = null;
+  let worker: Worker | null = null;
   const failAll = (error: Error) => { for (const job of pending.values()) job.reject(error); pending.clear(); };
-  worker.onmessageerror = worker.onerror = () => { loadError = new Error("load"); failAll(loadError); };
+  // A fresh worker per attempt: after a load failure the old one can be dead, so each try opens its own.
+  const openWorker = () => {
+    const next = new Worker("/__shipsite/media/worker.mjs", { type: "module" });
+    next.onmessage = ({ data }: MessageEvent<Reply>) => {
+      if (data.type === "progress") return; // the worker's live stage notes; the job ends with one reply
+      const job = pending.get(data.id); if (job) { pending.delete(data.id); job.resolve(data); }
+    };
+    next.onmessageerror = next.onerror = () => failAll(new Error("load"));
+    return next;
+  };
   const abort = () => failAll(new ClipTranscribeError("cancelled", "cancelled"));
   signal.addEventListener("abort", abort, { once: true });
   const call = (type: "load" | "transcribe", audio?: Float32Array) => new Promise<Reply>((resolve, reject) => {
     const id = ++sequence; pending.set(id, { resolve, reject });
-    try { worker.postMessage({ id, type, audio }, audio ? [audio.buffer] : []); } catch (error) { pending.delete(id); reject(error); }
+    try { worker!.postMessage({ id, type, audio }, audio ? [audio.buffer] : []); } catch (error) { pending.delete(id); reject(error); }
   });
+  const loadOnce = async () => {
+    const loaded = await call("load");
+    if (!loaded.ok) throw new ClipTranscribeError("could_not_load", "could_not_load");
+  };
   try {
     signal.throwIfAborted();
     onPhase("loading");
-    const loaded = await call("load");
-    if (!loaded.ok) throw new ClipTranscribeError("could_not_load", "could_not_load");
+    worker = openWorker();
+    try {
+      await loadOnce();
+    } catch (first) {
+      // The first load often dies on a flaky connection or a worker that never came up:
+      // retry once, on a fresh worker after a short delay, before the visitor is asked to press Find clips again.
+      if (signal.aborted) throw first;
+      worker?.terminate(); worker = null;
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      signal.throwIfAborted();
+      onPhase("loading");
+      worker = openWorker();
+      await loadOnce();
+    }
     const total = Math.max(1, Math.ceil(decoded.duration / WINDOW));
     const segments: Segment[] = [];
     // Highlights past `limit` seconds belong to the next part; each part is placed at its own offset.
@@ -123,7 +143,7 @@ export async function transcribeVideo(file: File, onPhase: (phase: ClipPhase, do
   } catch (error) {
     if (signal.aborted) throw new ClipTranscribeError("cancelled", "cancelled");
     throw error;
-  } finally { signal.removeEventListener("abort", abort); }
+  } finally { signal.removeEventListener("abort", abort); worker?.terminate(); }
 }
 
 export type Rendered = { blob: Blob; ext: "mp4" | "webm" };

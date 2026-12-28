@@ -84,6 +84,7 @@ const primary = {
   clipStageScoring: "Scoring sentences and choosing clips",
   clipProgressLabel: "Finding clips",
   clipCouldNotLoad: "The speech model could not load. Check your connection and try again.",
+  clipErrorLoadRetry: "Finding clips failed twice: the speech model would not load. That is usually an unstable connection, or a browser this site's local AI runtime does not support. Press Find clips again; check your network, and if it keeps failing, try desktop Chrome, Edge or Firefox (Opera is not supported for this step).",
   clipNoSpeech: "No speech was detected in this video. Nothing was transcribed.",
   clipNoClips: "No clip came out between {min} and {max} seconds. Try a different clip length in More options.",
   clipGenericError: "Clipping did not finish. Try again or choose another video.",
