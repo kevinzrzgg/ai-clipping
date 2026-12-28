@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-27 · Checkout recovery (挽回) is disabled by default: a checkout is reminder-eligible only if it expired unpaid AND the buyer ticked the explicit consent checkbox (?remind=1 on the checkout call) AND no reminder was sent yet (c — why: Owner request orq_r1yqgmxglt: aggregate counts could not prove who abandoned payment, so no reminder may be sent without a stored explicit consent; reminders ship off until a qualifying record exists. (from run_6aa26000-b69)
 
 ## Open issues
 - 2026-12-24 · Waffo live (prod) product version still bills creator/Pro trial 3.99; the $2 first month is set on the test version only. When the owner adds live payment keys (PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY), run the live up — why: Waffo update-product with test keys reported "To update the live product, use update() with a production API key"; no live credentials exist in the environment yet ($SHIPSITE_SECRET_NAMES has only PAYMENT_TEST_*). (from run_74fb60f4-b36)

@@ -128,21 +128,21 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
     : phase === "scoring" ? ui.clipStageScoring : "";
   const progress = phase === "reading" ? 4 : phase === "loading" ? 10 : phase === "transcribing" ? 10 + Math.round((done / total) * 85) : phase === "scoring" ? 98 : 0;
   const errorMessages: Record<string, string> = {
-    decode: ui.clipCouldNotLoad, could_not_load: ui.clipCouldNotLoad, generic: ui.clipGenericError,
-    decode_error: ui.clipDecodingError, read_error: ui.clipReadError, runtime_unavailable: ui.clipCouldNotLoad,
+    decode: ui.clipCouldNotLoad, could_not_load: ui.clipErrorLoadRetry, generic: ui.clipErrorLoadRetry,
+    decode_error: ui.clipDecodingError, read_error: ui.clipReadError, runtime_unavailable: ui.clipErrorLoadRetry,
   };
-  const errorText = error ? errorMessages[error] ?? ui.clipGenericError : null;
-  const errorCode = error === "could_not_load" ? "runtime_unavailable" : error ? "decode_error" : undefined;
+  const errorText = error ? errorMessages[error] ?? ui.clipErrorLoadRetry : null;
+  const errorCode = error === "could_not_load" || error === "generic" || error === "runtime_unavailable" ? "runtime_unavailable" : error ? "decode_error" : undefined;
   const offer = { ...ENTRY_OFFER, button: ui.paywallOfferButton, terms: ui.paywallOfferTerms };
 
   return (
     <PaywallMoments>
-      <div data-capability="clip-local-video" data-operation="clip" data-tool="clip-local-video" data-state={state} className={over ? "is-over" : undefined}>
+      <div data-capability="clip-tool" data-operation="clip" data-tool="clip-local-video" data-state={state} className={over ? "is-over" : undefined}>
         <ToolFrame id="clip-tool" label={ui.clipToolLabel} state={state} error={errorCode}
           input={
             <div className="clip-input">
               <div className={picking ? "clip-drop is-picking" : "clip-drop"} data-primary-upload="" onPointerDown={() => setPicking(true)} onClick={openPicker} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}><Dropzone over={over || picking}
-                file={<input ref={input} id="clip-file" data-tool-input="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
+                file={<input ref={input} id="clip-file" data-tool-input="source" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" onChange={onChange} />}
                 choose={ui.clipChoose}>
                 <p className="clip-drop-text">{ui.clipDropText}</p>
                 <p className="clip-drop-hint">{ui.clipDropHint}</p>
@@ -163,9 +163,14 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
                   <button type="button" className="clip-link" onClick={cancel}>{ui.clipCancel}</button>
                 </div>
               ) : (
-                <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run} aria-disabled={!file || undefined}>{file ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
+                <PrimaryAction className="clip-start" data-jtbd-action="clip-run" onClick={run}>{file ? ui.clipStart : ui.clipStartHint}</PrimaryAction>
               )}
-              {!working && error ? <p className="clip-error" role="alert" data-error-message>{errorText}</p> : null}
+              {!working && error ? (
+                <div className="clip-error-row">
+                  <p className="clip-error" role="alert" data-error-message>{errorText}</p>
+                  <button type="button" className="clip-link" onClick={() => setError(null)}>{ui.clipCancel}</button>
+                </div>
+              ) : null}
             </div>
           }
           result={clips.length ? (
