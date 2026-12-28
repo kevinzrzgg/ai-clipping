@@ -41,12 +41,19 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const aborter = useRef<AbortController | null>(null);
   const vids = useRef<Record<number, HTMLVideoElement | null>>({});
+  // One stop signal per render in flight, so a new run or a new file ends the old ones.
+  const renderStops = useRef<Record<number, AbortController>>({});
+  const stopRenders = () => {
+    for (const stop of Object.values(renderStops.current)) stop.abort();
+    renderStops.current = {};
+  };
 
   const working = phase !== null;
   const state = working ? "working" : error || badType || overLimit ? "error" : note || clips.length ? "result" : "idle";
 
   const take = (picked: File | undefined | null) => {
     if (!picked) return;
+    stopRenders();
     setError(null); setClips([]); setRenders({}); setNote(null); setBadType(null); setOverLimit(false);
     if (!isVideoFile(picked)) { setBadType(ui.clipWrongType); setFile(null); return; }
     if (picked.size > CLIP_MAX_BYTES) { setOverLimit(true); setFile(null); return; }
@@ -80,6 +87,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
   const run = async () => {
     if (!file) { input.current?.focus(); input.current?.click(); return; }
     if (working) return;
+    stopRenders();
     setError(null); setClips([]); setRenders({});
     const controller = new AbortController(); aborter.current = controller;
     setPhase("reading"); setDone(0); setTotal(1);
@@ -91,6 +99,9 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
       if (!found.length) throw new ClipTranscribeError("no_clips", "no_clips");
       setClips(found);
       setPhase(null);
+      // Auto-start the first clip so the visitor sees the finished video and
+      // download without a second click.
+      void render(0, found[0]);
     } catch (thrown) {
       const code = thrown instanceof ClipTranscribeError ? thrown.code : "generic";
       setPhase(null);
@@ -102,16 +113,25 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
   };
   const cancel = () => { aborter.current?.abort(); };
 
-  const render = async (index: number) => {
-    const clip = clips[index]; if (!clip || !file) return;
+  const render = async (index: number, clipArg?: Clip) => {
+    const clip = clipArg ?? clips[index];
+    if (!clip || !file) return;
+    // A press while this clip is already rendering must not restart it silently.
+    if (renderStops.current[index]) return;
     const controller = new AbortController();
+    renderStops.current[index] = controller;
     setRenders((r) => ({ ...r, [index]: { blob: new Blob(), ext: "mp4", url: "", fraction: 0 } }));
     try {
       const out = await renderClip(file, clip, controller.signal, (fraction) => setRenders((r) => ({ ...r, [index]: { ...r[index], fraction } })));
       setRenders((r) => ({ ...r, [index]: { ...out, url: URL.createObjectURL(out.blob), fraction: 1 } }));
-    } catch {
-      setRenders((r) => ({ ...r, [index]: { blob: new Blob(), ext: "mp4", url: "", fraction: 0, error: true } }));
-    }
+    } catch (thrown) {
+      if (thrown instanceof DOMException && thrown.name === "AbortError") {
+        // Stopped on purpose (new run or new file): drop the placeholder, keep the last result.
+        setRenders((r) => { const next = { ...r }; delete next[index]; return next; });
+      } else {
+        setRenders((r) => ({ ...r, [index]: { blob: new Blob(), ext: "mp4", url: "", fraction: 0, error: true } }));
+      }
+    } finally { delete renderStops.current[index]; }
   };
 
   const togglePlay = (index: number) => {
@@ -226,7 +246,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
                       {r && !r.url && !r.error ? <p className="clip-rendering" role="status">{formatMessage(ui.clipRendering, { seconds: Math.round(seconds * (1 - r.fraction)) })}</p> : null}
                       {r?.error ? <p className="clip-error" role="alert">{ui.clipRenderError}</p> : null}
                       <div className="clip-card-actions">
-                        {!r?.url ? <button type="button" className="clip-secondary" onClick={() => render(index)}>{ui.clipRender}</button> : null}
+                        {!r?.url ? <button type="button" className="clip-secondary" aria-busy={!!r && !r.error} onClick={() => void render(index)}>{r?.error ? ui.clipRetry : ui.clipRender}</button> : null}
                         {r?.url ? <a className="clip-secondary clip-dl" href={r.url} download={`${file?.name.replace(/\.\w+$/, "") || "clip"}-${index + 1}.${r.ext}`} data-download={r.ext} data-shipsite-export={r.ext} onClick={() => reportExport(r.ext)}>{r.ext === "mp4" ? ui.clipDownloadMp4 : ui.clipDownloadWebm}</a> : null}
                       </div>
                       <details className="clip-transcript">
@@ -239,7 +259,7 @@ export function ClipTool({ ui, presets, initialPreset }: Props) {
               </ol>
               <OfferCard moment="result" offer={offer} title={ui.paywallResultTitle}
                 bullets={[ui.paywallBulletMinutes, ui.paywallBulletUploads]} />
-              {file ? <button type="button" className="clip-link clip-again" onClick={() => { setClips([]); setRenders({}); setError(null); setNote(null); }}>{ui.clipNew}</button> : null}
+              {file ? <button type="button" className="clip-link clip-again" onClick={() => { stopRenders(); setClips([]); setRenders({}); setError(null); setNote(null); }}>{ui.clipNew}</button> : null}
             </div>
           ) : note ? (
             <div className="clip-note" data-tool-output={JSON.stringify({ status: "no-speech", message: note })}>{note}</div>
