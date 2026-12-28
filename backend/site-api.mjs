@@ -1,6 +1,7 @@
 // AI Clipping's own API. Each route answers JSON; errors are {error: <code>}.
 // Sign-in is Google; payment goes through the owner's Waffo store, turned off while sales are paused.
 import { payCredentials, withKey, createCheckoutSession, portalUrlFor, verifyWebhook, graphql } from "./waffo.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
 
 
 const json = (body, status = 200, headers = {}) =>
@@ -29,6 +30,34 @@ const cookie = (request, name) => request.headers.get("cookie")?.split(";").map(
 const PRODUCT_VAR = { creator: "WAFFO_PRODUCT_CREATOR", "creator-annual": "WAFFO_PRODUCT_CREATOR_ANNUAL", studio: "WAFFO_PRODUCT_STUDIO", "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL", "minutes-300": "WAFFO_PRODUCT_PACK_300" };
 async function salesOn(env) {
   return env.PUBLIC_SALES_ALLOWED === "true" && Boolean(payCredentials(env) && env.WAFFO_STORE_ID);
+}
+
+// Cloud job cost basis: the pricing contract's cost_basis for the cloud lane,
+// Deepgram Nova-3 pre-recorded pay-as-you-go list price, $0.0052 per audio minute.
+const CLOUD_COST_MICROS_PER_MINUTE = 5200;
+
+/** One server-only trial_task row per logical cloud job, written at final
+ *  settlement (backend/trial-task.mjs). The logical job is the account's upload:
+ *  the same account uploading the same bytes settles the same jobId, so a retry
+ *  neither double-counts nor duplicates (the write is INSERT-or-IGNORE). Only
+ *  verified server facts go in: the session proves the account, the provider's
+ *  own metadata proves the minutes. It never runs on preview (trial-task.mjs
+ *  gates on production) and the browser event route rejects the name outright,
+ *  so no page or probe can write it. Measurement must never change the answer. */
+async function settleTrialTask(db, env, task) {
+  if (!db) return false;
+  try {
+    const now = new Date().toISOString();
+    return await recordTrialTask(db, {
+      completedAt: now,
+      coveredFrom: now, // measurement is continuous and complete from this row on; nothing earlier is covered
+      projectId: env.SHIPSITE_PROJECT_ID,
+      analyticsAllowed: true,
+      production: env.SHIPSITE_ENVIRONMENT === "production",
+      realVisitor: true, // a session-verified account; unauthenticated probes stop at requireAccount
+      ...task,
+    });
+  } catch { return false; } // the record must never break the route's answer
 }
 
 export async function handleSiteApi(request, env, ctx) {
@@ -162,14 +191,41 @@ export async function handleSiteApi(request, env, ctx) {
     // A paid plan draws its monthly window; pack minutes stand alone for 'free' accounts.
     const packLeft = Math.max((auth.row.pack_minutes || 0) - (auth.row.pack_minutes_used || 0), 0);
     const tierMinutes = TIERS[auth.row.plan]?.minutes || 0;
-    if (tierMinutes <= 0 && packLeft <= 0) return fail("no_cloud_minutes", 402);
-    if (tierMinutes > 0 && auth.row.minutes_used + minutes > tierMinutes * 60) return fail("minute_limit", 402);
-    if (tierMinutes <= 0 && minutes > packLeft) return fail("minute_limit", 402);
+    // The logical job is this account's upload: the same bytes from the same
+    // account settle one jobId no matter how many times the client retries.
+    const jobKey = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const settle = (outcome, access, extra = {}) =>
+      settleTrialTask(db, env, { jobId: auth.row.id + ":" + jobKey, outcome, access, hit: false, accountRef: auth.row.id, ...extra });
+    if (tierMinutes <= 0 && packLeft <= 0) {
+      // The free lane's own allowance is 0 cloud minutes per 30 days (FREE has no
+      // cloud minutes): the attempt reaches it, so this row carries hit=1, which
+      // trial-task.mjs keeps at 1 only the first time for the account.
+      await settle("error", "free", { allowance: 0, hit: true, supersedeError: true });
+      return fail("no_cloud_minutes", 402);
+    }
+    if (tierMinutes > 0 && auth.row.minutes_used + minutes > tierMinutes * 60) {
+      await settle("error", "paid", { supersedeError: true }); // allowance is the free limit; not this account's policy
+      return fail("minute_limit", 402);
+    }
+    if (tierMinutes <= 0 && minutes > packLeft) {
+      await settle("error", "paid", { supersedeError: true });
+      return fail("minute_limit", 402);
+    }
     const r = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&smart_format=true&diarize=true&redaction=true`, { method: "POST", headers: { authorization: `Bearer ${env.DEEPGRAM_API_KEY}`, "content-type": url.searchParams.get("mime") || "audio/wav" }, body: bytes }).catch(() => null);
-    if (!r?.ok) return fail("transcription_failed", 502);
+    if (!r?.ok) {
+      // The provider answered no duration, so what it billed for the attempt is
+      // unknown and the total including attempts stays unknown (null), never a
+      // price estimate.
+      await settle("error", "paid", { supersedeError: true });
+      return fail("transcription_failed", 502);
+    }
     const out = await r.json();
     const used = Math.round((out.metadata?.duration ?? 0));
     if (used > 0) await spendMinutes(db, auth.row, used);
+    // The provider's own metadata.duration is the only proven cost basis for the
+    // total; without it cost_micros stays null rather than an estimate.
+    const proven = typeof out.metadata?.duration === "number" && Number.isFinite(out.metadata.duration);
+    await settle("ok", "paid", { supersedeError: true, costMicros: proven ? Math.round((out.metadata.duration / 60) * CLOUD_COST_MICROS_PER_MINUTE) : null });
     return json({ transcript: out.results?.channels?.[0]?.alternatives?.[0]?.transcript ?? "", words: out.results?.channels?.[0]?.alternatives?.[0]?.words ?? [], duration: used });
   }
   if (route === "POST /api/cloud/titles") {
