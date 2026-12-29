@@ -1,0 +1,95 @@
+{
+  "title": "AI Clip Maker: Turn Long Videos into Shorts (2026 Guide)",
+  "description": "What an AI clip maker does, a step-by-step way to turn long videos into captioned vertical shorts, and how free and paid options compare. Try the built-in tool.",
+  "h1": "AI Clip Maker: Turn Long Videos into Shorts",
+  "heroText": "Drop in one long video. Get captioned vertical shorts, cut on sentence boundaries and transcribed on your own device — free, with no sign-up.",
+  "ctas": [
+    {
+      "label": "Try the clip maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the podcast workflow",
+      "href": "/use-cases/podcast-clip-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What an AI clip maker does — and who it's for",
+      "body": "An AI clip maker takes one long video — a podcast episode, an interview, a webinar recording, a livestream replay — and returns short vertical clips you can post, with subtitles already burned in. You don't scrub a timeline, drag cut points, or type captions: the tool reads the speech, finds the stretches worth posting, cuts them, and frames them for a phone screen. It's built for creators and editors who finish a long recording each week and need shorts out of it — and it needs no desktop software, because the whole thing runs in a browser tab. If you want the concept itself unpacked first, the [what is AI clipping](/what-is-ai-clipping/) page covers the definition and the full pipeline; this guide walks the actual steps on the built-in tool, then a real run, then what the free and paid paths each buy you."
+    },
+    {
+      "id": "how-it-works",
+      "title": "The flow, step by step",
+      "body": "Here is exactly what happens when you run a file through the clip maker on this site, in order.",
+      "items": [
+        {
+          "title": "1. You drop in a local file",
+          "body": "Pick an MP4, MOV or WebM from your device and drop it in. On the free path there is no upload step — the tool works on the copy already on your machine."
+        },
+        {
+          "title": "2. Speech is transcribed on your device",
+          "body": "Every spoken sentence is written out with a timestamp marking where it was said. The transcription runs inside your browser, on your own hardware — the video never leaves it."
+        },
+        {
+          "title": "3. Sentences are scored",
+          "body": "The transcript is read and scored, sentence by sentence: stretches where a speaker lands a point, tells a story, or gives a take that stands on its own score highest."
+        },
+        {
+          "title": "4. Cuts fall on sentence boundaries",
+          "body": "Segments are cut between sentences, never inside one. That is why a clip opens on a complete thought and closes on a full stop instead of trailing off mid-clause — the most common tell of a badly clipped short."
+        },
+        {
+          "title": "5. Segments become 15–60 second clips",
+          "body": "Each selected stretch is sized to run between 15 and 60 seconds — the range short-video platforms are built around."
+        },
+        {
+          "title": "6. Each segment exports as a captioned vertical MP4",
+          "body": "Reframed to 9:16 with subtitles rendered into the picture, each segment exports as an MP4 ready to post."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real run, from file to four shorts",
+      "body": "The homepage keeps a documented run you can hold this guide against: one 58-minute interview went in and 4 shorts came out. Here is how that run goes. The episode file was dropped into the tool and the transcript appeared, each sentence tied to its timestamp. The scoring pass read the whole conversation and surfaced the stretches where a speaker completed a thought worth hearing alone — four of them qualified, while the rest of the hour was setup, back-and-forth and context a stranger would not follow. Each qualifying stretch was cut on the sentence boundaries around it, sized inside the 15–60 second range, captioned, framed vertical, and exported as an MP4. Four postable files, no timeline touched by hand. If you would rather see it than read it, the [tool on the homepage](/) is one click away — drop a file in and these are the steps it runs on yours."
+    },
+    {
+      "id": "choices-and-fixes",
+      "title": "Getting good clips: the choices that matter",
+      "body": "The machine makes most of the calls, but a few of them decide whether a clip feels good or feels chopped. Here is where to look when an export disappoints.",
+      "items": [
+        {
+          "title": "Start from clean speech",
+          "body": "Transcription reads what was said, and the transcript is the map every later step works from. Heavy crosstalk, mumbling or music over speech degrades that map, so a file with one or two clear voices gives the whole run a better foundation."
+        },
+        {
+          "title": "Trust the sentence boundaries",
+          "body": "If a clip seems to end abruptly, the cut has landed at the nearest sentence edge — that is by design, so no thought stops mid-word. If the ending needed one more sentence to land, the fix is a different stretch of the conversation, not a longer cut."
+        },
+        {
+          "title": "Long files: expect the free path to be slower",
+          "body": "On-device transcription is the slow part of the run, and it grows with the length of the file. That is the trade the free path makes for keeping everything on your machine — and it is precisely what the paid plans change."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free vs paid: what the money buys",
+      "body": "Everything above runs free: the full flow — transcription, scoring, sentence-boundary cuts, captioned 9:16 export — on your own device, with no watermark on the output. The paid plans buy speed, not missing features. Creator costs $12/month or $120/year and Studio is $29/month or $290/year; both move transcription to the cloud and process faster, which matters on long files where on-device transcription is the slow part. On top of either plan, a one-off 300-Minute Pack costs $19 when you need extra transcription minutes without changing anything else. The honest split: free gets you finished clips at the pace of your own hardware; paid gets you the same clips sooner. If you are weighing this against subscription-first tools, the [Opus Clip alternative](/opus-clip-alternative/) page walks that comparison in detail, and the [pricing page](/pricing/) lists what each plan includes."
+    },
+    {
+      "id": "try-it",
+      "title": "Try it on your own video",
+      "body": "You have seen the steps and the documented run; the fastest way to judge the output is on a file of your own. The [clip maker on the homepage](/) runs the whole flow above — no sign-up, no watermark, and the video stays on your device. Drop your file in, read the transcript as it appears, and export the shorts it picks. If your long video is a podcast episode specifically, the [podcast clip generator page](/use-cases/podcast-clip-generator/) walks that case from episode file to postable shorts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I paste a YouTube or other platform link instead of a file?",
+      "answer": "No. The clip maker works on a video file you supply from your own device; it does not fetch from or download through video platforms. Save or export the source recording itself and drop that file in."
+    }
+  ]
+}

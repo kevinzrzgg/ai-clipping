@@ -243,6 +243,17 @@
       "navLabel": "Opus Clip alternative",
       "lastModified": "2026-12-26",
       "canonical": "/opus-clip-alternative/"
+    },
+    {
+      "path": "/ai-clip-maker/",
+      "contentKey": "ai-clip-maker",
+      "role": "guide",
+      "title": "AI Clip Maker: Turn Long Videos into Shorts (2026 Guide)",
+      "description": "What an AI clip maker does, a step-by-step way to turn long videos into captioned vertical shorts, and how free and paid options compare. Try the built-in tool.",
+      "index": true,
+      "navLabel": "AI clip maker guide",
+      "lastModified": "2026-12-29",
+      "canonical": "/ai-clip-maker/"
     }
   ],
   "nav": [
@@ -261,6 +272,10 @@
     {
       "label": "What is AI clipping",
       "href": "/what-is-ai-clipping/"
+    },
+    {
+      "label": "AI clip maker guide",
+      "href": "/ai-clip-maker/"
     }
   ],
   "navGroups": [],
@@ -986,6 +1001,10 @@
         {
           "label": "Opus Clip alternative",
           "href": "/opus-clip-alternative/"
+        },
+        {
+          "label": "AI clip maker guide",
+          "href": "/ai-clip-maker/"
         },
         {
           "label": "Pricing",
