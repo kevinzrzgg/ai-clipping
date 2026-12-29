@@ -28,6 +28,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/use-cases/podcast-clip-generator/": PodcastClipPage,
   "/what-is-ai-clipping/": WhatIsAiClippingPage,
+  // /ai-clip-maker/ is a guide in the same family as /what-is-ai-clipping/:
+  // one content-driven composition (hero, sections, Cards gallery, FAQ,
+  // closing) over its own words in content/ai-clip-maker.json.
+  "/ai-clip-maker/": WhatIsAiClippingPage,
   "/opus-clip-alternative/": OpusClipAlternativePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

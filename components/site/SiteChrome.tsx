@@ -23,19 +23,25 @@ export function SiteHeader({ config, language, currentPath }: { config: SiteConf
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
   const ui = uiStringsFor(language ?? config.language ?? "en");
-  const links = (config.nav ?? []).slice(0, 4).map((item) => {
+  const navLink = (item: { label: string; href: string }) => {
     const current = path === item.href || (item.href !== "/" && path.startsWith(item.href));
     return (
       <Link key={item.href} href={item.href} className="ss-nav-link" aria-current={current ? "page" : undefined}>
         {item.label}
       </Link>
     );
-  });
+  };
+  const items = config.nav ?? [];
+  // The header row keeps its four links; a fifth nav entry surfaces in the
+  // header's one second-level menu (group.links) instead of disappearing.
+  const links = items.slice(0, 4).map(navLink);
+  const groupLinks = items.slice(4).map(navLink);
   return (
     <Header
       className="site-header"
       brand={<Brand name={config.brandName} logo={brandMark()} />}
       links={links}
+      group={groupLinks.length ? { label: "More", links: groupLinks } : undefined}
       actions={<AccountArea />}
       menuLabel={ui.siteMenu}
     />

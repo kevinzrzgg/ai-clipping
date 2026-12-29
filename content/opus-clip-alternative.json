@@ -34,7 +34,7 @@
     {
       "id": "decision-rule",
       "title": "Choose the workflow that leaves you less to fix",
-      "body": "Set your cutoff from a real editing deadline. Rule out a workflow if the wait doesn't fit or if its clips aren't usable for the job. If both pass, choose the one that leaves fewer fixes on your footage. OpusClip is the better choice if its clips take less work to finish and arrive in time; don't let a faster preview decide the comparison by itself."
+      "body": "Set your cutoff from a real editing deadline. Rule out a workflow if the wait doesn't fit or if its clips aren't usable for the job. If both pass, choose the one that leaves fewer fixes on your footage. OpusClip is the better choice if its clips take less work to finish and arrive in time; don't let a faster preview decide the comparison by itself. For the local workflow itself, the [AI clip maker guide](/ai-clip-maker/) walks through each step, from one long video to saved captioned vertical shorts."
     }
   ],
   "faq": [
