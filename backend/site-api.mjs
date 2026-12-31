@@ -117,18 +117,36 @@ export async function handleSiteApi(request, env, ctx) {
   }
   if (route === "GET /api/auth/me") {
     const sid = cookie(request, "sid");
-    if (!db || !sid) return json({ signedIn: false }, sid ? 401 : 200);
-    if (!sid) return json({ signedIn: false });
-    const row = await db.prepare("SELECT a.id, a.email, a.name, a.picture, a.plan, a.subscription, a.period, a.minutes_used, a.minutes_used_window_start, a.pack_minutes, a.pack_minutes_used FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.id = ? AND s.expires_at > ?").bind(sid, new Date().toISOString()).first();
-    if (!row) return fail("unauthorized", 401);
+    if (!db) return json({ signedIn: false }, sid ? 401 : 200);
+    // The site's own sessions (sid cookie) and the platform broker's sessions
+    // (shipsite_session cookie -> shipsite_sessions) both resolve here, so an
+    // existing shipsite_sessions row stays valid and its identity's name and
+    // picture come from shipsite_bridge_identities.
+    let row = sid ? await db.prepare("SELECT a.id, a.email, a.name, a.picture, a.plan, a.subscription, a.period, a.minutes_used, a.minutes_used_window_start, a.pack_minutes, a.pack_minutes_used FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.id = ? AND s.expires_at > ?").bind(sid, new Date().toISOString()).first() : null;
+    if (!row) {
+      const brokerToken = cookie(request, "shipsite_session");
+      if (brokerToken) {
+        row = await brokerAccountRow(db, request);
+        if (row) {
+          const ident = await db.prepare("SELECT name, picture FROM shipsite_bridge_identities WHERE email = (SELECT user_email FROM shipsite_sessions WHERE token_hash = ?) LIMIT 1").bind(await sha256(brokerToken)).first();
+          if (ident) row = { ...row, name: row.name || ident.name, picture: row.picture || ident.picture };
+        }
+      }
+    }
+    if (!row) return json({ signedIn: false }, 401);
     const limit = row.plan === "free" ? 0 : (TIERS[row.plan]?.minutes ?? 0) * 60;
     return json({ signedIn: true, user: { email: row.email, name: row.name, picture: row.picture }, plan: row.plan, subscription: Boolean(row.subscription), period: row.period, minutesUsed: Math.round(row.minutes_used / 60), minutesLimit: limit / 60, packMinutes: Math.max((row.pack_minutes || 0) - (row.pack_minutes_used || 0), 0) });
   }
   if (route === "POST /api/auth/logout") {
     const sid = cookie(request, "sid");
+    const brokerToken = cookie(request, "shipsite_session");
     if (db && sid) await db.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
+    // A broker session is revoked by deleting its shipsite_sessions row, so the
+    // cookie token can never sign in again even if replayed.
+    if (db && brokerToken) await db.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256(brokerToken)).run();
     const headers = new Headers();
     headers.append("Set-Cookie", "sid=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    headers.append("Set-Cookie", "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
     headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0");
     if (request.headers.get("x-requested-with") === "fetch") return json({ ok: true }, 200, headers);
     headers.set("Location", "/");
@@ -356,6 +374,19 @@ export async function handleSiteApi(request, env, ctx) {
     } catch (e) { return json({ error: "portal_failed", detail: String(e?.message || e).slice(0, 200) }, 502); }
   }
   if (route === "POST /api/pay/webhook") {
+    // A Stripe event reaches fulfillment only after its signature is checked:
+    // here with STRIPE_WEBHOOK_SECRET, or on POST /api/pay/relay by the relay
+    // module. Both land in the same fulfillStripeEvent, so a retry on either
+    // grants once. Waffo's own webhook below is unchanged.
+    if (env.STRIPE_WEBHOOK_SECRET && request.headers.get("stripe-signature")) {
+      const rawStripe = await request.text();
+      const verifiedStripe = await verifyStripeSignature(rawStripe, request.headers.get("stripe-signature"), env.STRIPE_WEBHOOK_SECRET).catch(() => false);
+      if (!verifiedStripe) return fail("bad_signature", 400);
+      let stripeEvent; try { stripeEvent = JSON.parse(rawStripe); } catch { return fail("bad_request", 400); }
+      const fulfilled = await fulfillStripeEvent(stripeEvent, env).catch(() => false);
+      if (!fulfilled) return fail("not_configured", 503);
+      return json(fulfilled);
+    }
     const raw = await request.text();
     const mode = env.PAYMENT_MODE === "live" ? "live" : "test";
     const signature = request.headers.get("x-waffo-signature") || request.headers.get("waffo-signature") || "";
@@ -470,13 +501,36 @@ function readLimited(request, max) {
     })();
   });
 }
+// The platform's Google broker (lib/shipsite-auth.mjs) signs buyers in with a
+// shipsite_session cookie whose row lives in shipsite_sessions (migrations/0005),
+// keyed by the SHA-256 hex of the token. brokerAccountRow maps any such session
+// onto the same accounts row keyed by email, so checkout and the plan lookups
+// read the session the way /api/auth/me does, whichever way the buyer signed in.
+async function brokerAccountRow(db, request) {
+  const token = cookie(request, "shipsite_session");
+  if (!token) return null;
+  const sess = await db.prepare("SELECT * FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?").bind(await sha256(token), new Date().toISOString()).first();
+  if (!sess?.user_email) return null;
+  let acc = await db.prepare("SELECT * FROM accounts WHERE email = ?").bind(sess.user_email).first();
+  if (!acc) {
+    await db.prepare("INSERT OR IGNORE INTO accounts (id, created_at, email, plan) VALUES (?, ?, ?, 'free')").bind("acc_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""), new Date().toISOString(), sess.user_email).run();
+    acc = await db.prepare("SELECT * FROM accounts WHERE email = ?").bind(sess.user_email).first();
+  }
+  return acc || null;
+}
 async function requireAccount(request, env) {
   const sid = cookie(request, "sid");
-  if (!env.DB || !sid) return { error: "unauthorized", status: 401 };
-  const row = await env.DB.prepare("SELECT * FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.id = ? AND s.expires_at > ?").bind(sid, new Date().toISOString()).first();
-  if (!row) return { error: "unauthorized",  status: 401 };
-  if (row.expires_at < new Date(Date.now() + 3600000).toISOString()) await env.DB.prepare("UPDATE sessions SET expires_at = ? WHERE id = ?").bind(new Date(Date.now() + 30 * 86400000).toISOString(), sid).run();
-  return { row };
+  if (!env.DB) return { error: "unauthorized", status: 401 };
+  if (sid) {
+    const row = await env.DB.prepare("SELECT * FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.id = ? AND s.expires_at > ?").bind(sid, new Date().toISOString()).first();
+    if (row) {
+      if (row.expires_at < new Date(Date.now() + 3600000).toISOString()) await env.DB.prepare("UPDATE sessions SET expires_at = ? WHERE id = ?").bind(new Date(Date.now() + 30 * 86400000).toISOString(), sid).run();
+      return { row };
+    }
+  }
+  const acc = await brokerAccountRow(env.DB, request);
+  if (acc) return { row: acc };
+  return { error: "unauthorized", status: 401 };
 }
 async function spendMinutes(db, row, seconds) {
   // Pack minutes are drawn first; the subscription window only sees the rest.
@@ -531,4 +585,60 @@ async function refreshPlanFromProvider(row, env, db) {
 
 
 
+// ---- Stripe fulfillment, shared by /api/pay/relay and /api/pay/webhook -----
+// `event` arrives already verified: the relay module checked OWNER_RELAY_SECRET
+// before calling in, and the webhook's Stripe branch checked STRIPE_WEBHOOK_SECRET.
+// Nothing here re-checks a signature. Dedupe is by Stripe event id (pay_events)
+// and by business effect (a paid order grants once); only this project's own
+// saved pay_orders rows are granted, and everything else is acknowledged
+// without side effects.
+async function verifyStripeSignature(raw, header, secret) {
+  const parts = Object.fromEntries(String(header || "").split(",").map((p) => p.trim().split("=")).filter((kv) => kv.length === 2));
+  if (!parts.t || !parts.v1) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${raw}`));
+  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (expected.length !== parts.v1.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ parts.v1.charCodeAt(i);
+  if (diff !== 0) return false;
+  return Math.abs(Date.now() / 1000 - Number(parts.t)) < 600;
+}
+export async function fulfillStripeEvent(event, env) {
+  const db = env.DB;
+  if (!event || !db) return false;
+  const type = String(event.type || "");
+  const obj = event.data?.object || {};
+  if (!/^(checkout\.session\.completed|checkout\.session\.async_payment_succeeded|invoice\.paid|customer\.subscription\.deleted|charge\.refunded)$/.test(type)) return { received: true };
+  const applied = await db.prepare("INSERT OR IGNORE INTO pay_events (id, applied_at) VALUES (?, ?)").bind(`stripe:${event.id || `${type}:${obj.id || ""}`}`, new Date().toISOString()).run();
+  if (!applied.meta.changes) return { received: true, duplicate: true };
+  const meta = obj.metadata || {};
+  if (meta.shipsite_project_id && String(meta.shipsite_project_id) !== String(env.SHIPSITE_PROJECT_ID || "")) return { received: true, ignored: "project_mismatch" };
+  const ext = String(meta.order_id || meta.orderId || meta.shipsite_order_id || obj.client_reference_id || "");
+  let orderRow = ext ? await db.prepare("SELECT * FROM pay_orders WHERE id = ?").bind(ext).first() : null;
+  if (!orderRow) {
+    for (const id of [...new Set([obj.id, obj.subscription, obj.payment_intent].filter(Boolean).map(String))]) {
+      orderRow = await db.prepare("SELECT * FROM pay_orders WHERE checkout_id = ? OR order_id = ? LIMIT 1").bind(id, id).first();
+      if (orderRow) break;
+    }
+  }
+  if (!orderRow || String(orderRow.project_id || "") !== String(env.SHIPSITE_PROJECT_ID || "")) return { received: true, ignored: "unknown_order" };
+  if (type === "charge.refunded" || type === "customer.subscription.deleted") {
+    const tierDef = TIERS[orderRow.tier_id];
+    if (tierDef?.one_time) await db.prepare("UPDATE accounts SET pack_minutes = MAX(pack_minutes - ?, 0) WHERE id = ?").bind(tierDef.minutes_total || 0, orderRow.account_id).run();
+    else await db.prepare("UPDATE accounts SET plan = 'free', subscription = 0 WHERE id = ?").bind(orderRow.account_id).run();
+    await db.prepare("UPDATE pay_orders SET status = ? WHERE id = ?").bind(type === "charge.refunded" ? "refunded" : "canceled", orderRow.id).run();
+    return { received: true };
+  }
+  // An unpaid session stays pending: only a paid settlement grants.
+  const paid = type === "invoice.paid" ? obj.paid === true : obj.payment_status === "paid";
+  if (!paid) return { received: true, pending: true };
+  const tier = String(meta.shipsite_tier_id || orderRow.tier_id || "");
+  if (!TIERS[tier]) return { received: true, ignored: "unknown_tier" };
+  if (orderRow.status === "paid") return { received: true, duplicate: true };
+  if (orderRow.mode && orderRow.mode !== (event.livemode ? "live" : "test")) return { received: true, ignored: "mode_mismatch" };
+  await grantPlan(db, orderRow, { metadata: { shipsite_tier_id: tier, period: String(meta.period || orderRow.period) } });
+  await db.prepare("UPDATE pay_orders SET status = 'paid', order_id = COALESCE(NULLIF(?, ''), order_id) WHERE id = ?").bind(String(obj.id || ""), orderRow.id).run();
+  return { received: true };
+}
 export { TIERS as tiers };
