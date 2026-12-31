@@ -254,6 +254,17 @@
       "navLabel": "AI clip maker guide",
       "lastModified": "2026-12-29",
       "canonical": "/ai-clip-maker/"
+    },
+    {
+      "path": "/best-free-ai-clipping-tool/",
+      "contentKey": "best-free-ai-clipping-tool",
+      "role": "compare",
+      "title": "Best Free AI Clipping Tool: No Sign-Up, No Watermark (2026)",
+      "description": "How free AI clipping tools compare on watermark, sign-up and where your file is processed, and how to turn a long video into captioned shorts free — try the browser clipper.",
+      "index": true,
+      "navLabel": "Best free AI clipping tool",
+      "lastModified": "2026-12-31",
+      "canonical": "/best-free-ai-clipping-tool/"
     }
   ],
   "nav": [
@@ -1005,6 +1016,10 @@
         {
           "label": "AI clip maker guide",
           "href": "/ai-clip-maker/"
+        },
+        {
+          "label": "Best free AI clipping tool",
+          "href": "/best-free-ai-clipping-tool/"
         },
         {
           "label": "Pricing",

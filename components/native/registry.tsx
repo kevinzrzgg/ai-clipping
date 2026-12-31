@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import PodcastClipPage from "./PodcastClipPage";
 import WhatIsAiClippingPage from "./WhatIsAiClippingPage";
 import OpusClipAlternativePage from "./OpusClipAlternativePage";
+import BestFreeAiClippingToolPage from "./BestFreeAiClippingToolPage";
 
 // Route table: each entry is one route's own composition. A route the plan
 // drops is removed here and its file deleted.
@@ -32,6 +33,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   // one content-driven composition (hero, sections, Cards gallery, FAQ,
   // closing) over its own words in content/ai-clip-maker.json.
   "/ai-clip-maker/": WhatIsAiClippingPage,
+  // /best-free-ai-clipping-tool/ is a comparison page in the same family:
+  // hero, sections, table, FAQ, closing over its own words in
+  // content/best-free-ai-clipping-tool.json.
+  "/best-free-ai-clipping-tool/": BestFreeAiClippingToolPage,
   "/opus-clip-alternative/": OpusClipAlternativePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

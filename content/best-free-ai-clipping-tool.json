@@ -1,0 +1,170 @@
+{
+  "title": "Best Free AI Clipping Tool: No Sign-Up, No Watermark (2026)",
+  "description": "How free AI clipping tools compare on watermark, sign-up and where your file is processed, and how to turn a long video into captioned shorts without either — try the browser clipper.",
+  "h1": "Best Free AI Clipping Tool: What Free Actually Gets You",
+  "heroText": "The free path that never asks for your file, your account or your name before it hands you a clip is the one to keep. The browser clipper on this site's homepage runs the whole flow — transcription, highlight picking, burned-in subtitles, 9:16 export — on your own device, with no sign-up and no watermark. Below is how free clipping paths compare, and how to turn a long video into captioned shorts without uploading anything.",
+  "ctas": [
+    {
+      "label": "Try the browser clipper",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How AI clipping works",
+      "href": "/what-is-ai-clipping/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "compare",
+      "title": "How free AI clipping tools compare",
+      "body": "Judging a free clipping tool takes three questions: does the export carry a logo, is an account required before the first clip, and does your file leave your device. Ask all three of any tool before you trust it with a long video — and here is how the free path on this site answers each one.\n\nThe table below compares this site's free path with the free tier of the sign-up-first clipping tools. It compares terms of use, not clip quality — the only fair way to weigh quality is to run your own file through both, which the [tool on the homepage](/) lets you do in minutes.",
+      "table": {
+        "caption": "What free actually gets you: this site's free path beside sign-up-first free tools",
+        "columns": [
+          "",
+          "Free path here",
+          "Free tools that ask you to sign up"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sign-up",
+              "None — the page is the tool",
+              "An account is required before the first export"
+            ]
+          },
+          {
+            "cells": [
+              "Where the file is processed",
+              "Nothing leaves your device: the file is read and cut in the browser",
+              "Your video is uploaded to their servers before you see a clip"
+            ]
+          },
+          {
+            "cells": [
+              "Watermark",
+              "No watermark on any export",
+              "Free exports carry their logo; removing it is a paid feature"
+            ]
+          },
+          {
+            "cells": [
+              "Quota",
+              "No quota, no credits, no trial clock",
+              "A monthly quota of free exports, then a paywall"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-free-includes",
+      "title": "What the free path on this site includes",
+      "body": "The free path is the whole tool, not a trial of it. Nothing is held back behind an account, and nothing is added to your clips that you then pay to take off.",
+      "items": [
+        {
+          "title": "No sign-up",
+          "body": "The homepage is the tool. You never make an account to clip — the export buttons work from the first drop."
+        },
+        {
+          "title": "No upload",
+          "body": "The file is read, transcribed and cut in your browser, on your own device. On the free path, nothing is sent to a server."
+        },
+        {
+          "title": "No watermark",
+          "body": "Subtitles are burned into the picture; a logo is not. Every export comes out clean, and there is no paid step for removing one — there is nothing to remove."
+        },
+        {
+          "title": "No quota",
+          "body": "No credits, no trial clock, no monthly count. Each clip runs 15–60 seconds, framed 9:16 with the captions burned in, and exports as an MP4."
+        },
+        {
+          "title": "Files you supply",
+          "body": "Drop an MP4, MOV or WebM from your own device — a podcast episode, an interview, a webinar recording, a livestream replay. Files up to 2 GB fit in the free path."
+        }
+      ]
+    },
+    {
+      "id": "free-limits",
+      "title": "What the free path does not do",
+      "body": "A free path that is honest about its edges is worth more than one that hides them. Three limits to know before you start.\n\nIt works on a video file you supply; it does not fetch from or download through video platforms, so save or export the source recording first. On-device transcription is the slow part: a 58-minute interview has been run this way and produced 4 postable shorts, but a long file takes as long as your own hardware needs, and a phone runs the same path more slowly than a computer. And the machine picks the highlights but does not post them — check each clip before it goes out: does the thought land, is the caption text readable over the picture, does the framing sit on the speaker? That last review is yours on any tool, free or paid. The [what-is-AI-clipping guide](/what-is-ai-clipping/) explains each stage behind these limits."
+    },
+    {
+      "id": "get-captioned-shorts",
+      "title": "Turn a long video into captioned shorts without a watermark",
+      "body": "Five steps, no account at any of them. The [step-by-step clip maker guide](/ai-clip-maker/) walks the same path in more detail.",
+      "items": [
+        {
+          "title": "1. Drop the file in",
+          "body": "Open the [tool on the homepage](/#start) and pick your MP4, MOV or WebM. Nothing uploads; the browser reads the copy already on your device."
+        },
+        {
+          "title": "2. Read the transcript as it appears",
+          "body": "Every spoken sentence is written out and pinned to the moment it was said — the map every cut works from."
+        },
+        {
+          "title": "3. Let it pick and cut",
+          "body": "The scoring finds passages that stand on their own and cuts them on sentence boundaries, so no clip starts or stops mid-thought."
+        },
+        {
+          "title": "4. Check each clip",
+          "body": "Does the thought land for someone who never saw the long video? Is the caption text readable over the picture?"
+        },
+        {
+          "title": "5. Export clean",
+          "body": "Each highlight exports as a 15–60 second captioned 9:16 MP4, with no watermark to crop out and no sign-in gate before the download."
+        }
+      ]
+    },
+    {
+      "id": "when-to-pay",
+      "title": "The one step people pay for",
+      "body": "Free does the whole flow at the pace of your own hardware. The paid step is not a feature unlock — it moves transcription to the cloud and processes faster, which matters on long files where on-device transcription is the slow part. The shorts come out in the same shape either way: captioned, vertical, watermark-free. If your files run long and the on-device wait is the bottleneck, the [pricing page](/pricing/) lists the plans; the same page also covers a one-off minute pack if you only occasionally want the faster path. Nothing in the paid plans removes a watermark, because there is never one on the output."
+    },
+    {
+      "id": "related-guides",
+      "title": "Go deeper",
+      "items": [
+        {
+          "title": "What is AI clipping?",
+          "body": "The [what-is-AI-clipping guide](/what-is-ai-clipping/) explains the whole flow — transcription, highlight scoring, sentence-boundary cuts, subtitle burn-in — and where human judgment still fits."
+        },
+        {
+          "title": "AI clip maker guide",
+          "body": "The [step-by-step guide](/ai-clip-maker/) walks one long video through to postable shorts, from picking the source file to checking the final cuts."
+        },
+        {
+          "title": "The browser clipper itself",
+          "body": "The [tool on the homepage](/) is the free path this page describes — drop a file, get captioned shorts, nothing uploaded."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What makes an AI clipping tool the best free option?",
+      "answer": "Three checks: the free export comes out without a logo, no account is required before the first clip, and your file is processed on your own device instead of uploaded to a server. A tool that clears all three — as the browser clipper on this site does — leaves you nothing to undo and no meter to watch."
+    },
+    {
+      "question": "Do I need an account to make clips on this site?",
+      "answer": "No. The homepage is the tool: drop a file, get clips, export. An account only comes into play if you buy cloud transcription minutes for faster processing."
+    },
+    {
+      "question": "Do the free clips carry a watermark?",
+      "answer": "No. Captions are burned into the 9:16 frame; a logo is not. There is no free tier that adds one and no paid step to remove one."
+    },
+    {
+      "question": "Does my video get uploaded anywhere?",
+      "answer": "Not on the free path — the file is read and cut in your browser and never leaves your device. Only the paid step sends audio to the site's server, and only for cloud transcription."
+    },
+    {
+      "question": "Is there a limit on how many clips I can make for free?",
+      "answer": "No quota, no credits, no trial clock on the free path. The practical limit is your hardware: a long file transcribes on your device, so it takes as long as your machine needs."
+    },
+    {
+      "question": "Can I paste a YouTube link instead of a file?",
+      "answer": "No. The tool works on a video file you supply from your own device; it does not fetch from or download through video platforms. Save or export the source recording and drop that file in."
+    }
+  ]
+}
