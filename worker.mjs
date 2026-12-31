@@ -196,12 +196,21 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-import { handleSiteApi } from "./backend/site-api.mjs";
+import { handleSiteApi, fulfillStripeEvent } from "./backend/site-api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // Platform sign-in broker and payment relay run before anything else; both
+    // return null on every route they do not own, so the site handlers below
+    // serve exactly as before whenever they are unbound.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return handleSiteApi(request, env, ctx);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
