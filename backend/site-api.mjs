@@ -192,7 +192,11 @@ export async function handleSiteApi(request, env, ctx) {
     headers.append("Set-Cookie", "sid=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
     headers.append("Set-Cookie", "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
     headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0");
-    if (request.headers.get("x-requested-with") === "fetch") return json({ ok: true }, 200, headers);
+    if (request.headers.get("x-requested-with") === "fetch") {
+      headers.set("content-type", "application/json; charset=utf-8");
+      headers.set("cache-control", "no-store");
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+    }
     headers.set("Location", "/");
     return new Response(null, { status: 303, headers });
   }
