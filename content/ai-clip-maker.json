@@ -83,7 +83,7 @@
     {
       "id": "try-it",
       "title": "Try it on your own video",
-      "body": "You have seen the steps and the documented run; the fastest way to judge the output is on a file of your own. The [clip maker on the homepage](/) runs the whole flow above — no sign-up, no watermark, and the video stays on your device. Drop your file in, read the transcript as it appears, and export the shorts it picks. If your long video is a podcast episode specifically, the [podcast clip generator page](/use-cases/podcast-clip-generator/) walks that case from episode file to postable shorts."
+      "body": "You have seen the steps and the documented run; the fastest way to judge the output is on a file of your own. The [clip maker on the homepage](/) runs the whole flow above — no sign-up, no watermark, and the video stays on your device. Drop your file in, read the transcript as it appears, and export the shorts it picks. If your long video is a podcast episode specifically, the [podcast clip generator](/use-cases/podcast-clip-generator/) walks that case from episode file to postable shorts."
     }
   ],
   "faq": [
