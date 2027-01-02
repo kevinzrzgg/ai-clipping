@@ -1,0 +1,225 @@
+{
+  "title": "Long Video to Short Video AI: One Recording, Many Captioned Shorts (2026 Guide)",
+  "description": "What a long video to short video AI does, step by step, with a real worked example — captioned 9:16 shorts from one local file, free, with no watermark and no sign-up.",
+  "h1": "Long Video to Short Video AI: How One Recording Becomes Many Shorts",
+  "heroText": "The tool on this page does one job: drop one long video in, get captioned vertical shorts out — transcribed on your own device, cut on sentence boundaries, free, with no watermark and no sign-up.",
+  "ctas": [
+    {
+      "label": "Try the clip maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the podcast workflow",
+      "href": "/use-cases/podcast-clip-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "direct-answer",
+      "title": "What this AI does, and who it is for",
+      "body": "A long video to short video AI is software that takes one long recording — a podcast episode, an interview, a webinar capture, a livestream replay — and hands back several finished vertical shorts, each with its captions already rendered into the picture. You never scrub a timeline, drag cut points or type a subtitle by hand: the tool reads the speech, decides which passages stand on their own, cuts them between sentences and frames them for a phone screen. It exists for the creator who wraps a long recording every week and needs a handful of postable clips out of it without an evening lost inside an editor.\n\nThe version on this page runs wholly in your browser tab. The file is read, transcribed and cut on your own hardware, so nothing is uploaded to a server; it is free, with no sign-up, no account and no watermark on any export. The edges are just as plainly drawn. It works on a video file you supply from your machine — it does not fetch from or download through video platforms, so save or export the source recording first. On-device transcription is the slow stage, and the wait grows with the length of the file. If you would rather start with the concept, the [what is AI clipping](/what-is-ai-clipping/) hub unpacks the whole pipeline; this guide stays practical — the steps in order, a documented run you can hold the claims against, and what the free and paid paths each buy you."
+    },
+    {
+      "id": "how-it-works",
+      "title": "From one file to many shorts: the flow, step by step",
+      "body": "Nothing needs configuring before the first run: the defaults already suit a weekly publishing rhythm. Here is exactly what happens between the file you drop in and the shorts you download, in order.",
+      "steps": [
+        {
+          "title": "1. You drop in a local file",
+          "body": "Pick an MP4, MOV or WebM from your machine and drag it into the tool — a podcast episode, an interview, a webinar capture, a stream replay. Files up to 2 GB fit the free path, and there is no upload step: the browser works on the copy already sitting on your disk."
+        },
+        {
+          "title": "2. The speech is transcribed on your device",
+          "body": "Every spoken sentence is written out and pinned to the moment it was said, with a start and an end. The transcription runs inside your browser, on your own processor — the recording never leaves it. This is the slowest stage, and a long file takes as long as your hardware needs, with progress shown while it works."
+        },
+        {
+          "title": "3. Sentences are scored",
+          "body": "The transcript is read and graded, line by line: stretches where a speaker lands a claim, answers a question outright, or delivers a take that makes sense to a stranger score highest. Runs of well-scored sentences that hold one idea rise to the top of the list."
+        },
+        {
+          "title": "4. Cuts land on sentence boundaries",
+          "body": "Every clip opens just after one sentence ends and closes where the next full stop falls, so nothing starts or stops mid-word — the most common tell of a badly clipped short. A thought that begins, lands and finishes is what survives the cut."
+        },
+        {
+          "title": "5. Subtitles are burned into the frame",
+          "body": "During export the words are rendered into the picture itself, so each downloaded file carries its own captions — there is no separate subtitle track to upload, sync or lose, and the text lines up with the spoken sentences because both come from the same transcript."
+        },
+        {
+          "title": "6. Each segment exports as a captioned 9:16 MP4",
+          "body": "Reframed vertical with the text in the picture, each selected stretch becomes a clip of 15–60 seconds, the range short-video feeds are built around. This is where a long video to short video AI hands the work back: the files land ready to post, and the judgment about whether they are worth posting stays yours."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real run: input, settings, output and the check",
+      "body": "The run below is the documented one the homepage keeps as its proof — a real file, real settings, real output — so nothing here is a sketch of what a long video to short video AI might do; every number comes from that single pass, and you can hold your own results against it.\n\nThe input was one MP4, a two-person interview: 58:12 long, 1080p, 1.4 GB. It stayed on the machine — nothing was uploaded at any point in the run. The settings were the defaults, untouched: the free on-device path, clips sized between 15 and 60 seconds, cuts placed on sentence boundaries, a vertical 9:16 frame, captions burned in during export, and no account anywhere in the flow. The transcript scored every sentence in the conversation; the four best runs — each inside the length window and each ending where a sentence ends — became the clips in the table. In total, 2:33 of shorts came out of 58 minutes of talk, and the whole pass ran without a timeline being touched by hand.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "One MP4 file, a two-person interview: 58:12 long, 1080p, 1.4 GB. It never left the machine it was recorded on."
+        },
+        {
+          "title": "Settings",
+          "body": "Defaults, unchanged: on-device transcription, 15–60 second clips, sentence-boundary cuts, 9:16 vertical framing, captions burned in at export, no sign-in anywhere."
+        },
+        {
+          "title": "Output",
+          "body": "Four vertical MP4s with the text rendered into the picture — 2:33 of shorts in total, and no watermark on any of them."
+        },
+        {
+          "title": "The check",
+          "body": "About a minute per clip: does the thought land for someone who never saw the interview? Is the caption text readable over the picture? Does the framing sit on the speaker? Does the first line work as a hook? All four passed on their own numbers; the same check is the one you run on yours."
+        }
+      ],
+      "table": {
+        "caption": "The four shorts one 58-minute interview produced",
+        "columns": [
+          "Short",
+          "In the video",
+          "Length",
+          "Cut from",
+          "Captions"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Clip 1 — the season-two warning",
+              "04:38–05:14",
+              "36 s",
+              "4 sentences, 7–11 s each",
+              "Auto captions, burned in"
+            ]
+          },
+          {
+            "cells": [
+              "Clip 2 — the take we almost cut",
+              "17:02–17:45",
+              "43 s",
+              "5 sentences, 8–11 s each",
+              "Auto captions, burned in"
+            ]
+          },
+          {
+            "cells": [
+              "Clip 3 — why the guest said no twice",
+              "31:20–31:52",
+              "32 s",
+              "4 sentences, 6–9 s each",
+              "Auto captions, burned in"
+            ]
+          },
+          {
+            "cells": [
+              "Clip 4 — the line that became the title",
+              "49:47–50:29",
+              "42 s",
+              "5 sentences, 7–10 s each",
+              "Auto captions, burned in"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-boundaries",
+      "title": "Why every cut lands on a sentence boundary",
+      "body": "A clip that opens mid-word announces itself as machine work within a second, and a viewer swipes past it. That single failure mode is why the cutting rule on this page is absolute: wherever a clip starts and stops, the boundary falls between sentences, never inside one. The consequence runs through everything else. Because a clip opens just after a full stop, the first thing a viewer hears is a complete statement — a hook that needs no earlier minute to make sense. Because it closes where the next sentence would have begun, the take finishes instead of trailing off. And because the scoring pass searches for runs of sentences that hold one idea, the stretch between the two cuts tends to be a thought that starts, lands and ends on its own. The rule also explains the fix when a result disappoints: an ending that feels abrupt has simply met the nearest sentence edge, and no amount of extra seconds would repair it — a different stretch of the conversation is the honest remedy. It is the same discipline a careful human editor applies, automated: cut where the speech pauses, not where a timer runs out."
+    },
+    {
+      "id": "which-recordings",
+      "title": "Which long recordings convert well",
+      "body": "Not every hour of footage yields the same harvest. The scoring reads words and timing, so the source material decides a great deal before a long video to short video AI does any choosing at all.\n\nTalking-head podcasts lead the list: an hour between two or three microphones holds many exchanges that survive on their own, and each question-and-answer pair is already a complete thought. Interviews rank just behind, for the same reason. Webinar captures do well when the presenter speaks in finished paragraphs rather than pointing at slides in silence. Livestream replays are the mixed bag: three hours of chat hold a few moments worth keeping and a great deal of noise between them, and the scoring pass exists to lift out the former. One more case deserves its own line: exporting an uploaded video from your own channel and dropping the file back in turns your back catalogue into several Shorts ready for that same feed. What all of these share is speech — long stretches of one or two people talking. A music set, a gameplay montage with commentary only at the start, or a silent reel will not score, because there is nothing spoken to transcribe. If your long video is a podcast episode specifically, the [podcast clip generator](/use-cases/podcast-clip-generator/) walks that case from episode file to postable shorts."
+    },
+    {
+      "id": "limits-and-fixes",
+      "title": "Limits, checks and fixes",
+      "body": "An honest tool states its edges, and half of using a long video to short video AI well is knowing where the machine stops and you step back in. These are the limits, and the fix for each kind of result that disappoints.",
+      "items": [
+        {
+          "title": "The machine picks, you post",
+          "body": "Scoring reads text and timing; it cannot judge whether a take will land with your audience or whether a claim needs context the cut dropped. Treat every export as near-final and spend the hour you saved on that review — the last quality call stays human."
+        },
+        {
+          "title": "Names and unusual words can be misheard",
+          "body": "Captions come from the same transcript that chose the cut, so they line up with the spoken sentences — but a guest's name, a brand or a niche term may be transcribed wrong. Skim the text on every clip before it goes out; that skim is the cheapest quality step there is."
+        },
+        {
+          "title": "Long files take as long as your hardware needs",
+          "body": "On-device transcription is the slow part and grows with the file. A phone runs the same path without WebGPU or hardware-accelerated encoding, so it works from the processor alone and is noticeably slower — a full episode can take a long while. For long sources a computer is the comfortable choice; for a short clip a phone does the whole job."
+        },
+        {
+          "title": "Files only, no platform links",
+          "body": "The tool works on a video file you supply; it does not fetch from or download through video platforms. Save or export the source recording itself and drop that file in."
+        },
+        {
+          "title": "Fix: a clip ends abruptly",
+          "body": "The cut has landed at the nearest sentence edge — by design, so no thought stops mid-word. If the ending needed one more sentence to land, the fix is a different stretch of the conversation, not a longer cut."
+        },
+        {
+          "title": "Fix: a clip seems to lack context",
+          "body": "The scoring judged the passage complete from the words alone, and it can be wrong about a reference your audience needs. Leave that candidate out and post the others; a stranger's confusion is the one test the machine cannot run for you."
+        },
+        {
+          "title": "Fix: transcription appears stuck",
+          "body": "It usually is not: a long file on an older machine simply takes its time, and progress is shown while it runs. If a run truly fails, note what you dropped in and what you expected, and write through the [contact page](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "The free path and the paid plans: what the money changes",
+      "body": "Everything above runs free: the whole flow — transcription, scoring, sentence-boundary cuts, burned-in captions, 9:16 export — on your own device, with no sign-in, no count and no watermark on anything. The paid plans buy speed, not missing features, and every plan produces the same captioned vertical MP4 clips; what changes is where the transcript is made and how much of it a plan covers.\n\nThe numbers, taken from the [pricing page](/pricing/): the Free plan is $0, rendering on your own device with no sign-in and no count. Pro costs $12 a month or $120 billed yearly — $10 a month, 17% off the regular monthly price — and includes 600 cloud audio minutes a month, enough for a weekly long recording; new customers pay $2 for the first month, once, then it renews at the regular $12. Studio is $29 a month or $288 billed yearly — $24 a month, saving 17% — with 2400 cloud audio minutes a month for several long recordings a week. Separate from either subscription, a one-off Credit pack costs $19 and carries 300 cloud audio minutes that never expire, with nothing to renew. On a paid lane the transcription runs on the site's server with a stronger model, which usually finishes in minutes where the free path can take an hour or more; subscription minutes reset each month and unused ones do not carry over, while the pack keeps until used. The honest split: free gets you finished clips at the pace of your own hardware, paid gets you the same clips sooner. To weigh the free tier itself against free tiers that ask you to sign up, the [best free AI clipping tool](/best-free-ai-clipping-tool/) page compares them on watermark, sign-up and where the file is processed."
+    },
+    {
+      "id": "related-guides",
+      "title": "Go deeper",
+      "body": "If this page answered the search that brought you here, these take the same subject further — and the fastest way to judge any of it is on a file of your own.",
+      "items": [
+        {
+          "title": "The tool itself",
+          "body": "The [clip maker on the homepage](/) is the long video to short video AI this guide describes: drop a file in, get captioned vertical shorts, nothing uploaded, no sign-up, no watermark."
+        },
+        {
+          "title": "What is AI clipping?",
+          "body": "The [what is AI clipping](/what-is-ai-clipping/) hub defines the pipeline — transcription, highlight scoring, sentence-boundary cuts, subtitle burn-in — and where human judgment still fits."
+        },
+        {
+          "title": "AI clip maker guide",
+          "body": "The [step-by-step AI clip maker guide](/ai-clip-maker/) walks one long recording through to postable shorts, from picking the source file to checking the final cuts."
+        },
+        {
+          "title": "Podcast clip generator",
+          "body": "For episode files specifically, the [podcast clip generator](/use-cases/podcast-clip-generator/) walks the podcast case, preset included."
+        },
+        {
+          "title": "Best free AI clipping tool",
+          "body": "The [best free AI clipping tool](/best-free-ai-clipping-tool/) comparison asks three questions of any free clipper — watermark, sign-up, where the file is processed — and answers them for this site's path."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything or make an account?",
+      "answer": "No. The whole flow runs in a mainstream browser tab on the page you are reading: drop a file in, read the transcript as it appears, download the shorts. There is nothing to install and no sign-up before the first export."
+    },
+    {
+      "question": "Will the exported shorts carry a watermark?",
+      "answer": "No. Captions are burned into the 9:16 frame; a logo is not. There is no free tier that adds one and no paid step to remove one, because there is never one on the output."
+    },
+    {
+      "question": "Can I paste a YouTube or other platform link instead of a file?",
+      "answer": "No. The tool works on a video file you supply from your own machine; it does not fetch from or download through video platforms. Save or export the source recording and drop that file in."
+    },
+    {
+      "question": "How long will my recording take to process?",
+      "answer": "It depends on the file's length and your machine, and transcription is where the time goes, with progress shown as it runs. For a long weekly episode where the wait is the bottleneck, the paid cloud lane is the faster route."
+    },
+    {
+      "question": "What exactly do the paid plans change?",
+      "answer": "They move transcription to the site's server with a stronger model, so long files usually finish in minutes, and the paid cloud lane also writes a title and a description for each clip. Clip length, captions and the vertical output are identical on every plan."
+    }
+  ]
+}
