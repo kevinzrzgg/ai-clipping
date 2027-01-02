@@ -265,6 +265,15 @@
       "navLabel": "Best free AI clipping tool",
       "lastModified": "2026-12-31",
       "canonical": "/best-free-ai-clipping-tool/"
+    },
+    {
+      "path": "/long-video-to-short-video-ai/",
+      "contentKey": "long-video-to-short-video-ai",
+      "title": "Long Video to Short Video AI: One Recording, Many Captioned Shorts (2026 Guide)",
+      "description": "What a long video to short video AI does, step by step, with a real worked example — captioned 9:16 shorts from one local file, free, with no watermark and no sign-up.",
+      "index": true,
+      "canonical": "/long-video-to-short-video-ai/",
+      "routeArchetype": "article_guide"
     }
   ],
   "nav": [
