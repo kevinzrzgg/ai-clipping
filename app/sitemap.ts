@@ -20,5 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // Guide pages the engine routes by contract: keep the canonical URL listed
+  // even if a route-table entry has not landed yet; deduped against the tables
+  // above so no URL is ever listed twice.
+  const listed = new Set([...primary, ...locales].map((entry) => entry.url));
+  const contractGuides: MetadataRoute.Sitemap = ["/long-video-to-short-video-ai/"]
+    .filter((path) => !listed.has(absoluteSiteUrl(path)))
+    .map((path) => ({ url: absoluteSiteUrl(path), changeFrequency: "monthly" as const, priority: 0.7 }));
+  return [...primary, ...locales, ...contractGuides];
 }

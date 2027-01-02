@@ -15,6 +15,7 @@ import PodcastClipPage from "./PodcastClipPage";
 import WhatIsAiClippingPage from "./WhatIsAiClippingPage";
 import OpusClipAlternativePage from "./OpusClipAlternativePage";
 import BestFreeAiClippingToolPage from "./BestFreeAiClippingToolPage";
+import LongVideoToShortVideoAiPage from "./LongVideoToShortVideoAiPage";
 
 // Route table: each entry is one route's own composition. A route the plan
 // drops is removed here and its file deleted.
@@ -37,6 +38,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   // hero, sections, table, FAQ, closing over its own words in
   // content/best-free-ai-clipping-tool.json.
   "/best-free-ai-clipping-tool/": BestFreeAiClippingToolPage,
+  // /long-video-to-short-video-ai/ is a guide in the same family: the on-device
+  // tool first, then its answer, steps, documented run, limits, free/paid split
+  // and links, over its own words in content/long-video-to-short-video-ai.json.
+  "/long-video-to-short-video-ai/": LongVideoToShortVideoAiPage,
   "/opus-clip-alternative/": OpusClipAlternativePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
